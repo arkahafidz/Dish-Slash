@@ -4,7 +4,7 @@ var hp: int = 50
 
 @export var player_walkspeedvroomm: int = 400
 @onready var orbit_loc: Node2D = $center
-@onready var health_label: Label = $"../CanvasLayer/Label"
+@onready var health_label: Label = $"../CanvasLayer/HealthLabel"
 
 func _ready() -> void:
 	health_ui()

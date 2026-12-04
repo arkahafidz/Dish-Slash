@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://icon.svg" id="2_qtm2r"]
 [ext_resource type="Script" uid="uid://dfcwhei23253w" path="res://tscn/knive.gd" id="3_8wxc5"]
 [ext_resource type="PackedScene" uid="uid://duruutebin8g6" path="res://tscn/enemy.tscn" id="4_a7rub"]
+[ext_resource type="Script" uid="uid://dggyilqx5j14t" path="res://tscn/enemyspawner.gd" id="4_g6ans"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 size = Vector2(130, 129)
@@ -42,14 +43,24 @@ shape = SubResource("RectangleShape2D_k0c2n")
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
+[node name="enemyspawner" type="Node2D" parent="Player" unique_id=459547658]
+script = ExtResource("4_g6ans")
+enemy_scene = ExtResource("4_a7rub")
+
 [node name="Enemy" parent="." unique_id=1834085928 instance=ExtResource("4_a7rub")]
 position = Vector2(-107, 382)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=178770042]
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=1581216594]
+[node name="HealthLabel" type="Label" parent="CanvasLayer" unique_id=1581216594]
 offset_right = 40.0
 offset_bottom = 23.0
 text = "Health"
+
+[node name="KillsLabel" type="Label" parent="CanvasLayer" unique_id=724344162]
+offset_top = 23.0
+offset_right = 52.0
+offset_bottom = 46.0
+text = "Kills"
 
 [connection signal="body_entered" from="Player/center/Knive" to="Player/center/Knive" method="_on_body_entered"]
