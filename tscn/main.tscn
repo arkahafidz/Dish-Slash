@@ -2,6 +2,17 @@
 
 [ext_resource type="Script" uid="uid://dmmgp0g4o3kmy" path="res://tscn/player.gd" id="1_ewaw7"]
 [ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://icon.svg" id="2_qtm2r"]
+[ext_resource type="Script" uid="uid://dfcwhei23253w" path="res://tscn/knive.gd" id="3_8wxc5"]
+[ext_resource type="Script" uid="uid://blfns03y8v61r" path="res://tscn/enemy.gd" id="4_a7rub"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
+size = Vector2(130, 129)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
+size = Vector2(19, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
+size = Vector2(126, 129)
 
 [node name="Node2D" type="Node2D" unique_id=887480829]
 
@@ -11,3 +22,35 @@ script = ExtResource("1_ewaw7")
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=797737493]
 position = Vector2(572, 307)
 texture = ExtResource("2_qtm2r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1316536962]
+position = Vector2(571, 307.5)
+shape = SubResource("RectangleShape2D_pll8k")
+
+[node name="center" type="Node2D" parent="Player" unique_id=134118771]
+position = Vector2(571, 308)
+
+[node name="Knive" type="Area2D" parent="Player/center" unique_id=1633560893]
+position = Vector2(0, -144)
+script = ExtResource("3_8wxc5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/center/Knive" unique_id=2066635755]
+position = Vector2(-0.5, 2)
+scale = Vector2(0.1484375, 1)
+texture = ExtResource("2_qtm2r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/center/Knive" unique_id=521138226]
+shape = SubResource("RectangleShape2D_k0c2n")
+
+[node name="Enemy" type="Area2D" parent="." unique_id=1229647855]
+script = ExtResource("4_a7rub")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=1432756680]
+position = Vector2(183, 286)
+texture = ExtResource("2_qtm2r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=1366266794]
+position = Vector2(182, 286.5)
+shape = SubResource("RectangleShape2D_04yqd")
+
+[connection signal="area_entered" from="Player/center/Knive" to="Player/center/Knive" method="_on_area_entered"]
