@@ -13,7 +13,11 @@ config_version=5
 config/name="Dish Slash"
 run/main_scene="uid://tsu400286q4m"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://assets/icon.svg"
+
+[autoload]
+
+Events="*uid://bt678n7id1qvm"
 
 [display]
 

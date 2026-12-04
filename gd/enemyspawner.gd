@@ -1,13 +1,15 @@
 extends Node2D
 
-var player: Node2D
-var timer: float = 0.0
+@export var player: Node2D
+@export var timer: float = 0.0
 @export var enemy_scene: PackedScene
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 
 func _process(delta: float) -> void:
+	if player == null:
+		return
 	timer += delta
 	if timer >= 2:
 		timer = 0.0

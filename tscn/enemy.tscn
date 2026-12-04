@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://duruutebin8g6"]
 
-[ext_resource type="Script" uid="uid://blfns03y8v61r" path="res://tscn/enemy.gd" id="1_m7vtn"]
-[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://icon.svg" id="2_6c4pm"]
+[ext_resource type="Script" uid="uid://blfns03y8v61r" path="res://gd/enemy.gd" id="1_m7vtn"]
+[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_6c4pm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
 size = Vector2(126, 129)

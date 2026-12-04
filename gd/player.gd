@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var hp: int = 50
+@export var hp: int = 50
 
 @export var player_walkspeedvroomm: int = 400
 @onready var orbit_loc: Node2D = $center
