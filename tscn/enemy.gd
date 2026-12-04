@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var hp: int = 10
 var spd: int = 200
+var dmg: int = 10
 
 var player: Node2D
 
@@ -17,3 +18,7 @@ func take_dmg(amount: int) -> void:
 	hp -= amount
 	if hp <= 0: 
 		queue_free()
+
+func on_body_entered(body: Node2D) -> void:
+		if body.has_method("take_dmg_plr"):
+			body.take_dmg_plr(dmg)
