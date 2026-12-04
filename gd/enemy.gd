@@ -22,7 +22,7 @@ func _physics_process(delta: float) -> void:
 func take_dmg(amount: int) -> void:
 	hp -= amount
 	if hp <= 0: 
-		Events.enemy_killed.emit()
+		Events.add_kills()
 		queue_free()
 
 func on_body_entered(body: Node2D) -> void:

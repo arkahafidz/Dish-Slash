@@ -15,7 +15,7 @@ size = Vector2(19, 128)
 [node name="Node2D" type="Node2D" unique_id=887480829]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1764962030 groups=["Player"]]
-position = Vector2(808, 382)
+position = Vector2(990, 446)
 script = ExtResource("1_ewaw7")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=797737493 groups=["Player"]]
@@ -48,7 +48,7 @@ script = ExtResource("4_g6ans")
 enemy_scene = ExtResource("4_a7rub")
 
 [node name="Enemy" parent="." unique_id=1834085928 instance=ExtResource("4_a7rub")]
-position = Vector2(-107, 382)
+position = Vector2(-148, 1060)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=178770042]
 
