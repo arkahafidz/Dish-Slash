@@ -5,8 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://ctmodc2jj1w3v" path="res://tscn/knife.tscn" id="3_8kplt"]
 [ext_resource type="PackedScene" uid="uid://duruutebin8g6" path="res://tscn/enemy.tscn" id="4_a7rub"]
 [ext_resource type="Script" uid="uid://dggyilqx5j14t" path="res://gd/enemyspawner.gd" id="4_g6ans"]
-[ext_resource type="Script" uid="uid://cnac1feuux786" path="res://tscn/upgrade_ui.gd" id="6_8kplt"]
+[ext_resource type="Script" uid="uid://cnac1feuux786" path="res://gd/upgrade_ui.gd" id="6_8kplt"]
 [ext_resource type="PackedScene" uid="uid://uhy088rr4iok" path="res://tscn/coins.tscn" id="7_ao1ln"]
+[ext_resource type="Script" uid="uid://cohio16j1lrf" path="res://gd/main_menu.gd" id="8_q8ief"]
+[ext_resource type="Script" uid="uid://chenaxb2ob626" path="res://gd/gameover.gd" id="9_ap273"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 size = Vector2(130, 129)
@@ -16,6 +18,9 @@ font_size = 23
 
 [sub_resource type="LabelSettings" id="LabelSettings_ao1ln"]
 font_size = 53
+
+[sub_resource type="LabelSettings" id="LabelSettings_ap273"]
+font_size = 79
 
 [node name="Node2D" type="Node2D" unique_id=887480829]
 
@@ -127,3 +132,47 @@ text = "Upgrade"
 [node name="Coins" parent="." unique_id=312696541 instance=ExtResource("7_ao1ln")]
 position = Vector2(362, 240)
 script = null
+
+[node name="MainMenu" type="CanvasLayer" parent="." unique_id=1240821474]
+script = ExtResource("8_q8ief")
+
+[node name="GameTitle" type="Label" parent="MainMenu" unique_id=646800111]
+offset_left = 370.0
+offset_top = 96.0
+offset_right = 759.0
+offset_bottom = 317.0
+text = "Dish Slash
+"
+label_settings = SubResource("LabelSettings_ap273")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="Button" parent="MainMenu" unique_id=1799619943]
+offset_left = 502.0
+offset_top = 208.0
+offset_right = 621.0
+offset_bottom = 246.0
+text = "Play"
+
+[node name="Gameover" type="CanvasLayer" parent="." unique_id=739009484]
+visible = false
+script = ExtResource("9_ap273")
+
+[node name="Label" type="Label" parent="Gameover" unique_id=1784839180]
+offset_left = 370.0
+offset_top = 96.0
+offset_right = 759.0
+offset_bottom = 317.0
+text = "Lose :(
+"
+label_settings = SubResource("LabelSettings_ap273")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="Gameover" unique_id=384320798]
+offset_left = 502.0
+offset_top = 208.0
+offset_right = 621.0
+offset_bottom = 246.0
+text = "Restart
+"

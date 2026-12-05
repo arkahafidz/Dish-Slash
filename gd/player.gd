@@ -22,7 +22,8 @@ func take_dmg_plr(amount: int) -> void:
 	Events.player_hp -= amount
 	health_ui()
 	if Events.player_hp <= 0:
-		queue_free()
+		Events.player_died.emit()
+		Events.game_running = false
 
 func health_ui() -> void:
 	health_label.text = "Health: " + str(Events.player_hp)

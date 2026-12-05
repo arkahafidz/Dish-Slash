@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://uhy088rr4iok"]
 
 [ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="1_a022e"]
-[ext_resource type="Script" uid="uid://drrnpx3yxvht0" path="res://tscn/coins.gd" id="1_kbgqd"]
+[ext_resource type="Script" uid="uid://drrnpx3yxvht0" path="res://gd/coins.gd" id="1_kbgqd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pll8k"]
 radius = 16.492422
