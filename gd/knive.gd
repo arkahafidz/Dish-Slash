@@ -16,4 +16,4 @@ func _on_enemy_killed() -> void:
 	update_ui_kills()
 	
 func update_ui_kills() -> void:
-	killslabel.text = "Kills: " + str(Events.kills)
+	killslabel.text = "Score: " + str(Events.kills)

@@ -52,6 +52,12 @@ offset_right = 52.0
 offset_bottom = 46.0
 text = "Kills"
 
+[node name="WaveLabel" type="Label" parent="StatusUI" unique_id=1319625242]
+offset_top = 46.0
+offset_right = 52.0
+offset_bottom = 69.0
+text = "Waves"
+
 [node name="UpgradeUI" type="CanvasLayer" parent="." unique_id=1748252288]
 script = ExtResource("6_8kplt")
 

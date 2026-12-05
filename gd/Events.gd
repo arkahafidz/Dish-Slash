@@ -11,10 +11,14 @@ var knife: int = 1
 var enemy_hp: int = 10
 var enemy_dmg: int = 5
 var enemy_walkspeed: int = 200
+var enemy_spawnrate: int = 2
+var current_wave: int = 1
 
 var kills: int = 0
+var total_kills: int = 0
 
 func add_kills() -> void:
 	kills += 1
+	total_kills += 1
 	enemy_killed.emit()
 	
