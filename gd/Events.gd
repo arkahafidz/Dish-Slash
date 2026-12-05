@@ -1,6 +1,15 @@
 extends Node
 
 signal enemy_killed
+signal trigger_upgrade
+
+var player_hp: int = 50
+var player_walkspeed: int = 400
+var player_dmg: int = 5
+
+var enemy_hp: int = 10
+var enemy_dmg: int = 5
+var enemy_walkspeed: int = 200
 
 var kills: int = 0
 
