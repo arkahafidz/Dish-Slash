@@ -3,6 +3,8 @@ extends Node
 signal enemy_killed
 signal trigger_upgrade_knife
 
+var game_running = true
+
 var player_hp: int = 50
 var player_walkspeed: int = 400
 var player_dmg: int = 5

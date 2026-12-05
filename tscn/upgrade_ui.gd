@@ -44,26 +44,32 @@ func _on_card_pickup(index_card: int) -> void:
 	match picked_upgrade: 
 		"Add +10 HP":
 			print("A")
+			Events.game_running = true
 			Events.player_hp += 10
 			_trigger_close_upg()
 		"Add +10 Speed":
+			Events.game_running = true
 			Events.player_walkspeed += 10
 			print("B")
 			_trigger_close_upg()
 		"Add +10 Damage":
+			Events.game_running = true
 			Events.player_dmg += 10
 			print("C")
 			_trigger_close_upg()
 		"Knife +1":
+			Events.game_running = true
 			Events.knife += 1
 			Events.trigger_upgrade_knife.emit()
 			print("D")
 			_trigger_close_upg()
 		"Add +50 Damage":
+			Events.game_running = true
 			print("E")
 			Events.player_dmg += 50
 			_trigger_close_upg()
 		"Add +50 HP":
+			Events.game_running = true
 			Events.player_hp += 50
 			print("F")
 			_trigger_close_upg()
@@ -71,6 +77,7 @@ func _on_card_pickup(index_card: int) -> void:
 			
 func _trigger_upgrade() -> void:
 	if Events.kills >= 5:
+		Events.game_running = false
 		Events.kills = 0
 		randomizer_card_upg()
 		upg_btn1.visible = true

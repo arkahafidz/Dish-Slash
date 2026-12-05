@@ -12,10 +12,11 @@ func _ready() -> void:
 	Events.trigger_upgrade_knife.connect(knife_update_triggered)
 
 func _physics_process(delta: float) -> void:
-	var dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	velocity = dir * Events.player_walkspeed
-	move_and_slide()
-	orbit_loc.rotation += 10 * delta
+	if Events.game_running == true:
+		var dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		velocity = dir * Events.player_walkspeed
+		move_and_slide()
+		orbit_loc.rotation += 10 * delta
 	
 func take_dmg_plr(amount: int) -> void:
 	Events.player_hp -= amount
