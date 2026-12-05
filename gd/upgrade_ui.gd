@@ -7,15 +7,17 @@ extends CanvasLayer
 @onready var upg_btn3 = $Upg_Btn3
 @onready var upg_label3 = $Upg_Label3
 
+@onready var healthlabel = $"../StatusUI/HealthLabel"
+
 var u = false
 
 var list_upgrades: Array[String] = [
-	"Add +10 HP",
-	"Add +10 Speed",
-	"Add +10 Damage",
-	"Knife +1",
-	"Add +50 Damage",
-	"Add +50 HP"
+	"Heal +5 HP",
+	"Add +10 Walkspeed",
+	"Add +2 Damage",
+	"Add +1 Knife",
+	"Add +5 Damage",
+	"Heal +10 HP"
 ]
 
 var current_card: Array[String] = []
@@ -42,36 +44,32 @@ func _on_card_pickup(index_card: int) -> void:
 	var picked_upgrade = current_card[index_card]
 	
 	match picked_upgrade: 
-		"Add +10 HP":
-			print("A")
+		"Heal +5 HP":
 			Events.game_running = true
-			Events.player_hp += 10
+			Events.player_hp += 5
+			healthlabel.text = "Health: " + str(Events.player_hp)
 			_trigger_close_upg()
-		"Add +10 Speed":
+		"Add +10 Walkspeed":
 			Events.game_running = true
 			Events.player_walkspeed += 10
-			print("B")
 			_trigger_close_upg()
-		"Add +10 Damage":
+		"Add +2 Damage":
 			Events.game_running = true
-			Events.player_dmg += 10
-			print("C")
+			Events.player_dmg += 2
 			_trigger_close_upg()
-		"Knife +1":
+		"Add +1 Knife":
 			Events.game_running = true
 			Events.knife += 1
 			Events.trigger_upgrade_knife.emit()
-			print("D")
 			_trigger_close_upg()
-		"Add +50 Damage":
+		"Add +5 Damage":
 			Events.game_running = true
-			print("E")
-			Events.player_dmg += 50
+			Events.player_dmg += 5
 			_trigger_close_upg()
-		"Add +50 HP":
+		"Heal +10 HP":
 			Events.game_running = true
-			Events.player_hp += 50
-			print("F")
+			Events.player_hp += 10
+			healthlabel.text = "Health: " + str(Events.player_hp)
 			_trigger_close_upg()
 			
 			
