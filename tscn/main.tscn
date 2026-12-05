@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dmmgp0g4o3kmy" path="res://gd/player.gd" id="1_ewaw7"]
 [ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_qtm2r"]
-[ext_resource type="Script" uid="uid://dfcwhei23253w" path="res://gd/knive.gd" id="3_8wxc5"]
+[ext_resource type="PackedScene" uid="uid://ctmodc2jj1w3v" path="res://tscn/knife.tscn" id="3_8kplt"]
 [ext_resource type="PackedScene" uid="uid://duruutebin8g6" path="res://tscn/enemy.tscn" id="4_a7rub"]
 [ext_resource type="Script" uid="uid://dggyilqx5j14t" path="res://gd/enemyspawner.gd" id="4_g6ans"]
 [ext_resource type="Script" uid="uid://cnac1feuux786" path="res://tscn/upgrade_ui.gd" id="6_8kplt"]
@@ -10,14 +10,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 size = Vector2(130, 129)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
-size = Vector2(19, 128)
-
 [node name="Node2D" type="Node2D" unique_id=887480829]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1764962030 groups=["Player"]]
 position = Vector2(990, 446)
 script = ExtResource("1_ewaw7")
+knife_scene = ExtResource("3_8kplt")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=797737493 groups=["Player"]]
 texture = ExtResource("2_qtm2r")
@@ -27,18 +25,8 @@ shape = SubResource("RectangleShape2D_pll8k")
 
 [node name="center" type="Node2D" parent="Player" unique_id=134118771 groups=["Player"]]
 
-[node name="Knive" type="Area2D" parent="Player/center" unique_id=1633560893]
-z_index = 1
+[node name="Knive" parent="Player/center" unique_id=2101650525 instance=ExtResource("3_8kplt")]
 position = Vector2(0, -144)
-script = ExtResource("3_8wxc5")
-
-[node name="Sprite2D" type="Sprite2D" parent="Player/center/Knive" unique_id=2066635755]
-position = Vector2(-0.5, 2)
-scale = Vector2(0.1484375, 1)
-texture = ExtResource("2_qtm2r")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/center/Knive" unique_id=521138226]
-shape = SubResource("RectangleShape2D_k0c2n")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2137367137]
 position_smoothing_enabled = true
@@ -114,5 +102,3 @@ offset_top = 325.0
 offset_right = 785.0
 offset_bottom = 356.0
 text = "Upgrade"
-
-[connection signal="body_entered" from="Player/center/Knive" to="Player/center/Knive" method="_on_body_entered"]

@@ -13,7 +13,7 @@ var list_upgrades: Array[String] = [
 	"Add +10 HP",
 	"Add +10 Speed",
 	"Add +10 Damage",
-	"Subtract -10 Enemy Damage",
+	"Knife +1",
 	"Add +50 Damage",
 	"Add +50 HP"
 ]
@@ -44,20 +44,27 @@ func _on_card_pickup(index_card: int) -> void:
 	match picked_upgrade: 
 		"Add +10 HP":
 			print("A")
+			Events.player_hp += 10
 			_trigger_close_upg()
 		"Add +10 Speed":
+			Events.player_walkspeed += 10
 			print("B")
 			_trigger_close_upg()
 		"Add +10 Damage":
+			Events.player_dmg += 10
 			print("C")
 			_trigger_close_upg()
-		"Subtract -10 Enemy Damage":
+		"Knife +1":
+			Events.knife += 1
+			Events.trigger_upgrade_knife.emit()
 			print("D")
 			_trigger_close_upg()
 		"Add +50 Damage":
 			print("E")
+			Events.player_dmg += 50
 			_trigger_close_upg()
 		"Add +50 HP":
+			Events.player_hp += 50
 			print("F")
 			_trigger_close_upg()
 			

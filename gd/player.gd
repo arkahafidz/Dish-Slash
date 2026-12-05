@@ -3,8 +3,13 @@ extends CharacterBody2D
 @onready var orbit_loc: Node2D = $center
 @onready var health_label: Label = $"../StatusUI/HealthLabel"
 
+@export var orbit_range: float = 50.0
+@export var knife_scene: PackedScene
+
 func _ready() -> void:
 	health_ui()
+	update_knives(Events.knife)	
+	Events.trigger_upgrade_knife.connect(knife_update_triggered)
 
 func _physics_process(delta: float) -> void:
 	var dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -20,3 +25,18 @@ func take_dmg_plr(amount: int) -> void:
 
 func health_ui() -> void:
 	health_label.text = "Health: " + str(Events.player_hp)
+	
+func update_knives(amount: int) -> void:
+	for child in orbit_loc.get_children():
+		child.queue_free()
+		
+	for i in range(amount):
+		var new_knife = knife_scene.instantiate()
+		orbit_loc.add_child(new_knife)
+		
+		var angle_wtvr = i * (TAU / amount)
+		new_knife.position = Vector2(cos(angle_wtvr), sin(angle_wtvr)) * 200.0
+		new_knife.rotation = angle_wtvr + PI / 2
+		
+func knife_update_triggered() -> void:
+	update_knives(Events.knife)

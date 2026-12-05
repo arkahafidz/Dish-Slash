@@ -1,11 +1,12 @@
 extends Node
 
 signal enemy_killed
-signal trigger_upgrade
+signal trigger_upgrade_knife
 
 var player_hp: int = 50
 var player_walkspeed: int = 400
 var player_dmg: int = 5
+var knife: int = 1
 
 var enemy_hp: int = 10
 var enemy_dmg: int = 5
