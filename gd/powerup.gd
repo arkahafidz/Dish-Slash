@@ -35,5 +35,7 @@ func _on_body_entered(body: Node2D) -> void:
 func apply_buff() -> void:
 	if selected_powerup == "Speedup +15 for 10s":
 		print("vroom vroom")
+		Events.speed_buff()
 	elif selected_powerup == "Attack +10 for 10s":
+		Events.damage_buff()
 		print("bang bang")

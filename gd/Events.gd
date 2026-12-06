@@ -7,6 +7,8 @@ signal change_to_knife
 signal change_to_hammer
 signal change_to_chainsaw
 signal item_drop_enemy
+signal buff_added
+signal buff_removed
 
 var game_running = true
 
@@ -42,9 +44,27 @@ var enemy_runner_walkspeed: int = 500
 var enemy_spawnrate: int = 2
 var current_wave: int = 1
 
+var speed_buff_timer: float = 0.0
+var damage_buff_timer: float = 0.0
+
 var kills: int = 0
 var total_kills: int = 0
 var money: int = 1000
+
+func _process(delta: float) -> void:
+	if speed_buff_timer > 0.0:
+		speed_buff_timer -= delta
+		if speed_buff_timer <= 0.0:
+			speed_buff_timer = 0.0
+			player_walkspeed -= 15
+			buff_removed.emit("Speed +15")
+			
+	if damage_buff_timer > 0.0:
+		damage_buff_timer -= delta
+		if damage_buff_timer <= 0.0:
+			damage_buff_timer = 0.0
+			player_dmg -= 10
+			buff_removed.emit("Damage +10")
 
 func add_kills() -> void:
 	money += 5
@@ -73,4 +93,17 @@ func reset_var() -> void:
 	kills = 0
 	total_kills = 0
 	
+func speed_buff() -> void:
+	if speed_buff_timer <= 0.0:
+		player_walkspeed += 15
+	speed_buff_timer = 10
+	buff_added.emit("Speedup +15")
+	
+	
+func damage_buff() -> void:
+	if damage_buff_timer <= 0.0:
+		player_dmg += 10
+	damage_buff_timer = 10
+	buff_added.emit("Damage +10")
+
 	

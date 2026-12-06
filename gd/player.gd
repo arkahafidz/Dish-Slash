@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var orbit_loc: Node2D = $center
 @onready var health_label: Label = $"../StatusUI/HealthLabel"
+@onready var Poweruplabel: Label = $"../StatusUI/VBoxContainer/PowerupInfo"
 
 @export var orbit_range: float = 50.0
 @export var knife_scene: PackedScene
@@ -11,6 +12,8 @@ func _ready() -> void:
 	update_knives(Events.knife)	
 	Events.trigger_upgrade_knife.connect(knife_update_triggered)
 	check_weapon()
+	Events.buff_added.connect(buff_added)
+	Events.buff_removed.connect(buff_removed)
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
@@ -57,3 +60,14 @@ func check_weapon() -> void:
 		Events.player_dmg = 15
 		Events.knife_swing_spd = 8
 		Events.change_to_chainsaw.emit()
+		
+func buff_added(line: String) -> void:
+	var lines := Poweruplabel.text.split("\n", false)
+	if line not in lines:
+		lines.append(line)
+	Poweruplabel.text = "\n".join(lines)
+
+func buff_removed(line: String) -> void:
+	var lines := Poweruplabel.text.split("\n", false)
+	lines.erase(line)
+	Poweruplabel.text = "\n".join(lines)

@@ -33,7 +33,7 @@ func take_dmg(amount: int) -> void:
 		coins_new.global_position = global_position
 		get_tree().current_scene.add_child(coins_new)
 		
-		if randf() < 0.2:
+		if randf() < 0.9:
 			var powerup_new = powerup_scene.instantiate()
 			powerup_new.global_position = global_position
 			get_tree().current_scene.add_child(powerup_new)
