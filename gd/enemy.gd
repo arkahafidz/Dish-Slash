@@ -2,11 +2,15 @@ extends CharacterBody2D
 
 @onready var KillsLabel: Label = $"../CanvasLayer/KillsLabel"
 
+var _enemy_hp: int = Events.enemy_hp
+
 var player: Node2D
 @export var coins_scene: PackedScene = preload("res://tscn/coins.tscn")
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
+	
+	
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
@@ -17,9 +21,11 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 
 func take_dmg(amount: int) -> void:
-	Events.enemy_hp -= amount
-	if Events.enemy_hp <= 0: 
-		Events.add_kills()
+	modulate = Color.RED
+	var tween = create_tween()
+	tween.tween_property(self, "modulate", Color.WHITE, 0.15)
+	_enemy_hp -= amount
+	if _enemy_hp <= 0: 
 		var coins_new = coins_scene.instantiate()
 		coins_new.global_position = global_position
 		get_tree().current_scene.add_child(coins_new)

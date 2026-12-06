@@ -3,6 +3,8 @@ extends Node2D
 @export var player: Node2D
 @export var timer: float = 0.0
 @export var enemy_scene: PackedScene
+@export var enemy_tank_scene: PackedScene
+@export var enemy_runner_scene: PackedScene
 
 @onready var wavelabel = $"../../StatusUI/WaveLabel"
 
@@ -22,7 +24,18 @@ func _process(delta: float) -> void:
 				_spawn_enemy()
 		
 func _spawn_enemy() -> void:
-	var enemy: Node2D = enemy_scene.instantiate()
+	var enemy_list: Array[PackedScene] = [
+		enemy_scene,
+	]
+	
+	if Events.current_wave > 5: 
+		enemy_list.append(enemy_runner_scene)
+	if Events.current_wave > 10:
+		enemy_list.append(enemy_tank_scene)
+	
+	var selected_enemy: PackedScene = enemy_list.pick_random()
+	
+	var enemy: Node2D = selected_enemy.instantiate()
 	enemy.global_position = player.global_position + Vector2([500, -500].pick_random(), [500, -500].pick_random())
 	get_tree().current_scene.add_child(enemy)
 	

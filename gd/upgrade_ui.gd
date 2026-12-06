@@ -74,7 +74,7 @@ func _on_card_pickup(index_card: int) -> void:
 			
 			
 func _trigger_upgrade() -> void:
-	if Events.kills >= 5:
+	if Events.kills >= 20:
 		Events.game_running = false
 		Events.kills = 0
 		randomizer_card_upg()

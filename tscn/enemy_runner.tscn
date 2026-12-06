@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://be66xmvbpsgda"]
+
+[ext_resource type="Script" uid="uid://chqi3qvi3w7l7" path="res://gd/enemy_runner.gd" id="1_0c127"]
+[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_q6iu2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
+size = Vector2(126, 129)
+
+[node name="Enemy_Runner" type="CharacterBody2D" unique_id=1001359943 groups=["enemy_runner"]]
+script = ExtResource("1_0c127")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1190422086 groups=["enemy_runner"]]
+position = Vector2(-157, 30)
+
+[node name="Killbox" type="CollisionShape2D" parent="Area2D" unique_id=244800795 groups=["enemy_runner"]]
+position = Vector2(157, -30)
+scale = Vector2(-1.4220889, 1.2263199)
+shape = SubResource("RectangleShape2D_04yqd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2077005607 groups=["enemy_runner"]]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_04yqd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=399952375 groups=["enemy_runner"]]
+modulate = Color(0.48333794, 0.6493677, 1, 1)
+position = Vector2(2, -4)
+texture = ExtResource("2_q6iu2")
+
+[connection signal="body_entered" from="Area2D" to="." method="on_body_entered"]
