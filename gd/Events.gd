@@ -3,6 +3,9 @@ extends Node
 signal enemy_killed
 signal trigger_upgrade_knife
 signal player_died
+signal change_to_knife
+signal change_to_hammer
+signal change_to_chainsaw
 
 var game_running = true
 
@@ -10,6 +13,18 @@ var player_hp: int = 20
 var player_walkspeed: int = 400
 var player_dmg: int = 2
 var knife: int = 1
+var knife_swing_spd: int = 10
+
+var hammer_cost = 100
+var chainsaw_cost = 500
+
+var knife_equipped = true
+var hammer_equipped = false
+var chainsaw_equipped = false
+
+var knife_bought = true
+var hammer_bought = false
+var chainsaw_bought = false
 
 var enemy_hp: int = 20
 var enemy_dmg: int = 2
@@ -28,10 +43,33 @@ var current_wave: int = 1
 
 var kills: int = 0
 var total_kills: int = 0
+var money: int = 1000
 
 func add_kills() -> void:
+	money += 5
 	kills += 1
 	total_kills += 1
 	enemy_killed.emit()
+	
+func check_weapon() -> void:
+	if Events.knife_bought == true and Events.knife_equipped == true:
+		Events.player_dmg = 2
+		Events.knife_swing_spd = 10
+		Events.change_to_knife.emit()
+	elif Events.hammer_bought == true and Events.hammer_equipped == true:
+		Events.player_dmg = 10
+		Events.knife_swing_spd = 5
+		Events.change_to_hammer.emit()
+	elif Events.chainsaw_bought == true and Events.chainsaw_equipped == true:
+		Events.player_dmg = 15
+		Events.knife_swing_spd = 8
+		Events.change_to_chainsaw.emit()
+		
+func reset_var() -> void:
+	player_hp = 20
+	enemy_spawnrate = 2
+	current_wave = 1
+	kills = 0
+	total_kills = 0
 	
 	

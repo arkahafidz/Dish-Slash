@@ -11,5 +11,5 @@ func show_gameover() -> void:
 	Gameover.visible = true
 	
 func restart() -> void:
-	Events.set_script(load("res://gd/Events_def.gd"))
+	Events.reset_var()
 	get_tree().reload_current_scene()

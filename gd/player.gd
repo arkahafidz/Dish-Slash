@@ -10,13 +10,14 @@ func _ready() -> void:
 	health_ui()
 	update_knives(Events.knife)	
 	Events.trigger_upgrade_knife.connect(knife_update_triggered)
+	check_weapon()
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
 		var dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		velocity = dir * Events.player_walkspeed
 		move_and_slide()
-		orbit_loc.rotation += 10 * delta
+		orbit_loc.rotation += Events.knife_swing_spd * delta
 	
 func take_dmg_plr(amount: int) -> void:
 	Events.player_hp -= amount
@@ -42,3 +43,17 @@ func update_knives(amount: int) -> void:
 		
 func knife_update_triggered() -> void:
 	update_knives(Events.knife)
+	
+func check_weapon() -> void:
+	if Events.knife_bought == true and Events.knife_equipped == true:
+		Events.player_dmg = 2
+		Events.knife_swing_spd = 10
+		Events.change_to_knife.emit()
+	elif Events.hammer_bought == true and Events.hammer_equipped == true:
+		Events.player_dmg = 10
+		Events.knife_swing_spd = 5
+		Events.change_to_hammer.emit()
+	elif Events.chainsaw_bought == true and Events.chainsaw_equipped == true:
+		Events.player_dmg = 15
+		Events.knife_swing_spd = 8
+		Events.change_to_chainsaw.emit()
