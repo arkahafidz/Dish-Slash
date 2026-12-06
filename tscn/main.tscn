@@ -39,7 +39,7 @@ font_size = 79
 [node name="Node2D" type="Node2D" unique_id=887480829]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1764962030 groups=["Player"]]
-position = Vector2(990, 446)
+position = Vector2(581, 317)
 script = ExtResource("1_ewaw7")
 knife_scene = ExtResource("3_8kplt")
 

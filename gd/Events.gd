@@ -6,6 +6,7 @@ signal player_died
 signal change_to_knife
 signal change_to_hammer
 signal change_to_chainsaw
+signal item_drop_enemy
 
 var game_running = true
 

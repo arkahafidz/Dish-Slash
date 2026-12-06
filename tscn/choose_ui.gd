@@ -89,12 +89,20 @@ func equip_chainsaw() -> void:
 	
 func equip_knife() -> void:
 	knifebtn.text = "Equipped"
-	hammerbtn.text = "Equip"
-	chainsawbtn.text = "Equip"
 	Events.knife_equipped = true
 	Events.hammer_equipped = false
 	Events.chainsaw_equipped = false
 	Events.check_weapon()
+	
+	if Events.hammer_bought == true:
+		hammerbtn.text = "Equip"
+	else:
+		return
+	
+	if Events.chainsaw_bought == true:
+		chainsawbtn.text = "Equip"
+	else:
+		return
 	
 func back() -> void:
 	chooselayer.visible = false
