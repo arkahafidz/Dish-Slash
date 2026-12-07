@@ -2,7 +2,8 @@ extends Area2D
 
 var powerup_list: Array[String] = [
 	"Speedup +15 for 10s",
-	"Attack +10 for 10s"
+	"Attack +10 for 10s",
+	"Heal +10"
 ]
 
 var selected_powerup: String = ""
@@ -23,6 +24,9 @@ func apply_powerup() -> void:
 		
 	elif selected_powerup == "Attack +10 for 10s":
 		sprite2d.modulate = Color.RED
+	
+	elif selected_powerup == "Heal +10":
+		sprite2d.modulate = Color.GREEN
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -35,3 +39,6 @@ func apply_buff() -> void:
 		Events.speed_buff()
 	elif selected_powerup == "Attack +10 for 10s":
 		Events.damage_buff()
+	elif selected_powerup == "Heal +10":
+		Events.heal_buff()
+		

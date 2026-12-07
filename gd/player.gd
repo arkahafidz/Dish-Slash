@@ -21,6 +21,7 @@ func _ready() -> void:
 	Events.buff_added_speed.connect(buff_added_speed)
 	Events.buff_removed_power.connect(buff_removed_power)
 	Events.buff_removed_speed.connect(buff_removed_speed)
+	Events.health_label_triggered.connect(buff_health)
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
@@ -56,6 +57,9 @@ func player_moving(moving: bool) -> void:
 		print("B")
 	
 func take_dmg_plr(amount: int) -> void:
+	sprite.modulate = Color.RED
+	var tween = create_tween()
+	tween.tween_property(sprite, "modulate", Color.WHITE, 0.15)
 	Events.player_hp -= amount
 	health_ui()
 	if Events.player_hp <= 0:
@@ -95,3 +99,9 @@ func buff_removed_power() -> void:
 	
 func buff_removed_speed() -> void:
 	Poweruplabel2.visible = false
+	
+func buff_health() -> void:
+	var tween = create_tween()
+	health_label.label_settings.font_color = Color.GREEN
+	tween.tween_property(health_label, "label_settings:font_color", Color.WHITE, 0.2)
+	health_ui()

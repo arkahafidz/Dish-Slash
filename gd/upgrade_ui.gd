@@ -55,16 +55,17 @@ func _on_card_pickup(index_card: int) -> void:
 			_trigger_close_upg()
 		"Add +2 Damage":
 			Events.game_running = true
-			Events.player_dmg += 2
+			Events.player_dmg_mod += 2
 			_trigger_close_upg()
 		"Add +1 Knife":
 			Events.game_running = true
 			Events.knife += 1
 			Events.trigger_upgrade_knife.emit()
 			_trigger_close_upg()
+			Events.check_weapon()
 		"Add +5 Damage":
 			Events.game_running = true
-			Events.player_dmg += 5
+			Events.player_dmg_mod += 5
 			_trigger_close_upg()
 		"Heal +10 HP":
 			Events.game_running = true

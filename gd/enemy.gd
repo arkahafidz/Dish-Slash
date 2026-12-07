@@ -37,6 +37,7 @@ func take_dmg(amount: int) -> void:
 	var tween = create_tween()
 	tween.tween_property(self, "modulate", Color.WHITE, 0.15)
 	_enemy_hp -= amount
+	position += global_position.direction_to(player.global_position) * -50
 	if _enemy_hp <= 0: 
 
 		var coins_new = coins_scene.instantiate()
