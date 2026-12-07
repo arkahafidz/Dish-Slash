@@ -3,17 +3,24 @@ extends CharacterBody2D
 @onready var orbit_loc: Node2D = $center
 @onready var health_label: Label = $"../StatusUI/HealthLabel"
 @onready var Poweruplabel: Label = $"../StatusUI/VBoxContainer/PowerupInfo"
+@onready var Poweruplabel2: Label = $"../StatusUI/VBoxContainer/PowerupInfo2"
 
 @export var orbit_range: float = 50.0
 @export var knife_scene: PackedScene
+
+var is_moving = false
+var walk_anim: Tween
+@onready var sprite: Sprite2D = $Sprite2D
 
 func _ready() -> void:
 	health_ui()
 	update_knives(Events.knife)	
 	Events.trigger_upgrade_knife.connect(knife_update_triggered)
-	check_weapon()
-	Events.buff_added.connect(buff_added)
-	Events.buff_removed.connect(buff_removed)
+	Events.check_weapon()
+	Events.buff_added_power.connect(buff_added_power)
+	Events.buff_added_speed.connect(buff_added_speed)
+	Events.buff_removed_power.connect(buff_removed_power)
+	Events.buff_removed_speed.connect(buff_removed_speed)
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
@@ -21,11 +28,39 @@ func _physics_process(delta: float) -> void:
 		velocity = dir * Events.player_walkspeed
 		move_and_slide()
 		orbit_loc.rotation += Events.knife_swing_spd * delta
+		
+		var currently_moving = dir.length() > 0.0
+		if currently_moving != is_moving:
+			is_moving = currently_moving
+			player_moving(is_moving)
+		
+		if Events.speed_buff_timer > 0.0:
+			buff_added_speed()
+			
+		if Events.damage_buff_timer > 0.0:
+			buff_added_power()
+	
+func player_moving(moving: bool) -> void:
+	if moving:
+		print("A")
+		if walk_anim and walk_anim.is_valid():
+			walk_anim.kill()
+		walk_anim = create_tween().set_loops()
+		walk_anim.tween_property(sprite, "rotation_degrees", 15.0, 0.2).set_trans(Tween.TRANS_LINEAR)
+		walk_anim.tween_property(sprite, "rotation_degrees", -15.0, 0.2).set_trans(Tween.TRANS_LINEAR)
+		walk_anim.tween_property(sprite, "rotation_degrees", 0.0, 0.2).set_trans(Tween.TRANS_LINEAR)
+	else:
+		if walk_anim and walk_anim.is_valid():
+			walk_anim.kill()
+		sprite.rotation_degrees = 0.0
+		print("B")
 	
 func take_dmg_plr(amount: int) -> void:
 	Events.player_hp -= amount
 	health_ui()
 	if Events.player_hp <= 0:
+		if walk_anim and walk_anim.is_valid():
+			walk_anim.kill()
 		Events.player_died.emit()
 		Events.game_running = false
 
@@ -46,28 +81,17 @@ func update_knives(amount: int) -> void:
 		
 func knife_update_triggered() -> void:
 	update_knives(Events.knife)
-	
-func check_weapon() -> void:
-	if Events.knife_bought == true and Events.knife_equipped == true:
-		Events.player_dmg = 2
-		Events.knife_swing_spd = 10
-		Events.change_to_knife.emit()
-	elif Events.hammer_bought == true and Events.hammer_equipped == true:
-		Events.player_dmg = 10
-		Events.knife_swing_spd = 5
-		Events.change_to_hammer.emit()
-	elif Events.chainsaw_bought == true and Events.chainsaw_equipped == true:
-		Events.player_dmg = 15
-		Events.knife_swing_spd = 8
-		Events.change_to_chainsaw.emit()
-		
-func buff_added(line: String) -> void:
-	var lines := Poweruplabel.text.split("\n", false)
-	if line not in lines:
-		lines.append(line)
-	Poweruplabel.text = "\n".join(lines)
 
-func buff_removed(line: String) -> void:
-	var lines := Poweruplabel.text.split("\n", false)
-	lines.erase(line)
-	Poweruplabel.text = "\n".join(lines)
+func buff_added_power() -> void:
+	Poweruplabel.visible = true
+	Poweruplabel.text = "Damage +10 for " + str(int(ceil(Events.damage_buff_timer))) + "s"
+	
+func buff_added_speed() -> void:
+	Poweruplabel2.visible = true
+	Poweruplabel2.text = "Speed +15 for " + str(int(ceil(Events.speed_buff_timer))) + "s"
+
+func buff_removed_power() -> void:
+	Poweruplabel.visible = false
+	
+func buff_removed_speed() -> void:
+	Poweruplabel2.visible = false

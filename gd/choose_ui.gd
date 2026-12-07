@@ -96,13 +96,9 @@ func equip_knife() -> void:
 	
 	if Events.hammer_bought == true:
 		hammerbtn.text = "Equip"
-	else:
-		return
 	
 	if Events.chainsaw_bought == true:
 		chainsawbtn.text = "Equip"
-	else:
-		return
 	
 func back() -> void:
 	chooselayer.visible = false

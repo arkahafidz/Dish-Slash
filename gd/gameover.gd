@@ -13,3 +13,4 @@ func show_gameover() -> void:
 func restart() -> void:
 	Events.reset_var()
 	get_tree().reload_current_scene()
+	Events.check_weapon()

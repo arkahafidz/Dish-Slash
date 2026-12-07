@@ -13,3 +13,4 @@ func play_pressed() -> void:
 	mainmenu.visible = false
 	StatusUI.visible = true
 	Events.game_running = true
+	Events.check_weapon()
