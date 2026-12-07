@@ -22,6 +22,9 @@ func _ready() -> void:
 	Events.buff_removed_power.connect(buff_removed_power)
 	Events.buff_removed_speed.connect(buff_removed_speed)
 	Events.health_label_triggered.connect(buff_health)
+	Events.change_to_normalchar.connect(apply_normalchar)
+	Events.change_to_athletechar.connect(apply_athletechar)
+	Events.change_to_bodybuilderchar.connect(apply_bodybuilderchar)
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
@@ -61,7 +64,7 @@ func take_dmg_plr(amount: int) -> void:
 	var tween = create_tween()
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.15)
 	Events.player_hp -= amount
-	health_ui()
+	health_deal_dmgs()
 	if Events.player_hp <= 0:
 		if walk_anim and walk_anim.is_valid():
 			walk_anim.kill()
@@ -105,3 +108,19 @@ func buff_health() -> void:
 	health_label.label_settings.font_color = Color.GREEN
 	tween.tween_property(health_label, "label_settings:font_color", Color.WHITE, 0.2)
 	health_ui()
+	
+func health_deal_dmgs() -> void:
+	var tween = create_tween()
+	health_label.label_settings.font_color = Color.RED
+	tween.tween_property(health_label, "label_settings:font_color", Color.WHITE, 0.2)
+	health_ui()
+
+func apply_normalchar() -> void:
+	sprite.modulate = Color.WHITE
+	
+func apply_athletechar() -> void:
+	sprite.modulate = Color.BLUE
+
+func apply_bodybuilderchar() -> void:
+	sprite.modulate = Color.RED
+	

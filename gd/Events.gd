@@ -6,6 +6,9 @@ signal player_died
 signal change_to_knife
 signal change_to_hammer
 signal change_to_chainsaw
+signal change_to_normalchar
+signal change_to_athletechar
+signal change_to_bodybuilderchar
 signal item_drop_enemy
 signal buff_added_power
 signal buff_added_speed
@@ -15,8 +18,12 @@ signal health_label_triggered
 
 var game_running = true
 
-var player_hp: int = 20
-var player_walkspeed: int = 400
+var player_hp = player_hp_base + player_hp_mod
+var player_walkspeed = player_walkspeed_base + player_walkspeed_mod
+var player_hp_base: int = 20
+var player_walkspeed_base: int = 400
+var player_hp_mod: int = 0
+var player_walkspeed_mod: int = 0
 var player_dmg_base: int = 5
 var player_dmg_mod: int = 0
 var player_dmg = player_dmg_base + player_dmg_mod
@@ -26,6 +33,9 @@ var knife_swing_spd: int = 10
 var hammer_cost = 100
 var chainsaw_cost = 500
 
+var athlete_cost = 50
+var bodybuilder_cost = 75
+
 var knife_equipped = true
 var hammer_equipped = false
 var chainsaw_equipped = false
@@ -33,6 +43,14 @@ var chainsaw_equipped = false
 var knife_bought = true
 var hammer_bought = false
 var chainsaw_bought = false
+
+var normalchar_equipped = true
+var athletechar_equipped = false
+var bodybuilderchar_equipped = false
+
+var normalchar_bought = true
+var athletechar_bought = false
+var bodybuilderchar_bought = false
 
 var enemy_hp: int = 20
 var enemy_dmg: int = 2
@@ -90,6 +108,20 @@ func check_weapon() -> void:
 		Events.player_dmg_base = 15
 		Events.knife_swing_spd = 8
 		Events.change_to_chainsaw.emit()
+		
+func check_class() -> void:
+	if Events.normalchar_bought == true and Events.normalchar_equipped == true:
+		Events.player_dmg_base = 5
+		Events.player_walkspeed_base = 10
+		Events.change_to_normalchar.emit()
+	elif Events.athletechar_bought == true and Events.athletechar_equipped == true:
+		Events.player_dmg_base = 2
+		Events.player_walkspeed_base = 30
+		Events.change_to_athletechar.emit()
+	elif Events.bodybuilderchar_bought == true and Events.bodybuilderchar_equipped == true:
+		Events.player_dmg_base = 30
+		Events.player_walkspeed_base = 5
+		Events.change_to_bodybuilderchar.emit()
 		
 func reset_var() -> void:
 	player_hp = 20
