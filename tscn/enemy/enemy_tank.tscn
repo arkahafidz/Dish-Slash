@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://dsa261f36f0bh"]
 
-[ext_resource type="Script" uid="uid://onldu268tqgu" path="res://gd/enemy_tank.gd" id="1_4rcep"]
+[ext_resource type="Script" uid="uid://blfns03y8v61r" path="res://gd/enemy/enemy.gd" id="1_4rcep"]
 [ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_6ynqq"]
+[ext_resource type="PackedScene" uid="uid://uhy088rr4iok" path="res://tscn/player/coins.tscn" id="2_7rhb8"]
+[ext_resource type="PackedScene" uid="uid://ie2h3msmke1b" path="res://tscn/player/powerup.tscn" id="3_v3hbv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
 size = Vector2(126, 129)
 
 [node name="Enemy_Tank" type="CharacterBody2D" unique_id=1130203405]
+collision_layer = 2
 script = ExtResource("1_4rcep")
+enemy_type = 2
+coins_scene = ExtResource("2_7rhb8")
+powerup_scene = ExtResource("3_v3hbv")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1414041683]
 position = Vector2(-157, 30)

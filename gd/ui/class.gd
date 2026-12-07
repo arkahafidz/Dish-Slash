@@ -34,13 +34,9 @@ func buy_athlete() -> void:
 		Events.normalchar_equipped = false
 		Events.bodybuilderchar_equipped = false
 		Events.check_class()
-	else:
-		return
 	
 	if Events.bodybuilderchar_bought == true:
 		bodybtn.text = "Equip"
-	else:
-		return
 
 func buy_bodybuilder() -> void:
 	if Events.money >= Events.bodybuilder_cost and Events.bodybuilderchar_bought == false:
@@ -53,40 +49,34 @@ func buy_bodybuilder() -> void:
 		Events.normalchar_equipped = false
 		Events.bodybuilderchar_equipped = true
 		Events.check_class()
-	else:
-		return
 		
 	if Events.athletechar_bought == true:
 		athletebtn.text = "Equip"
-	else:
-		return
 	
 func equip_athlete() -> void:
-	normalbtn.text = "Equip"
-	athletebtn.text = "Equipped"
-	Events.normalchar_equipped = false
-	Events.athletechar_equipped = true
-	Events.bodybuilderchar_equipped = false
-	Events.check_class()
+	if Events.athletechar_bought == true:
+		normalbtn.text = "Equip"
+		athletebtn.text = "Equipped"
+		Events.normalchar_equipped = false
+		Events.athletechar_equipped = true
+		Events.bodybuilderchar_equipped = false
+		Events.check_class()
 	
 	if Events.bodybuilderchar_bought == true:
 		bodybtn.text = "Equip"
-	else:
-		return
 	
 func equip_bodybuilder() -> void:
-	normalbtn.text = "Equip"
-	bodybtn.text = "Equipped"
-	Events.normalchar_equipped = false
-	Events.athletechar_equipped = false
-	Events.bodybuilderchar_equipped = true
-	Events.check_class()
+	if Events.bodybuilderchar_bought == true:
+		normalbtn.text = "Equip"
+		bodybtn.text = "Equipped"
+		Events.normalchar_equipped = false
+		Events.athletechar_equipped = false
+		Events.bodybuilderchar_equipped = true
+		Events.check_class()
 	
 	if Events.athletechar_bought == true:
 		athletebtn.text = "Equip"
-	else:
-		return
-	
+
 func equip_normal() -> void:
 	normalbtn.text = "Equipped"
 	Events.normalchar_equipped = true

@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var mainmenu: CanvasLayer = $"."
 @onready var selectmode: CanvasLayer = $"../SelectMode"
 @onready var objselect: CanvasLayer = $"../ObjectiveSelect"
+@onready var health_label: Label = $"../StatusUI/HealthLabel"
 
 
 func _ready() -> void:
@@ -25,6 +26,8 @@ func play_endless_pressed() -> void:
 	StatusUI.visible = true
 	Events.game_running = true
 	Events.check_weapon()
+	print(Events.player_hp)
+	health_label.text = "Health: " + str(Events.player_hp)
 	
 func play_obj_pressed() -> void:
 	selectmode.visible = false

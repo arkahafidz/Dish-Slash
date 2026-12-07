@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://duruutebin8g6"]
 
-[ext_resource type="Script" uid="uid://blfns03y8v61r" path="res://gd/enemy.gd" id="1_m7vtn"]
+[ext_resource type="Script" uid="uid://blfns03y8v61r" path="res://gd/enemy/enemy.gd" id="1_m7vtn"]
 [ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_6c4pm"]
+[ext_resource type="PackedScene" uid="uid://uhy088rr4iok" path="res://tscn/player/coins.tscn" id="2_8opls"]
+[ext_resource type="PackedScene" uid="uid://ie2h3msmke1b" path="res://tscn/player/powerup.tscn" id="3_gcg8i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
 size = Vector2(126, 129)
@@ -9,6 +11,8 @@ size = Vector2(126, 129)
 [node name="Enemy" type="CharacterBody2D" unique_id=1834085928]
 collision_layer = 2
 script = ExtResource("1_m7vtn")
+coins_scene = ExtResource("2_8opls")
+powerup_scene = ExtResource("3_gcg8i")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=110448965]
 position = Vector2(-157, 30)

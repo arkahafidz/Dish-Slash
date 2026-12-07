@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://be66xmvbpsgda"]
 
-[ext_resource type="Script" uid="uid://chqi3qvi3w7l7" path="res://gd/enemy_runner.gd" id="1_0c127"]
+[ext_resource type="Script" uid="uid://blfns03y8v61r" path="res://gd/enemy/enemy.gd" id="1_0c127"]
+[ext_resource type="PackedScene" uid="uid://uhy088rr4iok" path="res://tscn/player/coins.tscn" id="2_miicl"]
 [ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_q6iu2"]
+[ext_resource type="PackedScene" uid="uid://ie2h3msmke1b" path="res://tscn/player/powerup.tscn" id="3_oausf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
 size = Vector2(126, 129)
 
 [node name="Enemy_Runner" type="CharacterBody2D" unique_id=1001359943 groups=["enemy_runner"]]
+collision_layer = 2
 script = ExtResource("1_0c127")
+enemy_type = 1
+coins_scene = ExtResource("2_miicl")
+powerup_scene = ExtResource("3_oausf")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1190422086 groups=["enemy_runner"]]
 position = Vector2(-157, 30)

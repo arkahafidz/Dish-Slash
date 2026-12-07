@@ -14,13 +14,12 @@ var walk_anim: Tween
 
 func _ready() -> void:
 	health_ui()
-	update_knives(Events.knife)	
+	update_knives(Events.weapon_count)	
 	Events.trigger_upgrade_knife.connect(knife_update_triggered)
 	Events.check_weapon()
 	Events.buff_added_power.connect(buff_added_power)
 	Events.buff_added_speed.connect(buff_added_speed)
-	Events.buff_removed_power.connect(buff_removed_power)
-	Events.buff_removed_speed.connect(buff_removed_speed)
+	Events.buff_removed.connect(buff_removed)
 	Events.health_label_triggered.connect(buff_health)
 	Events.change_to_normalchar.connect(apply_normalchar)
 	Events.change_to_athletechar.connect(apply_athletechar)
@@ -31,7 +30,7 @@ func _physics_process(delta: float) -> void:
 		var dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		velocity = dir * Events.player_walkspeed
 		move_and_slide()
-		orbit_loc.rotation += Events.knife_swing_spd * delta
+		orbit_loc.rotation += Events.swing_speed * delta
 		
 		var currently_moving = dir.length() > 0.0
 		if currently_moving != is_moving:
@@ -62,9 +61,18 @@ func player_moving(moving: bool) -> void:
 func take_dmg_plr(amount: int) -> void:
 	sprite.modulate = Color.RED
 	var tween = create_tween()
-	tween.tween_property(sprite, "modulate", Color.WHITE, 0.15)
 	Events.player_hp -= amount
 	health_deal_dmgs()
+	
+	if Events.normalchar_equipped == true:
+		tween.tween_property(sprite, "modulate", Color.WHITE, 0.15)
+	
+	if Events.athletechar_equipped == true:
+		tween.tween_property(sprite, "modulate", Color.BLUE, 0.15)
+		
+	if Events.bodybuilderchar_equipped == true:
+		tween.tween_property(sprite, "modulate", Color.RED, 0.15)
+		
 	if Events.player_hp <= 0:
 		if walk_anim and walk_anim.is_valid():
 			walk_anim.kill()
@@ -87,7 +95,7 @@ func update_knives(amount: int) -> void:
 		new_knife.rotation = angle_wtvr + PI / 2
 		
 func knife_update_triggered() -> void:
-	update_knives(Events.knife)
+	update_knives(Events.weapon_count)
 
 func buff_added_power() -> void:
 	Poweruplabel.visible = true
@@ -97,12 +105,12 @@ func buff_added_speed() -> void:
 	Poweruplabel2.visible = true
 	Poweruplabel2.text = "Speed +15 for " + str(int(ceil(Events.speed_buff_timer))) + "s"
 
-func buff_removed_power() -> void:
-	Poweruplabel.visible = false
-	
-func buff_removed_speed() -> void:
-	Poweruplabel2.visible = false
-	
+func buff_removed() -> void:
+	if Events.damage_buff_timer <= 0.0:
+		Poweruplabel.visible = false
+	if Events.speed_buff_timer <= 0.0:
+		Poweruplabel2.visible = false
+
 func buff_health() -> void:
 	var tween = create_tween()
 	health_label.label_settings.font_color = Color.GREEN

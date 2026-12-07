@@ -34,13 +34,9 @@ func buy_hammer() -> void:
 		Events.knife_equipped = false
 		Events.chainsaw_equipped = false
 		Events.check_weapon()
-	else:
-		return
 	
 	if Events.chainsaw_bought == true:
 		chainsawbtn.text = "Equip"
-	else:
-		return
 
 func buy_chainsaw() -> void:
 	if Events.money >= Events.chainsaw_cost and Events.chainsaw_bought == false:
@@ -53,39 +49,33 @@ func buy_chainsaw() -> void:
 		Events.knife_equipped = false
 		Events.chainsaw_equipped = true
 		Events.check_weapon()
-	else:
-		return
 		
 	if Events.hammer_bought == true:
 		hammerbtn.text = "Equip"
-	else:
-		return
 	
 func equip_hammer() -> void:
-	knifebtn.text = "Equip"
-	hammerbtn.text = "Equipped"
-	Events.knife_equipped = false
-	Events.hammer_equipped = true
-	Events.chainsaw_equipped = false
-	Events.check_weapon()
-	
+	if Events.hammer_bought == true:
+		knifebtn.text = "Equip"
+		hammerbtn.text = "Equipped"
+		Events.knife_equipped = false
+		Events.hammer_equipped = true
+		Events.chainsaw_equipped = false
+		Events.check_weapon()
+		
 	if Events.chainsaw_bought == true:
 		chainsawbtn.text = "Equip"
-	else:
-		return
 	
 func equip_chainsaw() -> void:
-	knifebtn.text = "Equip"
-	chainsawbtn.text = "Equipped"
-	Events.knife_equipped = false
-	Events.hammer_equipped = false
-	Events.chainsaw_equipped = true
-	Events.check_weapon()
-	
+	if Events.chainsaw_bought == true:
+		knifebtn.text = "Equip"
+		chainsawbtn.text = "Equipped"
+		Events.knife_equipped = false
+		Events.hammer_equipped = false
+		Events.chainsaw_equipped = true
+		Events.check_weapon()
+
 	if Events.hammer_bought == true:
 		hammerbtn.text = "Equip"
-	else:
-		return
 	
 func equip_knife() -> void:
 	knifebtn.text = "Equipped"
@@ -103,4 +93,3 @@ func equip_knife() -> void:
 func back() -> void:
 	chooselayer.visible = false
 	mainmenu.visible = true
-	

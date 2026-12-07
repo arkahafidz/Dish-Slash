@@ -12,23 +12,25 @@ signal change_to_bodybuilderchar
 signal item_drop_enemy
 signal buff_added_power
 signal buff_added_speed
-signal buff_removed_power
-signal buff_removed_speed
+signal buff_removed
 signal health_label_triggered
 
 var game_running = true
 
-var player_hp = player_hp_base + player_hp_mod
-var player_walkspeed = player_walkspeed_base + player_walkspeed_mod
 var player_hp_base: int = 20
 var player_walkspeed_base: int = 400
+var player_dmg_base: int = 5
+
 var player_hp_mod: int = 0
 var player_walkspeed_mod: int = 0
-var player_dmg_base: int = 5
 var player_dmg_mod: int = 0
+
+var player_hp = player_hp_base + player_hp_mod
+var player_walkspeed = player_walkspeed_base + player_walkspeed_mod
 var player_dmg = player_dmg_base + player_dmg_mod
-var knife: int = 1
-var knife_swing_spd: int = 10
+
+var weapon_count: int = 1
+var swing_speed: int = 10
 
 var hammer_cost = 100
 var chainsaw_cost = 500
@@ -74,20 +76,29 @@ var kills: int = 0
 var total_kills: int = 0
 var money: int = 1000
 
+var minimum_upgrade: int = 20
+
 func _process(delta: float) -> void:
-	if speed_buff_timer > 0.0:
+	if speed_buff_timer > 0.0 and game_running == true:
 		speed_buff_timer -= delta
 		if speed_buff_timer <= 0.0:
 			speed_buff_timer = 0.0
-			player_walkspeed -= 15
-			buff_removed_speed.emit()
+			player_walkspeed_mod -= 15
+			buff_removed.emit()
+			recalculate_var()
 			
-	if damage_buff_timer > 0.0:
+	if damage_buff_timer > 0.0 and game_running == true:
 		damage_buff_timer -= delta
 		if damage_buff_timer <= 0.0:
 			damage_buff_timer = 0.0
 			player_dmg_mod -= 10
-			buff_removed_power.emit()
+			buff_removed.emit()
+			recalculate_var()
+
+func recalculate_var() -> void:
+	player_hp = player_hp_base + player_hp_mod
+	player_dmg = player_dmg_base + player_dmg_mod
+	player_walkspeed = player_walkspeed_base + player_walkspeed_mod
 
 func add_kills() -> void:
 	money += 5
@@ -96,58 +107,67 @@ func add_kills() -> void:
 	enemy_killed.emit()
 	
 func check_weapon() -> void:
-	if Events.knife_bought == true and Events.knife_equipped == true:
-		Events.player_dmg_base = 5
-		Events.knife_swing_spd = 10
-		Events.change_to_knife.emit()
-	elif Events.hammer_bought == true and Events.hammer_equipped == true:
-		Events.player_dmg_base = 10
-		Events.knife_swing_spd = 5
-		Events.change_to_hammer.emit()
-	elif Events.chainsaw_bought == true and Events.chainsaw_equipped == true:
+	if knife_bought == true and knife_equipped == true:
+		player_dmg_base = 5
+		swing_speed = 10
+		change_to_knife.emit()
+		recalculate_var()
+	elif hammer_bought == true and hammer_equipped == true:
+		player_dmg_base = 10
+		swing_speed = 5
+		change_to_hammer.emit()
+		recalculate_var()
+	elif Events.chainsaw_bought == true and chainsaw_equipped == true:
 		Events.player_dmg_base = 15
-		Events.knife_swing_spd = 8
+		Events.swing_speed = 8
 		Events.change_to_chainsaw.emit()
+		recalculate_var()
 		
 func check_class() -> void:
-	if Events.normalchar_bought == true and Events.normalchar_equipped == true:
-		Events.player_dmg_base = 5
-		Events.player_walkspeed_base = 10
-		Events.change_to_normalchar.emit()
-	elif Events.athletechar_bought == true and Events.athletechar_equipped == true:
-		Events.player_dmg_base = 2
-		Events.player_walkspeed_base = 30
-		Events.change_to_athletechar.emit()
-	elif Events.bodybuilderchar_bought == true and Events.bodybuilderchar_equipped == true:
-		Events.player_dmg_base = 30
-		Events.player_walkspeed_base = 5
-		Events.change_to_bodybuilderchar.emit()
+	if normalchar_bought == true and normalchar_equipped == true:
+		player_hp_base = 20
+		player_walkspeed_base = 400
+		change_to_normalchar.emit()
+		recalculate_var()
+	elif athletechar_bought == true and athletechar_equipped == true:
+		player_hp_base = 10
+		player_walkspeed_base = 700
+		change_to_athletechar.emit()
+		recalculate_var()
+	elif bodybuilderchar_bought == true and bodybuilderchar_equipped == true:
+		player_hp_base = 40
+		player_walkspeed_base = 200
+		change_to_bodybuilderchar.emit()
+		recalculate_var()
 		
 func reset_var() -> void:
-	player_hp = 20
-	player_dmg_base = 5
+	player_hp_mod = 0
 	player_dmg_mod = 0
-	player_walkspeed = 400
-	knife = 1
+	player_walkspeed_mod = 0
+	weapon_count = 1
 	enemy_spawnrate = 2
 	current_wave = 1
 	kills = 0
 	total_kills = 0
-	
+	damage_buff_timer = 0.0
+	speed_buff_timer = 0.0
+	minimum_upgrade = 20
+
 func speed_buff() -> void:
 	if speed_buff_timer <= 0.0:
-		player_walkspeed += 15
+		player_walkspeed_mod += 15
+		recalculate_var()
 	speed_buff_timer = 10
 	buff_added_speed.emit()
 	
 func damage_buff() -> void:
 	if damage_buff_timer <= 0.0:
 		player_dmg_mod += 10
+		recalculate_var()
 	damage_buff_timer = 10
 	buff_added_power.emit()
 	
 func heal_buff() -> void:
-	player_hp += 10
+	player_hp_mod += 10
+	recalculate_var()
 	health_label_triggered.emit()
-
-	

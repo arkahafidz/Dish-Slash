@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://tsu400286q4m"]
 
-[ext_resource type="Script" uid="uid://dmmgp0g4o3kmy" path="res://gd/player.gd" id="1_ewaw7"]
-[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_qtm2r"]
-[ext_resource type="PackedScene" uid="uid://ctmodc2jj1w3v" path="res://tscn/knife.tscn" id="3_8kplt"]
-[ext_resource type="PackedScene" uid="uid://duruutebin8g6" path="res://tscn/enemy.tscn" id="4_a7rub"]
-[ext_resource type="Script" uid="uid://dggyilqx5j14t" path="res://gd/enemyspawner.gd" id="4_g6ans"]
-[ext_resource type="Script" uid="uid://cnac1feuux786" path="res://gd/upgrade_ui.gd" id="6_8kplt"]
-[ext_resource type="PackedScene" uid="uid://dsa261f36f0bh" path="res://tscn/enemy_tank.tscn" id="6_mn4ff"]
-[ext_resource type="PackedScene" uid="uid://be66xmvbpsgda" path="res://tscn/enemy_runner.tscn" id="7_mn4ff"]
-[ext_resource type="Script" uid="uid://cohio16j1lrf" path="res://gd/main_menu.gd" id="8_q8ief"]
-[ext_resource type="Script" uid="uid://chenaxb2ob626" path="res://gd/gameover.gd" id="9_ap273"]
-[ext_resource type="Script" uid="uid://brbydym5b26qg" path="res://gd/choose_ui.gd" id="11_mn4ff"]
-[ext_resource type="Script" uid="uid://u0ulloy6xy83" path="res://tscn/class_layer.gd" id="12_d2uin"]
+[ext_resource type="Script" uid="uid://dmmgp0g4o3kmy" path="res://gd/player/player.gd" id="1_2phf4"]
+[ext_resource type="PackedScene" uid="uid://ctmodc2jj1w3v" path="res://tscn/player/knife.tscn" id="2_mdsrl"]
+[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="3_fuvc0"]
+[ext_resource type="Script" uid="uid://dggyilqx5j14t" path="res://gd/enemy/enemyspawner.gd" id="4_b7ebu"]
+[ext_resource type="PackedScene" uid="uid://duruutebin8g6" path="res://tscn/enemy/enemy.tscn" id="5_rwl3i"]
+[ext_resource type="PackedScene" uid="uid://dsa261f36f0bh" path="res://tscn/enemy/enemy_tank.tscn" id="6_rtk06"]
+[ext_resource type="PackedScene" uid="uid://be66xmvbpsgda" path="res://tscn/enemy/enemy_runner.tscn" id="7_3g31h"]
+[ext_resource type="Script" uid="uid://cnac1feuux786" path="res://gd/ui/upgrade_ui.gd" id="8_og52d"]
+[ext_resource type="Script" uid="uid://cohio16j1lrf" path="res://gd/ui/main_menu.gd" id="9_aw32u"]
+[ext_resource type="Script" uid="uid://chenaxb2ob626" path="res://gd/ui/game_over.gd" id="10_bylmc"]
+[ext_resource type="Script" uid="uid://brbydym5b26qg" path="res://gd/ui/weapon.gd" id="11_hbj6v"]
+[ext_resource type="Script" uid="uid://u0ulloy6xy83" path="res://gd/ui/class.gd" id="12_jp4t1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 size = Vector2(130, 129)
@@ -41,18 +41,18 @@ font_size = 79
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1764962030 groups=["Player"]]
 position = Vector2(581, 317)
-script = ExtResource("1_ewaw7")
-knife_scene = ExtResource("3_8kplt")
+script = ExtResource("1_2phf4")
+knife_scene = ExtResource("2_mdsrl")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=797737493 groups=["Player"]]
-texture = ExtResource("2_qtm2r")
+texture = ExtResource("3_fuvc0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1316536962 groups=["Player"]]
 shape = SubResource("RectangleShape2D_pll8k")
 
 [node name="center" type="Node2D" parent="Player" unique_id=134118771 groups=["Player"]]
 
-[node name="Knive" parent="Player/center" unique_id=2101650525 instance=ExtResource("3_8kplt")]
+[node name="Knive" parent="Player/center" unique_id=2101650525 instance=ExtResource("2_mdsrl")]
 position = Vector2(0, -144)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2137367137]
@@ -60,10 +60,10 @@ position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
 [node name="enemyspawner" type="Node2D" parent="Player" unique_id=459547658]
-script = ExtResource("4_g6ans")
-enemy_scene = ExtResource("4_a7rub")
-enemy_tank_scene = ExtResource("6_mn4ff")
-enemy_runner_scene = ExtResource("7_mn4ff")
+script = ExtResource("4_b7ebu")
+enemy_scene = ExtResource("5_rwl3i")
+enemy_tank_scene = ExtResource("6_rtk06")
+enemy_runner_scene = ExtResource("7_3g31h")
 
 [node name="StatusUI" type="CanvasLayer" parent="." unique_id=178770042]
 
@@ -123,7 +123,7 @@ label_settings = SubResource("LabelSettings_8d387")
 vertical_alignment = 1
 
 [node name="UpgradeUI" type="CanvasLayer" parent="." unique_id=1748252288]
-script = ExtResource("6_8kplt")
+script = ExtResource("8_og52d")
 
 [node name="Upg_Label" type="Label" parent="UpgradeUI" unique_id=248112074]
 visible = false
@@ -183,7 +183,7 @@ offset_bottom = 589.0
 text = "Upgrade"
 
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=1240821474]
-script = ExtResource("8_q8ief")
+script = ExtResource("9_aw32u")
 
 [node name="GameTitle" type="Label" parent="MainMenu" unique_id=646800111]
 offset_left = 389.0
@@ -219,7 +219,7 @@ text = "Choose Weapon"
 
 [node name="Gameover" type="CanvasLayer" parent="." unique_id=739009484]
 visible = false
-script = ExtResource("9_ap273")
+script = ExtResource("10_bylmc")
 
 [node name="Label" type="Label" parent="Gameover" unique_id=1784839180]
 offset_left = 389.0
@@ -242,7 +242,7 @@ text = "Restart
 
 [node name="ChooseWeapon" type="CanvasLayer" parent="." unique_id=1176451566]
 visible = false
-script = ExtResource("11_mn4ff")
+script = ExtResource("11_hbj6v")
 
 [node name="KnifeLabel" type="Label" parent="ChooseWeapon" unique_id=1336516047]
 offset_left = 247.0
@@ -354,7 +354,7 @@ text = "Coming Soon"
 
 [node name="ClassLayer" type="CanvasLayer" parent="." unique_id=1793661905]
 visible = false
-script = ExtResource("12_d2uin")
+script = ExtResource("12_jp4t1")
 
 [node name="NormalLabel" type="Label" parent="ClassLayer" unique_id=1622413468]
 offset_left = 247.0
@@ -362,7 +362,7 @@ offset_top = 476.0
 offset_right = 389.0
 offset_bottom = 577.0
 text = "Normal
-Strength: ++
+Durability: ++
 Walkspeed: ++
 Cost: 0"
 
@@ -379,7 +379,7 @@ offset_top = 476.0
 offset_right = 659.0
 offset_bottom = 577.0
 text = "Athlete
-Strength: +
+Durability: +
 Walkspeed: +++
 Cost: 50"
 
@@ -397,7 +397,7 @@ offset_top = 476.0
 offset_right = 912.0
 offset_bottom = 577.0
 text = "Body builder
-Strength: +++
+Durability: +++
 Walkspeed: +
 Cost: 75"
 

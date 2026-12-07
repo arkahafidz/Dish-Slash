@@ -7,7 +7,9 @@ extends CanvasLayer
 @onready var upg_btn3 = $Upg_Btn3
 @onready var upg_label3 = $Upg_Label3
 
-@onready var healthlabel = $"../StatusUI/HealthLabel"
+@onready var kills_label = $"../StatusUI/KillsLabel"
+
+@onready var health_label = $"../StatusUI/HealthLabel"
 
 var u = false
 
@@ -46,12 +48,12 @@ func _on_card_pickup(index_card: int) -> void:
 	match picked_upgrade: 
 		"Heal +5 HP":
 			Events.game_running = true
-			Events.player_hp += 5
-			healthlabel.text = "Health: " + str(Events.player_hp)
+			Events.player_hp_mod += 5
+			health_label.text = "Health: " + str(Events.player_hp)
 			_trigger_close_upg()
 		"Add +10 Walkspeed":
 			Events.game_running = true
-			Events.player_walkspeed += 10
+			Events.player_walkspeed_mod  += 10
 			_trigger_close_upg()
 		"Add +2 Damage":
 			Events.game_running = true
@@ -59,7 +61,7 @@ func _on_card_pickup(index_card: int) -> void:
 			_trigger_close_upg()
 		"Add +1 Knife":
 			Events.game_running = true
-			Events.knife += 1
+			Events.weapon_count += 1
 			Events.trigger_upgrade_knife.emit()
 			_trigger_close_upg()
 			Events.check_weapon()
@@ -69,15 +71,17 @@ func _on_card_pickup(index_card: int) -> void:
 			_trigger_close_upg()
 		"Heal +10 HP":
 			Events.game_running = true
-			Events.player_hp += 10
-			healthlabel.text = "Health: " + str(Events.player_hp)
+			Events.player_hp_mod += 10
+			health_label.text = "Health: " + str(Events.player_hp)
 			_trigger_close_upg()
 			
 			
 func _trigger_upgrade() -> void:
-	if Events.kills >= 20:
+	if Events.kills >= Events.minimum_upgrade:
+		Events.minimum_upgrade *= 1.5
 		Events.game_running = false
 		Events.kills = 0
+		kills_label.text = "Score: " + str(Events.kills)
 		randomizer_card_upg()
 		upg_btn1.visible = true
 		upg_btn2.visible = true
