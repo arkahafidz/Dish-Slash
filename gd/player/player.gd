@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var health_label: Label = $"../StatusUI/HealthLabel"
 @onready var Poweruplabel: Label = $"../StatusUI/VBoxContainer/PowerupInfo"
 @onready var Poweruplabel2: Label = $"../StatusUI/VBoxContainer/PowerupInfo2"
+@onready var plus_label: Label = $"../StatusUI/PlusLabel"
 
 @export var orbit_range: float = 50.0
 @export var knife_scene: PackedScene
@@ -24,6 +25,7 @@ func _ready() -> void:
 	Events.change_to_normalchar.connect(apply_normalchar)
 	Events.change_to_athletechar.connect(apply_athletechar)
 	Events.change_to_bodybuilderchar.connect(apply_bodybuilderchar)
+	Events.coins_label_triggered.connect(coins_label_plus)
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
@@ -32,31 +34,11 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		orbit_loc.rotation += Events.swing_speed * delta
 		
-		var currently_moving = dir.length() > 0.0
-		if currently_moving != is_moving:
-			is_moving = currently_moving
-			player_moving(is_moving)
-		
 		if Events.speed_buff_timer > 0.0:
 			buff_added_speed()
 			
 		if Events.damage_buff_timer > 0.0:
 			buff_added_power()
-	
-func player_moving(moving: bool) -> void:
-	if moving:
-		print("A")
-		if walk_anim and walk_anim.is_valid():
-			walk_anim.kill()
-		walk_anim = create_tween().set_loops()
-		walk_anim.tween_property(sprite, "rotation_degrees", 15.0, 0.2).set_trans(Tween.TRANS_LINEAR)
-		walk_anim.tween_property(sprite, "rotation_degrees", -15.0, 0.2).set_trans(Tween.TRANS_LINEAR)
-		walk_anim.tween_property(sprite, "rotation_degrees", 0.0, 0.2).set_trans(Tween.TRANS_LINEAR)
-	else:
-		if walk_anim and walk_anim.is_valid():
-			walk_anim.kill()
-		sprite.rotation_degrees = 0.0
-		print("B")
 	
 func take_dmg_plr(amount: int) -> void:
 	sprite.modulate = Color.RED
@@ -132,3 +114,18 @@ func apply_athletechar() -> void:
 func apply_bodybuilderchar() -> void:
 	sprite.modulate = Color.RED
 	
+func coins_label_plus() -> void:
+	var dup_label = plus_label.duplicate()
+	plus_label.get_parent().add_child(dup_label)
+	var current_y = dup_label.position.y
+	var current_x = dup_label.position.x
+	dup_label.position = Vector2(current_x + randi_range(-15, 15), current_y + randi_range(0, 15))
+	dup_label.visible = true
+	dup_label.text = "+5" 
+	await get_tree().create_timer(0.1).timeout
+	var tween = create_tween()
+	var tween_visible = create_tween()
+	tween.tween_property(dup_label, "position:y", current_y + 50, 0.5)
+	tween_visible.tween_property(dup_label, "modulate:a", 0, 0.5)
+	await tween.finished
+	dup_label.queue_free()

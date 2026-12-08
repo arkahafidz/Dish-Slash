@@ -1,6 +1,5 @@
 extends Node
 
-signal enemy_killed
 signal trigger_upgrade_knife
 signal player_died
 signal change_to_knife
@@ -14,6 +13,7 @@ signal buff_added_power
 signal buff_added_speed
 signal buff_removed
 signal health_label_triggered
+signal coins_label_triggered
 
 var game_running = true
 
@@ -101,10 +101,11 @@ func recalculate_var() -> void:
 	player_walkspeed = player_walkspeed_base + player_walkspeed_mod
 
 func add_kills() -> void:
-	money += 5
 	kills += 1
 	total_kills += 1
-	enemy_killed.emit()
+	
+func add_coins() -> void:
+	money += 5
 	
 func check_weapon() -> void:
 	if knife_bought == true and knife_equipped == true:

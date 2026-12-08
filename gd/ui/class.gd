@@ -19,14 +19,14 @@ func _ready() -> void:
 	backbtn.pressed.connect(back)
 	
 func open_class() -> void:
-	moneylabel.text = "Money: " + str(Events.money)
+	moneylabel.text = "Coins: " + str(Events.money)
 	classlayer.visible = true
 	mainmenu.visible = false
 	
 func buy_athlete() -> void:
 	if Events.money >= Events.athlete_cost and Events.athletechar_bought == false:
 		Events.money -= Events.athlete_cost
-		moneylabel.text = "Money: " + str(Events.money)
+		moneylabel.text = "Coins: " + str(Events.money)
 		normalbtn.text = "Equip"
 		athletebtn.text = "Equipped"
 		Events.athletechar_bought = true
@@ -41,7 +41,7 @@ func buy_athlete() -> void:
 func buy_bodybuilder() -> void:
 	if Events.money >= Events.bodybuilder_cost and Events.bodybuilderchar_bought == false:
 		Events.money -= Events.bodybuilder_cost
-		moneylabel.text = "Money: " + str(Events.money)
+		moneylabel.text = "Coins: " + str(Events.money)
 		normalbtn.text = "Equip"
 		bodybtn.text = "Equipped"
 		Events.bodybuilderchar_bought = true

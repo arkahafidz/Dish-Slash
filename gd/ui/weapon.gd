@@ -19,14 +19,14 @@ func _ready() -> void:
 	backbtn.pressed.connect(back)
 	
 func open_chooseui() -> void:
-	moneylabel.text = "Money: " + str(Events.money)
+	moneylabel.text = "Coins: " + str(Events.money)
 	chooselayer.visible = true
 	mainmenu.visible = false
 	
 func buy_hammer() -> void:
 	if Events.money >= Events.hammer_cost and Events.hammer_bought == false:
 		Events.money -= Events.hammer_cost
-		moneylabel.text = "Money: " + str(Events.money)
+		moneylabel.text = "Coins: " + str(Events.money)
 		knifebtn.text = "Equip"
 		hammerbtn.text = "Equipped"
 		Events.hammer_bought = true
@@ -41,7 +41,7 @@ func buy_hammer() -> void:
 func buy_chainsaw() -> void:
 	if Events.money >= Events.chainsaw_cost and Events.chainsaw_bought == false:
 		Events.money -= Events.chainsaw_cost
-		moneylabel.text = "Money: " + str(Events.money)
+		moneylabel.text = "Coins: " + str(Events.money)
 		knifebtn.text = "Equip"
 		chainsawbtn.text = "Equipped"
 		Events.chainsaw_bought = true

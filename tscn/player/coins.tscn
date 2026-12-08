@@ -6,14 +6,14 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_pll8k"]
 radius = 16.492422
 
-[node name="Coins" type="Area2D" unique_id=312696541]
+[node name="Coins" type="Area2D" unique_id=312696541 groups=["drops"]]
 script = ExtResource("1_kbgqd")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1398173646]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1398173646 groups=["drops"]]
 scale = Vector2(0.125, 0.09375)
 texture = ExtResource("1_a022e")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=459728049]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=459728049 groups=["drops"]]
 shape = SubResource("CircleShape2D_pll8k")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -6,9 +6,6 @@ extends CanvasLayer
 @onready var upg_label2 = $Upg_Label2
 @onready var upg_btn3 = $Upg_Btn3
 @onready var upg_label3 = $Upg_Label3
-
-@onready var kills_label = $"../StatusUI/KillsLabel"
-
 @onready var health_label = $"../StatusUI/HealthLabel"
 
 var u = false
@@ -17,7 +14,7 @@ var list_upgrades: Array[String] = [
 	"Heal +5 HP",
 	"Add +10 Walkspeed",
 	"Add +2 Damage",
-	"Add +1 Knife",
+	"Add +1 Weapon",
 	"Add +5 Damage",
 	"Heal +10 HP"
 ]
@@ -49,7 +46,8 @@ func _on_card_pickup(index_card: int) -> void:
 		"Heal +5 HP":
 			Events.game_running = true
 			Events.player_hp_mod += 5
-			health_label.text = "Health: " + str(Events.player_hp)
+			Events.player_hp = Events.player_hp_base + Events.player_hp_mod
+			Events.health_label_triggered.emit()
 			_trigger_close_upg()
 		"Add +10 Walkspeed":
 			Events.game_running = true
@@ -59,7 +57,7 @@ func _on_card_pickup(index_card: int) -> void:
 			Events.game_running = true
 			Events.player_dmg_mod += 2
 			_trigger_close_upg()
-		"Add +1 Knife":
+		"Add +1 Weapon":
 			Events.game_running = true
 			Events.weapon_count += 1
 			Events.trigger_upgrade_knife.emit()
@@ -73,15 +71,13 @@ func _on_card_pickup(index_card: int) -> void:
 			Events.game_running = true
 			Events.player_hp_mod += 10
 			health_label.text = "Health: " + str(Events.player_hp)
+			Events.health_label_triggered.emit()
 			_trigger_close_upg()
 			
-			
 func _trigger_upgrade() -> void:
-	if Events.kills >= Events.minimum_upgrade:
+	if Events.total_kills >= Events.minimum_upgrade:
 		Events.minimum_upgrade *= 1.5
 		Events.game_running = false
-		Events.kills = 0
-		kills_label.text = "Score: " + str(Events.kills)
 		randomizer_card_upg()
 		upg_btn1.visible = true
 		upg_btn2.visible = true
@@ -90,7 +86,6 @@ func _trigger_upgrade() -> void:
 		upg_label2.visible = true
 		upg_label3.visible = true
 		
-		
 func _trigger_close_upg() -> void:
 		upg_btn1.visible = false
 		upg_btn2.visible = false
@@ -98,4 +93,3 @@ func _trigger_close_upg() -> void:
 		upg_label1.visible = false
 		upg_label2.visible = false
 		upg_label3.visible = false
-	

@@ -13,7 +13,6 @@ var selected_powerup: String = ""
 func _ready() -> void:
 	randomize_powerup()
 	apply_powerup()
-	body_entered.connect(_on_body_entered)
 
 func randomize_powerup() -> void:
 	selected_powerup = powerup_list.pick_random()
@@ -41,4 +40,5 @@ func apply_buff() -> void:
 		Events.damage_buff()
 	elif selected_powerup == "Heal +10":
 		Events.heal_buff()
+		Events.health_label_triggered.emit()
 		

@@ -6,14 +6,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
 size = Vector2(28, 42)
 
-[node name="Powerup" type="Area2D" unique_id=1286716653]
+[node name="Powerup" type="Area2D" unique_id=1286716653 groups=["drops"]]
 script = ExtResource("1_5ibxl")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=922038147]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=922038147 groups=["drops"]]
 position = Vector2(0, -0.5000229)
 shape = SubResource("RectangleShape2D_k0c2n")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1744976837]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1744976837 groups=["drops"]]
 position = Vector2(0, -0.50000024)
 scale = Vector2(0.203125, 0.3203125)
 texture = ExtResource("2_gilm2")
