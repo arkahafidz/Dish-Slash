@@ -50,15 +50,7 @@ func take_dmg_plr(amount: int) -> void:
 	var tween = create_tween()
 	Events.player_hp -= amount
 	health_deal_dmgs()
-	
-	if Events.normalchar_equipped == true:
-		tween.tween_property(sprite, "modulate", Color.WHITE, 0.15)
-	
-	if Events.athletechar_equipped == true:
-		tween.tween_property(sprite, "modulate", Color.BLUE, 0.15)
-		
-	if Events.bodybuilderchar_equipped == true:
-		tween.tween_property(sprite, "modulate", Color.RED, 0.15)
+	tween.tween_property(sprite, "modulate", Color.WHITE, 0.15)
 		
 	if Events.player_hp <= 0:
 		if walk_anim and walk_anim.is_valid():

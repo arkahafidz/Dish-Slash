@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ctmodc2jj1w3v" path="res://tscn/player/knife.tscn" id="2_mdsrl"]
 [ext_resource type="Texture2D" uid="uid://ulukdb0xdipw" path="res://assets/chef.png" id="3_mdsrl"]
 [ext_resource type="Script" uid="uid://dggyilqx5j14t" path="res://gd/enemy/enemyspawner.gd" id="4_b7ebu"]
+[ext_resource type="Script" uid="uid://c62t40racmbl7" path="res://tscn/ui/camera_2d.gd" id="4_rwl3i"]
 [ext_resource type="PackedScene" uid="uid://duruutebin8g6" path="res://tscn/enemy/enemy.tscn" id="5_rwl3i"]
 [ext_resource type="PackedScene" uid="uid://dsa261f36f0bh" path="res://tscn/enemy/enemy_tank.tscn" id="6_rtk06"]
 [ext_resource type="PackedScene" uid="uid://be66xmvbpsgda" path="res://tscn/enemy/enemy_runner.tscn" id="7_3g31h"]
@@ -13,6 +14,7 @@
 [ext_resource type="Script" uid="uid://chenaxb2ob626" path="res://gd/ui/game_over.gd" id="10_bylmc"]
 [ext_resource type="Script" uid="uid://brbydym5b26qg" path="res://gd/ui/weapon.gd" id="11_hbj6v"]
 [ext_resource type="Script" uid="uid://u0ulloy6xy83" path="res://gd/ui/class.gd" id="12_jp4t1"]
+[ext_resource type="Script" uid="uid://cmj84oy4bjsum" path="res://tscn/ui/credit_layer.gd" id="14_fuvc0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 size = Vector2(97, 96)
@@ -66,6 +68,12 @@ outline_color = Color(0, 0, 0, 1)
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_pll8k"]
+font_size = 20
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
 [node name="Node2D" type="Node2D" unique_id=887480829]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1764962030 groups=["Player"]]
@@ -88,6 +96,7 @@ position = Vector2(0, -144)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2137367137]
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
+script = ExtResource("4_rwl3i")
 
 [node name="enemyspawner" type="Node2D" parent="Player" unique_id=459547658]
 script = ExtResource("4_b7ebu")
@@ -261,18 +270,25 @@ offset_right = 187.0
 offset_bottom = 387.0
 text = "Play"
 
+[node name="CreditButton" type="Button" parent="MainMenu" unique_id=732353142]
+offset_left = 52.0
+offset_top = 515.0
+offset_right = 187.0
+offset_bottom = 567.0
+text = "Credits"
+
 [node name="ClassButton" type="Button" parent="MainMenu" unique_id=685742490]
 offset_left = 52.0
-offset_top = 495.0
+offset_top = 456.0
 offset_right = 187.0
-offset_bottom = 547.0
+offset_bottom = 508.0
 text = "Choose Class"
 
 [node name="ChooseButton" type="Button" parent="MainMenu" unique_id=1545602062]
 offset_left = 52.0
-offset_top = 418.0
+offset_top = 396.0
 offset_right = 187.0
-offset_bottom = 470.0
+offset_bottom = 448.0
 text = "Choose Weapon"
 
 [node name="Gameover" type="CanvasLayer" parent="." unique_id=739009484]
@@ -462,6 +478,35 @@ text = "Coming Soon"
 [node name="ObjButton3" type="Button" parent="ObjectiveSelect/VBoxContainer" unique_id=513476610]
 layout_mode = 2
 text = "Coming Soon"
+
+[node name="CreditLayer" type="CanvasLayer" parent="." unique_id=1719381922]
+visible = false
+script = ExtResource("14_fuvc0")
+
+[node name="Back" type="Button" parent="CreditLayer" unique_id=246460439]
+offset_left = 30.0
+offset_top = 589.0
+offset_right = 81.0
+offset_bottom = 620.0
+text = "Back"
+
+[node name="Panel" type="Panel" parent="CreditLayer" unique_id=1716048954]
+offset_left = 30.0
+offset_top = 300.0
+offset_right = 428.0
+offset_bottom = 567.0
+
+[node name="Label" type="Label" parent="CreditLayer/Panel" unique_id=1799231087]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 17.0
+offset_right = 387.0
+offset_bottom = 138.0
+text = "Made with love <3
+
+Thanks to Karsiori for awesome foods! 
+https://karsiori.itch.io/"
+label_settings = SubResource("LabelSettings_pll8k")
 
 [connection signal="area_entered" from="Player/Magnet" to="Player/Magnet" method="_on_area_entered"]
 [connection signal="body_entered" from="Player/Magnet" to="Player/Magnet" method="_on_body_entered"]
