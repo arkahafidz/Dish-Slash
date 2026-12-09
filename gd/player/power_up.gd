@@ -19,13 +19,13 @@ func randomize_powerup() -> void:
 	
 func apply_powerup() -> void:
 	if selected_powerup == "Speedup +15 for 10s":
-		sprite2d.modulate = Color.BLUE
+		sprite2d.modulate = Color.SKY_BLUE
 		
 	elif selected_powerup == "Attack +10 for 10s":
-		sprite2d.modulate = Color.RED
+		sprite2d.modulate = Color.DARK_RED
 	
 	elif selected_powerup == "Heal +10":
-		sprite2d.modulate = Color.GREEN
+		sprite2d.modulate = Color.SEA_GREEN
 
 
 func _on_body_entered(body: Node2D) -> void:

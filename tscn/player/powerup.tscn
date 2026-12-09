@@ -1,21 +1,22 @@
 [gd_scene format=3 uid="uid://ie2h3msmke1b"]
 
 [ext_resource type="Script" uid="uid://bn20x5r8kgdsa" path="res://gd/player/power_up.gd" id="1_5ibxl"]
-[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_gilm2"]
+[ext_resource type="Texture2D" uid="uid://ddu0ilwfprjxv" path="res://assets/Cup of coffee.png" id="2_2ieik"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
-size = Vector2(28, 42)
+size = Vector2(39, 42)
 
 [node name="Powerup" type="Area2D" unique_id=1286716653 groups=["drops"]]
 script = ExtResource("1_5ibxl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=922038147 groups=["drops"]]
-position = Vector2(0, -0.5000229)
+position = Vector2(-0.5, -0.5000229)
 shape = SubResource("RectangleShape2D_k0c2n")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1744976837 groups=["drops"]]
-position = Vector2(0, -0.50000024)
-scale = Vector2(0.203125, 0.3203125)
-texture = ExtResource("2_gilm2")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=260672332]
+texture_filter = 1
+position = Vector2(2.3841858e-07, -1.0000004)
+scale = Vector2(1.2727273, 1.2727273)
+texture = ExtResource("2_2ieik")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

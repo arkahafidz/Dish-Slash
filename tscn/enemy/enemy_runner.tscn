@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://blfns03y8v61r" path="res://gd/enemy/enemy.gd" id="1_0c127"]
 [ext_resource type="PackedScene" uid="uid://uhy088rr4iok" path="res://tscn/player/coins.tscn" id="2_miicl"]
-[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_q6iu2"]
 [ext_resource type="PackedScene" uid="uid://ie2h3msmke1b" path="res://tscn/player/powerup.tscn" id="3_oausf"]
+[ext_resource type="Texture2D" uid="uid://betvdlvjii1ub" path="res://assets/Croissant.png" id="4_miicl"]
+[ext_resource type="PackedScene" uid="uid://ca6x0ofeon4r5" path="res://tscn/enemy/eyes.tscn" id="5_oausf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
 size = Vector2(126, 129)
@@ -27,9 +28,16 @@ shape = SubResource("RectangleShape2D_04yqd")
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_04yqd")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=399952375 groups=["enemy_runner"]]
-modulate = Color(0.48333794, 0.6493677, 1, 1)
-position = Vector2(2, -4)
-texture = ExtResource("2_q6iu2")
+[node name="Node2D" type="Node2D" parent="." unique_id=367320453]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=399952375 groups=["enemy_runner"]]
+texture_filter = 1
+position = Vector2(5.9604645e-08, 1.9073486e-06)
+scale = Vector2(4.0208344, 4.020833)
+texture = ExtResource("4_miicl")
+
+[node name="Eyes" parent="Node2D/Sprite2D" unique_id=745277502 instance=ExtResource("5_oausf")]
+position = Vector2(-6.2176147, -2.3718326e-06)
+scale = Vector2(0.13834192, 0.13834196)
 
 [connection signal="body_entered" from="Area2D" to="." method="on_body_entered"]

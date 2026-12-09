@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+@onready var upg_ui: CanvasLayer = $"."
 @onready var upg_btn1 = $Upg_Btn
 @onready var upg_label1 = $Upg_Label
 @onready var upg_btn2 = $Upg_Btn2
@@ -79,17 +80,7 @@ func _trigger_upgrade() -> void:
 		Events.minimum_upgrade *= 1.5
 		Events.game_running = false
 		randomizer_card_upg()
-		upg_btn1.visible = true
-		upg_btn2.visible = true
-		upg_btn3.visible = true
-		upg_label1.visible = true
-		upg_label2.visible = true
-		upg_label3.visible = true
+		upg_ui.visible = true
 		
 func _trigger_close_upg() -> void:
-		upg_btn1.visible = false
-		upg_btn2.visible = false
-		upg_btn3.visible = false
-		upg_label1.visible = false
-		upg_label2.visible = false
-		upg_label3.visible = false
+		upg_ui.visible = false

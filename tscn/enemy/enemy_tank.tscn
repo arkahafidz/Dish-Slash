@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://dsa261f36f0bh"]
 
 [ext_resource type="Script" uid="uid://blfns03y8v61r" path="res://gd/enemy/enemy.gd" id="1_4rcep"]
-[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_6ynqq"]
 [ext_resource type="PackedScene" uid="uid://uhy088rr4iok" path="res://tscn/player/coins.tscn" id="2_7rhb8"]
 [ext_resource type="PackedScene" uid="uid://ie2h3msmke1b" path="res://tscn/player/powerup.tscn" id="3_v3hbv"]
+[ext_resource type="Texture2D" uid="uid://bakltugi0efe7" path="res://assets/Burger.png" id="4_7rhb8"]
+[ext_resource type="PackedScene" uid="uid://ca6x0ofeon4r5" path="res://tscn/enemy/eyes.tscn" id="5_v3hbv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
 size = Vector2(126, 129)
@@ -27,9 +28,15 @@ shape = SubResource("RectangleShape2D_04yqd")
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_04yqd")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=321240589]
-modulate = Color(1, 0.675478, 0.6244368, 1)
-position = Vector2(1, 0)
-texture = ExtResource("2_6ynqq")
+[node name="Node2D" type="Node2D" parent="." unique_id=911762210]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=321240589]
+texture_filter = 1
+scale = Vector2(4.071429, 4.071429)
+texture = ExtResource("4_7rhb8")
+
+[node name="Eyes" parent="Node2D/Sprite2D" unique_id=745277502 instance=ExtResource("5_v3hbv")]
+position = Vector2(-5.6491227, 0)
+scale = Vector2(0.13662279, 0.13662279)
 
 [connection signal="body_entered" from="Area2D" to="." method="on_body_entered"]

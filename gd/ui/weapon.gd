@@ -3,19 +3,20 @@ extends CanvasLayer
 @onready var choosebtn: Button = $"../MainMenu/ChooseButton"
 @onready var chooselayer: CanvasLayer = $"."
 @onready var mainmenu: CanvasLayer = $"../MainMenu"
-@onready var knifebtn: Button = $KnifeButton
-@onready var hammerbtn: Button = $HammerButton
-@onready var chainsawbtn: Button = $ChainsawButton
+@onready var weapon_btn1: Button = $WeaponScroll/Weapon1/WeaponButton
+@onready var weapon_btn2: Button = $WeaponScroll/Weapon2/WeaponButton
+@onready var weapon_btn3: Button = $WeaponScroll/Weapon3/WeaponButton
 @onready var backbtn: Button = $Back
 @onready var moneylabel: Label = $MoneyLabel
 
 func _ready() -> void:
+	recheck_value()
 	choosebtn.pressed.connect(open_chooseui)
-	knifebtn.pressed.connect(equip_knife)
-	hammerbtn.pressed.connect(buy_hammer)
-	hammerbtn.pressed.connect(equip_hammer)
-	chainsawbtn.pressed.connect(buy_chainsaw)
-	chainsawbtn.pressed.connect(equip_chainsaw)
+	weapon_btn1.pressed.connect(equip_knife)
+	weapon_btn2.pressed.connect(buy_hammer)
+	weapon_btn2.pressed.connect(equip_hammer)
+	weapon_btn3.pressed.connect(buy_chainsaw)
+	weapon_btn3.pressed.connect(equip_chainsaw)
 	backbtn.pressed.connect(back)
 	
 func open_chooseui() -> void:
@@ -27,8 +28,8 @@ func buy_hammer() -> void:
 	if Events.money >= Events.hammer_cost and Events.hammer_bought == false:
 		Events.money -= Events.hammer_cost
 		moneylabel.text = "Coins: " + str(Events.money)
-		knifebtn.text = "Equip"
-		hammerbtn.text = "Equipped"
+		weapon_btn1.text = "Equip"
+		weapon_btn2.text = "Equipped"
 		Events.hammer_bought = true
 		Events.hammer_equipped = true
 		Events.knife_equipped = false
@@ -36,14 +37,14 @@ func buy_hammer() -> void:
 		Events.check_weapon()
 	
 	if Events.chainsaw_bought == true:
-		chainsawbtn.text = "Equip"
+		weapon_btn3.text = "Equip"
 
 func buy_chainsaw() -> void:
 	if Events.money >= Events.chainsaw_cost and Events.chainsaw_bought == false:
 		Events.money -= Events.chainsaw_cost
 		moneylabel.text = "Coins: " + str(Events.money)
-		knifebtn.text = "Equip"
-		chainsawbtn.text = "Equipped"
+		weapon_btn1.text = "Equip"
+		weapon_btn3.text = "Equipped"
 		Events.chainsaw_bought = true
 		Events.hammer_equipped = false
 		Events.knife_equipped = false
@@ -51,45 +52,57 @@ func buy_chainsaw() -> void:
 		Events.check_weapon()
 		
 	if Events.hammer_bought == true:
-		hammerbtn.text = "Equip"
+		weapon_btn2.text = "Equip"
 	
 func equip_hammer() -> void:
 	if Events.hammer_bought == true:
-		knifebtn.text = "Equip"
-		hammerbtn.text = "Equipped"
+		weapon_btn1.text = "Equip"
+		weapon_btn2.text = "Equipped"
 		Events.knife_equipped = false
 		Events.hammer_equipped = true
 		Events.chainsaw_equipped = false
 		Events.check_weapon()
 		
 	if Events.chainsaw_bought == true:
-		chainsawbtn.text = "Equip"
+		weapon_btn3.text = "Equip"
 	
 func equip_chainsaw() -> void:
 	if Events.chainsaw_bought == true:
-		knifebtn.text = "Equip"
-		chainsawbtn.text = "Equipped"
+		weapon_btn1.text = "Equip"
+		weapon_btn3.text = "Equipped"
 		Events.knife_equipped = false
 		Events.hammer_equipped = false
 		Events.chainsaw_equipped = true
 		Events.check_weapon()
 
 	if Events.hammer_bought == true:
-		hammerbtn.text = "Equip"
+		weapon_btn2.text = "Equip"
 	
 func equip_knife() -> void:
-	knifebtn.text = "Equipped"
+	weapon_btn1.text = "Equipped"
 	Events.knife_equipped = true
 	Events.hammer_equipped = false
 	Events.chainsaw_equipped = false
 	Events.check_weapon()
 	
 	if Events.hammer_bought == true:
-		hammerbtn.text = "Equip"
+		weapon_btn2.text = "Equip"
 	
 	if Events.chainsaw_bought == true:
-		chainsawbtn.text = "Equip"
+		weapon_btn3.text = "Equip"
 	
 func back() -> void:
 	chooselayer.visible = false
 	mainmenu.visible = true
+	
+func recheck_value() -> void:
+	if Events.knife_equipped == true:
+		weapon_btn1.text = "Equipped"
+	if Events.hammer_bought == true:
+		weapon_btn2.text = "Equip"
+		if Events.hammer_equipped == true:
+			weapon_btn2.text = "Equipped"
+	if Events.chainsaw_bought == true:
+		weapon_btn3.text = "Equip"
+		if Events.chainsaw_equipped == true:
+			weapon_btn3.text = "Equipped"

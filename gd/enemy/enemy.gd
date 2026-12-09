@@ -13,11 +13,15 @@ var player: Node2D
 @export var coins_scene: PackedScene
 @export var powerup_scene: PackedScene
 
-@onready var sprite2d: Sprite2D = $Sprite2D
+@onready var sprite2d: Node2D = $Node2D
+var base_y: float = 0.0
+var jumpedikd: bool = true
+var cd_jump: float = 0.0
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 	match_enemy_type()
+	base_y = sprite2d.position.y
 
 func _physics_process(delta: float) -> void:
 	cooldown -= delta
@@ -27,6 +31,9 @@ func _physics_process(delta: float) -> void:
 		var dir: Vector2 = global_position.direction_to(player.global_position)
 		velocity = dir * _enemy_walkspeed
 		move_and_slide()
+
+		if abs(dir.x) >= 0.05:
+			sprite2d.scale.x = -1.0 if dir.x > 0.0 else 1.0
 		
 	if cooldown <= 0.0 and Events.game_running == true and dead != true:
 		for i in get_slide_collision_count():
@@ -35,6 +42,9 @@ func _physics_process(delta: float) -> void:
 				colliderr.take_dmg_plr(_enemy_damage)
 				cooldown = 2
 				break
+				
+
+	
 
 func match_enemy_type() -> void:
 		match enemy_type:
@@ -99,5 +109,4 @@ func take_dmg(amount: int) -> void:
 			powerup_new.global_position = global_position
 			get_tree().current_scene.add_child.call_deferred(powerup_new)
 			Events.item_drop_enemy.emit()
-		
 		queue_free()

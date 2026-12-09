@@ -2,10 +2,9 @@ extends CanvasLayer
 
 @onready var StatusUI: CanvasLayer = $"../StatusUI"
 @onready var playbutton: Button = $PlayButton
-@onready var endlessbtn: Button = $"../SelectMode/EndlessButton"
-@onready var objbtn: Button = $"../SelectMode/ObjectiveButton"
+@onready var endlessbtn: Button = $EndlessButton
+@onready var objbtn: Button = $ObjectiveButton
 @onready var mainmenu: CanvasLayer = $"."
-@onready var selectmode: CanvasLayer = $"../SelectMode"
 @onready var objselect: CanvasLayer = $"../ObjectiveSelect"
 @onready var health_label: Label = $"../StatusUI/HealthLabel"
 @onready var wave_label: Label = $"../StatusUI/WaveLabel"
@@ -22,16 +21,16 @@ func _ready() -> void:
 	#objbtn.pressed.connect(play_obj_pressed)
 	
 func play_pressed() -> void:
-	mainmenu.visible = false
-	selectmode.visible = true
+	endlessbtn.visible = true
+	objbtn.visible = true
 	Events.check_weapon() 
 	
 func play_endless_pressed() -> void:
-	selectmode.visible = false
+	mainmenu.visible = false
 	StatusUI.visible = true
 	Events.game_running = true
 	print("Health: " + str(Events.player_hp) + " Wave: " + str(Events.current_wave))
 	
 func play_obj_pressed() -> void:
-	selectmode.visible = false
+	mainmenu.visible = false
 	objselect.visible = true

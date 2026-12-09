@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dmmgp0g4o3kmy" path="res://gd/player/player.gd" id="1_2phf4"]
 [ext_resource type="PackedScene" uid="uid://ctmodc2jj1w3v" path="res://tscn/player/knife.tscn" id="2_mdsrl"]
-[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="3_fuvc0"]
+[ext_resource type="Texture2D" uid="uid://ulukdb0xdipw" path="res://assets/chef.png" id="3_mdsrl"]
 [ext_resource type="Script" uid="uid://dggyilqx5j14t" path="res://gd/enemy/enemyspawner.gd" id="4_b7ebu"]
 [ext_resource type="PackedScene" uid="uid://duruutebin8g6" path="res://tscn/enemy/enemy.tscn" id="5_rwl3i"]
 [ext_resource type="PackedScene" uid="uid://dsa261f36f0bh" path="res://tscn/enemy/enemy_tank.tscn" id="6_rtk06"]
@@ -15,31 +15,56 @@
 [ext_resource type="Script" uid="uid://u0ulloy6xy83" path="res://gd/ui/class.gd" id="12_jp4t1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
-size = Vector2(130, 129)
+size = Vector2(97, 96)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pll8k"]
 radius = 222.27235
 
 [sub_resource type="LabelSettings" id="LabelSettings_q8ief"]
 font_size = 23
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rtk06"]
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3g31h"]
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ao1ln"]
 font_size = 53
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 85
 
 [sub_resource type="LabelSettings" id="LabelSettings_8d387"]
 font_size = 12
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_mn4ff"]
+[sub_resource type="LabelSettings" id="LabelSettings_mdsrl"]
 font_size = 25
-
-[sub_resource type="LabelSettings" id="LabelSettings_d2uin"]
-font_size = 25
-
-[sub_resource type="LabelSettings" id="LabelSettings_bnc66"]
-font_size = 25
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ap273"]
 font_size = 79
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_b7ebu"]
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fuvc0"]
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rwl3i"]
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D" unique_id=887480829]
 
@@ -48,10 +73,11 @@ position = Vector2(581, 317)
 script = ExtResource("1_2phf4")
 knife_scene = ExtResource("2_mdsrl")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=797737493 groups=["Player"]]
-texture = ExtResource("3_fuvc0")
+[node name="Class1" type="Sprite2D" parent="Player" unique_id=797737493 groups=["Player"]]
+texture = ExtResource("3_mdsrl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1316536962 groups=["Player"]]
+position = Vector2(-3.5, 32)
 shape = SubResource("RectangleShape2D_pll8k")
 
 [node name="center" type="Node2D" parent="Player" unique_id=134118771 groups=["Player"]]
@@ -79,52 +105,54 @@ shape = SubResource("CircleShape2D_pll8k")
 
 [node name="HealthLabel" type="Label" parent="StatusUI" unique_id=1581216594]
 offset_left = 52.0
-offset_top = 23.0
-offset_right = 126.0
-offset_bottom = 55.0
+offset_top = 41.0
+offset_right = 151.0
+offset_bottom = 73.0
 text = "Health: 0"
 label_settings = SubResource("LabelSettings_q8ief")
 
 [node name="CoinsLabel" type="Label" parent="StatusUI" unique_id=724344162]
 offset_left = 52.0
-offset_top = 55.0
-offset_right = 104.0
-offset_bottom = 78.0
+offset_top = 73.0
+offset_right = 137.0
+offset_bottom = 96.0
 text = "Coins: 0"
+label_settings = SubResource("LabelSettings_rtk06")
 
 [node name="PlusLabel" type="Label" parent="StatusUI" unique_id=527463312]
 visible = false
-offset_left = 164.0
-offset_top = 55.0
-offset_right = 225.0
-offset_bottom = 78.0
+offset_left = 151.0
+offset_top = 73.0
+offset_right = 212.0
+offset_bottom = 96.0
 text = "+1"
+label_settings = SubResource("LabelSettings_3g31h")
 
 [node name="WaveLabel" type="Label" parent="StatusUI" unique_id=1319625242]
 offset_left = 1031.0
-offset_top = 23.0
+offset_top = 41.0
 offset_right = 1122.0
-offset_bottom = 96.0
+offset_bottom = 114.0
 text = "0"
 label_settings = SubResource("LabelSettings_ao1ln")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="WaveLabelInfo" type="Label" parent="StatusUI" unique_id=1035557644]
-offset_left = 1058.0
-offset_top = 89.0
-offset_right = 1096.0
-offset_bottom = 106.0
-text = "Waves"
+offset_left = 1057.0
+offset_top = 104.0
+offset_right = 1095.0
+offset_bottom = 121.0
+text = "Wave"
 label_settings = SubResource("LabelSettings_8d387")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="StatusUI" unique_id=368086936]
 offset_left = 52.0
-offset_top = 89.0
+offset_top = 106.0
 offset_right = 127.0
-offset_bottom = 129.0
+offset_bottom = 146.0
 
 [node name="PowerupInfo" type="Label" parent="StatusUI/VBoxContainer" unique_id=1153721361]
 visible = false
@@ -141,21 +169,20 @@ label_settings = SubResource("LabelSettings_8d387")
 vertical_alignment = 1
 
 [node name="UpgradeUI" type="CanvasLayer" parent="." unique_id=1748252288]
+visible = false
 script = ExtResource("8_og52d")
 
 [node name="Upg_Label" type="Label" parent="UpgradeUI" unique_id=248112074]
-visible = false
 offset_left = 360.0
 offset_top = 446.0
 offset_right = 469.0
 offset_bottom = 535.0
 text = "LabelTXT"
-label_settings = SubResource("LabelSettings_mn4ff")
+label_settings = SubResource("LabelSettings_mdsrl")
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Upg_Btn" type="Button" parent="UpgradeUI" unique_id=1039450397]
-visible = false
 offset_left = 360.0
 offset_top = 533.0
 offset_right = 469.0
@@ -163,18 +190,16 @@ offset_bottom = 589.0
 text = "Upgrade"
 
 [node name="Upg_Label2" type="Label" parent="UpgradeUI" unique_id=1859015555]
-visible = false
 offset_left = 520.0
 offset_top = 446.0
 offset_right = 629.0
 offset_bottom = 533.0
 text = "LabelTXT"
-label_settings = SubResource("LabelSettings_d2uin")
+label_settings = SubResource("LabelSettings_mdsrl")
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Upg_Btn2" type="Button" parent="UpgradeUI" unique_id=2018811418]
-visible = false
 offset_left = 520.0
 offset_top = 533.0
 offset_right = 629.0
@@ -182,18 +207,16 @@ offset_bottom = 589.0
 text = "Upgrade"
 
 [node name="Upg_Label3" type="Label" parent="UpgradeUI" unique_id=1989247102]
-visible = false
 offset_left = 679.0
 offset_top = 446.0
 offset_right = 788.0
 offset_bottom = 533.0
 text = "LabelTXT"
-label_settings = SubResource("LabelSettings_bnc66")
+label_settings = SubResource("LabelSettings_mdsrl")
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Upg_Btn3" type="Button" parent="UpgradeUI" unique_id=469813480]
-visible = false
 offset_left = 679.0
 offset_top = 533.0
 offset_right = 788.0
@@ -203,36 +226,53 @@ text = "Upgrade"
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=1240821474]
 script = ExtResource("9_aw32u")
 
-[node name="GameTitle" type="Label" parent="MainMenu" unique_id=646800111]
-offset_left = 389.0
-offset_top = 41.0
-offset_right = 778.0
-offset_bottom = 262.0
-text = "Dish Slash
+[node name="ObjectiveButton" type="Button" parent="MainMenu" unique_id=885886417]
+visible = false
+offset_left = 289.0
+offset_top = 335.0
+offset_right = 413.0
+offset_bottom = 389.0
+text = "Objective
+ (Coming Soon)"
+
+[node name="EndlessButton" type="Button" parent="MainMenu" unique_id=1123338005]
+visible = false
+offset_left = 428.0
+offset_top = 335.0
+offset_right = 552.0
+offset_bottom = 389.0
+text = "Endless
 "
+
+[node name="GameTitle" type="Label" parent="MainMenu" unique_id=646800111]
+offset_left = 52.0
+offset_top = 208.0
+offset_right = 441.0
+offset_bottom = 317.0
+text = "Dish Slash"
 label_settings = SubResource("LabelSettings_ap273")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlayButton" type="Button" parent="MainMenu" unique_id=1799619943]
-offset_left = 328.0
-offset_top = 510.0
-offset_right = 447.0
-offset_bottom = 548.0
+offset_left = 52.0
+offset_top = 335.0
+offset_right = 187.0
+offset_bottom = 387.0
 text = "Play"
 
 [node name="ClassButton" type="Button" parent="MainMenu" unique_id=685742490]
-offset_left = 517.0
-offset_top = 510.0
-offset_right = 636.0
-offset_bottom = 548.0
+offset_left = 52.0
+offset_top = 495.0
+offset_right = 187.0
+offset_bottom = 547.0
 text = "Choose Class"
 
 [node name="ChooseButton" type="Button" parent="MainMenu" unique_id=1545602062]
-offset_left = 702.0
-offset_top = 510.0
-offset_right = 835.0
-offset_bottom = 548.0
+offset_left = 52.0
+offset_top = 418.0
+offset_right = 187.0
+offset_bottom = 470.0
 text = "Choose Weapon"
 
 [node name="Gameover" type="CanvasLayer" parent="." unique_id=739009484]
@@ -262,91 +302,144 @@ text = "Restart
 visible = false
 script = ExtResource("11_hbj6v")
 
-[node name="KnifeLabel" type="Label" parent="ChooseWeapon" unique_id=1336516047]
-offset_left = 247.0
-offset_top = 476.0
-offset_right = 389.0
-offset_bottom = 577.0
+[node name="Back" type="Button" parent="ChooseWeapon" unique_id=568850303]
+offset_left = 30.0
+offset_top = 396.0
+offset_right = 81.0
+offset_bottom = 427.0
+text = "Back"
+
+[node name="MoneyLabel" type="Label" parent="ChooseWeapon" unique_id=172078097]
+offset_left = 30.0
+offset_top = 441.0
+offset_right = 137.0
+offset_bottom = 464.0
+text = "Money: 000"
+label_settings = SubResource("LabelSettings_b7ebu")
+
+[node name="WeaponScroll" type="HBoxContainer" parent="ChooseWeapon" unique_id=784570981]
+offset_left = 30.0
+offset_top = 484.0
+offset_right = 428.0
+offset_bottom = 620.0
+
+[node name="Weapon1" type="VBoxContainer" parent="ChooseWeapon/WeaponScroll" unique_id=1359569213]
+layout_mode = 2
+
+[node name="WeaponLabel" type="Label" parent="ChooseWeapon/WeaponScroll/Weapon1" unique_id=1336516047]
+layout_mode = 2
 text = "Knife
 DMG: ++
 Swing Speed: ++++
 Cost: 0"
+label_settings = SubResource("LabelSettings_fuvc0")
 
-[node name="KnifeButton" type="Button" parent="ChooseWeapon" unique_id=1362466302]
-offset_left = 270.0
-offset_top = 586.0
-offset_right = 351.0
-offset_bottom = 617.0
+[node name="WeaponButton" type="Button" parent="ChooseWeapon/WeaponScroll/Weapon1" unique_id=1362466302]
+layout_mode = 2
 text = "Equipped"
 
-[node name="HammerLabel" type="Label" parent="ChooseWeapon" unique_id=1739196005]
-offset_left = 517.0
-offset_top = 476.0
-offset_right = 659.0
-offset_bottom = 577.0
-text = "Hammer
+[node name="Weapon2" type="VBoxContainer" parent="ChooseWeapon/WeaponScroll" unique_id=1102343741]
+layout_mode = 2
+
+[node name="WeaponLabel" type="Label" parent="ChooseWeapon/WeaponScroll/Weapon2" unique_id=1739196005]
+layout_mode = 2
+text = "Pan
 DMG: ++++
 Swing Speed: ++
 Cost: 100"
+label_settings = SubResource("LabelSettings_fuvc0")
 
-[node name="HammerButton" type="Button" parent="ChooseWeapon" unique_id=2027376510]
-offset_left = 540.0
-offset_top = 586.0
-offset_right = 621.0
-offset_bottom = 617.0
+[node name="WeaponButton" type="Button" parent="ChooseWeapon/WeaponScroll/Weapon2" unique_id=2027376510]
+layout_mode = 2
 text = "Buy
 "
 
-[node name="ChainsawLabel" type="Label" parent="ChooseWeapon" unique_id=875695635]
-offset_left = 770.0
-offset_top = 476.0
-offset_right = 912.0
-offset_bottom = 577.0
-text = "Chainsaw
+[node name="Weapon3" type="VBoxContainer" parent="ChooseWeapon/WeaponScroll" unique_id=2040330545]
+layout_mode = 2
+
+[node name="WeaponLabel" type="Label" parent="ChooseWeapon/WeaponScroll/Weapon3" unique_id=875695635]
+layout_mode = 2
+text = "BIGGER PAN
 DMG: +++++
 Swing Speed: ++
 Cost: 500"
+label_settings = SubResource("LabelSettings_fuvc0")
 
-[node name="ChainsawButton" type="Button" parent="ChooseWeapon" unique_id=77560973]
-offset_left = 793.0
-offset_top = 586.0
-offset_right = 874.0
-offset_bottom = 617.0
+[node name="WeaponButton" type="Button" parent="ChooseWeapon/WeaponScroll/Weapon3" unique_id=77560973]
+layout_mode = 2
 text = "Buy
 "
 
-[node name="Back" type="Button" parent="ChooseWeapon" unique_id=568850303]
-offset_left = 557.0
-offset_top = 426.0
-offset_right = 602.0
-offset_bottom = 457.0
+[node name="ChooseClass" type="CanvasLayer" parent="." unique_id=1886986777]
+visible = false
+script = ExtResource("12_jp4t1")
+
+[node name="Back" type="Button" parent="ChooseClass" unique_id=447171585]
+offset_left = 30.0
+offset_top = 396.0
+offset_right = 81.0
+offset_bottom = 427.0
 text = "Back"
 
-[node name="MoneyLabel" type="Label" parent="ChooseWeapon" unique_id=172078097]
-offset_left = 529.0
-offset_top = 396.0
-offset_right = 636.0
-offset_bottom = 419.0
-text = "moneyyy: 000"
-horizontal_alignment = 1
+[node name="MoneyLabel" type="Label" parent="ChooseClass" unique_id=1324509432]
+offset_left = 30.0
+offset_top = 441.0
+offset_right = 137.0
+offset_bottom = 464.0
+text = "Money: 000"
+label_settings = SubResource("LabelSettings_rwl3i")
 
-[node name="SelectMode" type="CanvasLayer" parent="." unique_id=1973081116]
-visible = false
+[node name="ClassScroll" type="HBoxContainer" parent="ChooseClass" unique_id=1951796845]
+offset_left = 30.0
+offset_top = 484.0
+offset_right = 428.0
+offset_bottom = 620.0
 
-[node name="ObjectiveButton" type="Button" parent="SelectMode" unique_id=885886417]
-offset_left = 447.0
-offset_top = 396.0
-offset_right = 558.0
-offset_bottom = 441.0
-text = "Objective
- (Coming Soon)"
+[node name="Class" type="VBoxContainer" parent="ChooseClass/ClassScroll" unique_id=1818396490]
+layout_mode = 2
 
-[node name="EndlessButton" type="Button" parent="SelectMode" unique_id=1123338005]
-offset_left = 602.0
-offset_top = 396.0
-offset_right = 710.0
-offset_bottom = 441.0
-text = "Endless
+[node name="ClassLabel" type="Label" parent="ChooseClass/ClassScroll/Class" unique_id=766694278]
+layout_mode = 2
+text = "Normal
+Durability: ++
+Walkspeed: ++
+Cost: 0"
+label_settings = SubResource("LabelSettings_rwl3i")
+
+[node name="ClassButton" type="Button" parent="ChooseClass/ClassScroll/Class" unique_id=646022310]
+layout_mode = 2
+text = "Equipped"
+
+[node name="Class2" type="VBoxContainer" parent="ChooseClass/ClassScroll" unique_id=956443776]
+layout_mode = 2
+
+[node name="ClassLabel" type="Label" parent="ChooseClass/ClassScroll/Class2" unique_id=1358412177]
+layout_mode = 2
+text = "Athlete
+Durability: +
+Walkspeed: +++
+Cost: 50"
+label_settings = SubResource("LabelSettings_rwl3i")
+
+[node name="ClassButton" type="Button" parent="ChooseClass/ClassScroll/Class2" unique_id=1397872038]
+layout_mode = 2
+text = "Buy
+"
+
+[node name="Class3" type="VBoxContainer" parent="ChooseClass/ClassScroll" unique_id=962118437]
+layout_mode = 2
+
+[node name="ClassLabel" type="Label" parent="ChooseClass/ClassScroll/Class3" unique_id=916652648]
+layout_mode = 2
+text = "Body builder
+Durability: +++
+Walkspeed: +
+Cost: 75"
+label_settings = SubResource("LabelSettings_rwl3i")
+
+[node name="ClassButton" type="Button" parent="ChooseClass/ClassScroll/Class3" unique_id=550497425]
+layout_mode = 2
+text = "Buy
 "
 
 [node name="ObjectiveSelect" type="CanvasLayer" parent="." unique_id=1550176758]
@@ -369,78 +462,6 @@ text = "Coming Soon"
 [node name="ObjButton3" type="Button" parent="ObjectiveSelect/VBoxContainer" unique_id=513476610]
 layout_mode = 2
 text = "Coming Soon"
-
-[node name="ClassLayer" type="CanvasLayer" parent="." unique_id=1793661905]
-visible = false
-script = ExtResource("12_jp4t1")
-
-[node name="NormalLabel" type="Label" parent="ClassLayer" unique_id=1622413468]
-offset_left = 247.0
-offset_top = 476.0
-offset_right = 389.0
-offset_bottom = 577.0
-text = "Normal
-Durability: ++
-Walkspeed: ++
-Cost: 0"
-
-[node name="NormalButton" type="Button" parent="ClassLayer" unique_id=680392330]
-offset_left = 270.0
-offset_top = 586.0
-offset_right = 351.0
-offset_bottom = 617.0
-text = "Equipped"
-
-[node name="AthleteLabel" type="Label" parent="ClassLayer" unique_id=1066514282]
-offset_left = 517.0
-offset_top = 476.0
-offset_right = 659.0
-offset_bottom = 577.0
-text = "Athlete
-Durability: +
-Walkspeed: +++
-Cost: 50"
-
-[node name="AthleteButton" type="Button" parent="ClassLayer" unique_id=997030276]
-offset_left = 540.0
-offset_top = 586.0
-offset_right = 621.0
-offset_bottom = 617.0
-text = "Buy
-"
-
-[node name="BodybuilderLabel" type="Label" parent="ClassLayer" unique_id=1065019409]
-offset_left = 770.0
-offset_top = 476.0
-offset_right = 912.0
-offset_bottom = 577.0
-text = "Body builder
-Durability: +++
-Walkspeed: +
-Cost: 75"
-
-[node name="BodybuilderButton" type="Button" parent="ClassLayer" unique_id=1067470548]
-offset_left = 793.0
-offset_top = 586.0
-offset_right = 874.0
-offset_bottom = 617.0
-text = "Buy
-"
-
-[node name="Back" type="Button" parent="ClassLayer" unique_id=2057244437]
-offset_left = 557.0
-offset_top = 426.0
-offset_right = 602.0
-offset_bottom = 457.0
-text = "Back"
-
-[node name="MoneyLabel" type="Label" parent="ClassLayer" unique_id=1949959449]
-offset_left = 529.0
-offset_top = 396.0
-offset_right = 636.0
-offset_bottom = 419.0
-text = "moneyyy: 000"
-horizontal_alignment = 1
 
 [connection signal="area_entered" from="Player/Magnet" to="Player/Magnet" method="_on_area_entered"]
 [connection signal="body_entered" from="Player/Magnet" to="Player/Magnet" method="_on_body_entered"]

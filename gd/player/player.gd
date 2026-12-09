@@ -11,7 +11,9 @@ extends CharacterBody2D
 
 var is_moving = false
 var walk_anim: Tween
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: Sprite2D = $Class1
+@onready var chef = preload("res://assets/chef.png")
+@onready var athlete = preload("res://assets/athlete.png")
 
 func _ready() -> void:
 	health_ui()
@@ -39,6 +41,9 @@ func _physics_process(delta: float) -> void:
 			
 		if Events.damage_buff_timer > 0.0:
 			buff_added_power()
+			
+		if abs(dir.x) >= 0.05:
+			sprite.flip_h = dir.x > 0.0
 	
 func take_dmg_plr(amount: int) -> void:
 	sprite.modulate = Color.RED
@@ -106,26 +111,26 @@ func health_deal_dmgs() -> void:
 	health_ui()
 
 func apply_normalchar() -> void:
-	sprite.modulate = Color.WHITE
+	sprite.texture = chef
 	
 func apply_athletechar() -> void:
-	sprite.modulate = Color.BLUE
+	sprite.texture = athlete
 
-func apply_bodybuilderchar() -> void:
-	sprite.modulate = Color.RED
+func apply_bodybuilderchar() -> void:	
+	pass
 	
 func coins_label_plus() -> void:
 	var dup_label = plus_label.duplicate()
 	plus_label.get_parent().add_child(dup_label)
 	var current_y = dup_label.position.y
 	var current_x = dup_label.position.x
-	dup_label.position = Vector2(current_x + randi_range(-15, 15), current_y + randi_range(0, 15))
+	dup_label.position = Vector2(current_x + randf_range(-15, 15), current_y + randf_range(0, 15))
 	dup_label.visible = true
 	dup_label.text = "+5" 
 	await get_tree().create_timer(0.1).timeout
 	var tween = create_tween()
 	var tween_visible = create_tween()
 	tween.tween_property(dup_label, "position:y", current_y + 50, 0.5)
-	tween_visible.tween_property(dup_label, "modulate:a", 0, 0.5)
+	tween_visible.tween_property(dup_label, "modulate:a", float(0), 0.5)
 	await tween.finished
 	dup_label.queue_free()

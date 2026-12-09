@@ -28,9 +28,9 @@ func spawn_enemy() -> void:
 		enemy_scene,
 	]
 	
-	if Events.current_wave > 5: 
+	if Events.current_wave >= 5: 
 		enemy_list.append(enemy_runner_scene)
-	if Events.current_wave > 10:
+	if Events.current_wave >= 10:
 		enemy_list.append(enemy_tank_scene)
 	
 	var selected_enemy: PackedScene = enemy_list.pick_random()

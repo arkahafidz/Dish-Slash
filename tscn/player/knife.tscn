@@ -1,23 +1,85 @@
 [gd_scene format=3 uid="uid://ctmodc2jj1w3v"]
 
 [ext_resource type="Script" uid="uid://dfcwhei23253w" path="res://gd/player/weapon_logic.gd" id="1_w0qwl"]
-[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="2_knajm"]
+[ext_resource type="Texture2D" uid="uid://cpc7fdyp5wewl" path="res://assets/knife.png" id="2_qcv3y"]
+[ext_resource type="Texture2D" uid="uid://blhl5j3gwfe2e" path="res://assets/pan.png" id="3_66t5y"]
+
+[sub_resource type="Curve" id="Curve_66t5y"]
+_data = [Vector2(0, 0.46067423), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_66t5y"]
+colors = PackedColorArray(0.09411765, 0.09411765, 0.09411765, 0, 1, 1, 1, 0.19607843)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66t5y"]
+size = Vector2(21, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qrhmi"]
+size = Vector2(35, 102)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
-size = Vector2(19, 128)
+size = Vector2(46, 131)
 
-[node name="Knive" type="Area2D" unique_id=2101650525]
+[node name="Weapon" type="Area2D" unique_id=2101650525]
 z_index = 1
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_w0qwl")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=922036008]
-position = Vector2(-0.5, 2)
-scale = Vector2(0.1484375, 1)
-texture = ExtResource("2_knajm")
+[node name="Line1" type="Line2D" parent="." unique_id=971619669]
+z_index = -10
+position = Vector2(-90, 123)
+scale = Vector2(1, 2)
+points = PackedVector2Array(-82, -50.5, -48, -61, -22, -65, 4, -67, 32, -68, 55, -68.5, 89, -68)
+width_curve = SubResource("Curve_66t5y")
+default_color = Color(1, 1, 1, 0.2)
+gradient = SubResource("Gradient_66t5y")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1273665169]
+[node name="Line2" type="Line2D" parent="." unique_id=1919069499]
+z_index = -10
+position = Vector2(-71, 115)
+scale = Vector2(0.77631575, 1.5526316)
+points = PackedVector2Array(-82, -50.5, -48, -61, -22, -65, 4, -67, 32, -68, 55, -68.5, 89, -68)
+width_curve = SubResource("Curve_66t5y")
+default_color = Color(1, 1, 1, 0.2)
+gradient = SubResource("Gradient_66t5y")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Weapon_CB" type="CollisionShape2D" parent="." unique_id=1273665169]
+position = Vector2(2.5, 20)
+shape = SubResource("RectangleShape2D_66t5y")
+
+[node name="Weapon_2D" type="Sprite2D" parent="." unique_id=439816258]
+texture_filter = 1
+position = Vector2(6, 20)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_qcv3y")
+
+[node name="Weapon_CB2" type="CollisionShape2D" parent="." unique_id=793717506]
+position = Vector2(-0.5, 13)
+shape = SubResource("RectangleShape2D_qrhmi")
+
+[node name="Weapon_2D2" type="Sprite2D" parent="." unique_id=1950594812]
+visible = false
+texture_filter = 1
+position = Vector2(4.999998, 12.999999)
+scale = Vector2(0.6375, 0.6375)
+texture = ExtResource("3_66t5y")
+
+[node name="Weapon_CB3" type="CollisionShape2D" parent="." unique_id=1837423800]
+position = Vector2(-1, -0.5)
 shape = SubResource("RectangleShape2D_k0c2n")
+
+[node name="Weapon_2D3" type="Sprite2D" parent="." unique_id=1847135860]
+visible = false
+texture_filter = 1
+position = Vector2(5, 0)
+scale = Vector2(0.8062501, 0.8062501)
+texture = ExtResource("3_66t5y")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
