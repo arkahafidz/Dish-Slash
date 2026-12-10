@@ -5,6 +5,10 @@ extends CharacterBody2D
 @onready var Poweruplabel: Label = $"../StatusUI/VBoxContainer/PowerupInfo"
 @onready var Poweruplabel2: Label = $"../StatusUI/VBoxContainer/PowerupInfo2"
 @onready var plus_label: Label = $"../StatusUI/PlusLabel"
+@onready var dmg_label: Label = $"../StatusUI/DmgLabel"
+@onready var ws_label: Label = $"../StatusUI/WsLabel"
+@onready var ss_label: Label = $"../StatusUI/SsLabel"
+@onready var coins_label: Label = $"../StatusUI/CoinsLabel"
 
 @export var orbit_range: float = 50.0
 @export var knife_scene: PackedScene
@@ -12,8 +16,6 @@ extends CharacterBody2D
 var is_moving = false
 var walk_anim: Tween
 @onready var sprite: Sprite2D = $Class1
-@onready var chef = preload("res://assets/chef.png")
-@onready var athlete = preload("res://assets/athlete.png")
 
 func _ready() -> void:
 	health_ui()
@@ -24,14 +26,19 @@ func _ready() -> void:
 	Events.buff_added_speed.connect(buff_added_speed)
 	Events.buff_removed.connect(buff_removed)
 	Events.health_label_triggered.connect(buff_health)
-	Events.change_to_normalchar.connect(apply_normalchar)
-	Events.change_to_athletechar.connect(apply_athletechar)
-	Events.change_to_bodybuilderchar.connect(apply_bodybuilderchar)
 	Events.coins_label_triggered.connect(coins_label_plus)
+	Events.init_statusui.connect(init_statusui)
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
-		var dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		var dir: Vector2 = Vector2.ZERO
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			var target_pos: Vector2 = get_global_mouse_position()
+			var mouse_dir: Vector2 = global_position.direction_to(target_pos)
+			if global_position.distance_to(target_pos) > 4.0:
+				dir = global_position.direction_to(target_pos)
+		else:
+			dir = Input.get_vector("left", "right", "up", "down")
 		velocity = dir * Events.player_walkspeed
 		move_and_slide()
 		orbit_loc.rotation += Events.swing_speed * delta
@@ -61,6 +68,18 @@ func take_dmg_plr(amount: int) -> void:
 func health_ui() -> void:
 	health_label.text = "Health: " + str(Events.player_hp)
 	
+func dmg_ui() -> void:
+	dmg_label.text = "Damage: " + str(Events.player_dmg)
+	
+func ws_ui() -> void:
+	ws_label.text = "Walkspeed: " + str(Events.player_walkspeed)
+	
+func ss_ui() -> void:
+	ss_label.text = "Swing Speed: " + str(Events.swing_speed)
+	
+func coins_ui() -> void:
+	coins_label.text = "Coins: " + str(Events.money)
+	
 func update_knives(amount: int) -> void:
 	for child in orbit_loc.get_children():
 		child.queue_free()
@@ -79,10 +98,12 @@ func knife_update_triggered() -> void:
 func buff_added_power() -> void:
 	Poweruplabel.visible = true
 	Poweruplabel.text = "Damage +10 for " + str(int(ceil(Events.damage_buff_timer))) + "s"
+	init_statusui()
 	
 func buff_added_speed() -> void:
 	Poweruplabel2.visible = true
 	Poweruplabel2.text = "Speed +15 for " + str(int(ceil(Events.speed_buff_timer))) + "s"
+	init_statusui()
 
 func buff_removed() -> void:
 	if Events.damage_buff_timer <= 0.0:
@@ -101,15 +122,6 @@ func health_deal_dmgs() -> void:
 	health_label.label_settings.font_color = Color.RED
 	tween.tween_property(health_label, "label_settings:font_color", Color.WHITE, 0.2)
 	health_ui()
-
-func apply_normalchar() -> void:
-	sprite.texture = chef
-	
-func apply_athletechar() -> void:
-	sprite.texture = athlete
-
-func apply_bodybuilderchar() -> void:	
-	pass
 	
 func coins_label_plus() -> void:
 	var dup_label = plus_label.duplicate()
@@ -126,3 +138,11 @@ func coins_label_plus() -> void:
 	tween_visible.tween_property(dup_label, "modulate:a", float(0), 0.5)
 	await tween.finished
 	dup_label.queue_free()
+	
+func init_statusui() -> void:
+	Events.recalculate_var()
+	health_ui()
+	dmg_ui()
+	ws_ui()
+	ss_ui()
+	coins_ui()

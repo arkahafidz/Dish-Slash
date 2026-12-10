@@ -6,6 +6,7 @@ extends Area2D
 @onready var pan_cb: CollisionShape2D = $Weapon_CB2
 @onready var bigpan_2d: Sprite2D = $Weapon_2D3
 @onready var bigpan_cb: CollisionShape2D = $Weapon_CB3
+@onready var hit_sfx: AudioStreamPlayer = $"../../../AudioStreamPlayer"
 
 func _ready() -> void:
 	Events.change_to_knife.connect(change_to_knife)
@@ -15,6 +16,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 		if body.has_method("take_dmg"):	
 			body.take_dmg(Events.player_dmg)
+			hit_sfx.play()
 	
 func change_to_knife() -> void:
 	knife_2d.visible = true

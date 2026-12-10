@@ -1,108 +1,107 @@
 extends CanvasLayer
 
-@onready var classbtn: Button = $"../MainMenu/ClassButton"
-@onready var classlayer: CanvasLayer = $"."
+@onready var choosebtn: Button = $"../MainMenu/ClassButton"
+@onready var chooselayer: CanvasLayer = $"."
 @onready var mainmenu: CanvasLayer = $"../MainMenu"
-@onready var class_btn1: Button = $ClassScroll/Class/ClassButton
-@onready var class_btn2: Button = $ClassScroll/Class2/ClassButton
-@onready var class_btn3: Button = $ClassScroll/Class3/ClassButton
+@onready var weapon_btn1: Button = $WeaponScroll/Weapon1/WeaponButton
+@onready var weapon_btn2: Button = $WeaponScroll/Weapon2/WeaponButton
+@onready var weapon_btn3: Button = $WeaponScroll/Weapon3/WeaponButton
 @onready var backbtn: Button = $Back
 @onready var moneylabel: Label = $MoneyLabel
+@onready var sprite: Sprite2D = $Weapon
+@onready var buy_btn: Button = $WeaponBuy
+@onready var weapon_info: Label = $WeaponInfo
+
+@onready var char1 = preload("res://assets/chef.png")
+@onready var char2 = preload("res://assets/athlete.png")
+
+var selected: int = 0
 
 func _ready() -> void:
-	classbtn.pressed.connect(open_class)
-	class_btn1.pressed.connect(equip_normal)
-	class_btn2.pressed.connect(buy_athlete)
-	class_btn2.pressed.connect(equip_athlete)
-	class_btn3.pressed.connect(buy_bodybuilder)
-	class_btn3.pressed.connect(equip_bodybuilder)
+	choosebtn.pressed.connect(open_chooseui)
+	weapon_btn1.pressed.connect(select_view.bind(1))
+	weapon_btn2.pressed.connect(select_view.bind(2))
+	weapon_btn3.pressed.connect(select_view.bind(3))
+	buy_btn.pressed.connect(buy_rr_equip)
 	backbtn.pressed.connect(back)
 	
-func open_class() -> void:
+func open_chooseui() -> void:
 	moneylabel.text = "Coins: " + str(Events.money)
-	classlayer.visible = true
+	chooselayer.visible = true
 	mainmenu.visible = false
 	
-func buy_athlete() -> void:
-	if Events.money >= Events.athlete_cost and Events.athletechar_bought == false:
-		Events.money -= Events.athlete_cost
-		moneylabel.text = "Coins: " + str(Events.money)
-		class_btn1.text = "Equip"
-		class_btn2.text = "Equipped"
-		Events.athletechar_bought = true
-		Events.athletechar_equipped = true
-		Events.normalchar_equipped = false
-		Events.bodybuilderchar_equipped = false
-		Events.check_class()
-	
-	if Events.bodybuilderchar_bought == true:
-		class_btn3.text = "Equip"
-
-func buy_bodybuilder() -> void:
-	if Events.money >= Events.bodybuilder_cost and Events.bodybuilderchar_bought == false:
-		Events.money -= Events.bodybuilder_cost
-		moneylabel.text = "Coins: " + str(Events.money)
-		class_btn1.text = "Equip"
-		class_btn3.text = "Equipped"
-		Events.bodybuilderchar_bought = true
-		Events.athletechar_equipped = false
-		Events.normalchar_equipped = false
-		Events.bodybuilderchar_equipped = true
-		Events.check_class()
+func select_view(id: int) -> void:
+	selected = id
+	buy_btn.visible = true
+	weapon_info.visible = true
+	sprite.visible = true
+	if id == 1:
+		weapon_info.text = "you.
+		Ability: none"
+		sprite.texture = char1
+	elif id == 2:
+		weapon_info.text = "you but more athletic.
+		Ability: sprint for 10s"
+		sprite.texture = char2
+	elif id == 3: 
+		weapon_info.text = "you but born fearless.
+		Ability: charge for 10s"
+		sprite.texture = char2
+	sync_whole_idk()
 		
-	if Events.athletechar_bought == true:
-		class_btn2.text = "Equip"
+func sync_whole_idk() -> void:
+	if selected == 0: 
+		buy_btn.visible = false
+	elif selected == 1:
+		if Events.normalchar_equipped == true:
+			buy_btn.text = "Equipped"
+		else:
+			buy_btn.text = "Equip"
+	elif selected == 2:
+		if Events.athletechar_equipped == true:
+			buy_btn.text = "Equipped"
+		elif Events.athletechar_bought == true:
+			buy_btn.text = "Equip"
+		else:
+			buy_btn.text = "Buy"
+	elif selected == 3:
+		if Events.bodybuilderchar_equipped == true:
+			buy_btn.text = "Equipped"
+		elif Events.bodybuilderchar_bought == true:
+			buy_btn.text = "Equip"
+		else:
+			buy_btn.text = "Buy"
 	
-func equip_athlete() -> void:
-	if Events.athletechar_bought == true:
-		class_btn1.text = "Equip"
-		class_btn2.text = "Equipped"
+func buy_rr_equip() -> void:
+	if selected == 2 and Events.athletechar_bought == false:
+		if Events.money >= Events.athlete_cost:
+			Events.money -= Events.athlete_cost
+			Events.athletechar_bought = true
+	elif selected == 3 and Events.bodybuilderchar_bought == false:
+		if Events.money >= Events.bodybuilder_cost:
+			Events.money -= Events.bodybuilder_cost
+			Events.bodybuilderchar_bought = true
+			
+	if selected == 1:
+		Events.normalchar_equipped = true
+		Events.athletechar_equipped = false
+		Events.bodybuilderchar_equipped = false
+	elif selected == 2:
 		Events.normalchar_equipped = false
 		Events.athletechar_equipped = true
 		Events.bodybuilderchar_equipped = false
-		Events.check_class()
-	
-	if Events.bodybuilderchar_bought == true:
-		class_btn3.text = "Equip"
-	
-func equip_bodybuilder() -> void:
-	if Events.bodybuilderchar_bought == true:
-		class_btn1.text = "Equip"
-		class_btn3.text = "Equipped"
+	elif selected == 3:
 		Events.normalchar_equipped = false
 		Events.athletechar_equipped = false
 		Events.bodybuilderchar_equipped = true
-		Events.check_class()
-	
-	if Events.athletechar_bought == true:
-		class_btn2.text = "Equip"
-
-func equip_normal() -> void:
-	class_btn1.text = "Equipped"
-	Events.normalchar_equipped = true
-	Events.athletechar_equipped = false
-	Events.bodybuilderchar_equipped = false
+		
+	moneylabel.text = "Coins: " + str(Events.money)
+	sync_whole_idk()
 	Events.check_class()
 	
-	if Events.athletechar_bought == true:
-		class_btn2.text = "Equip"
-	
-	if Events.bodybuilderchar_bought == true:
-		class_btn3.text = "Equip"
-	
 func back() -> void:
-	classlayer.visible = false
+	chooselayer.visible = false
 	mainmenu.visible = true
-	
-func recheck_value() -> void:
-	if Events.normalchar_equipped == true:
-		class_btn1.text = "Equipped"
-	if Events.athletechar_bought == true:
-		class_btn2.text = "Equip"
-		if Events.athletechar_equipped == true:
-			class_btn2.text = "Equipped"
-	if Events.bodybuilderchar_bought == true:
-		class_btn3.text = "Equip"
-		if Events.bodybuilderchar_equipped == true:
-			class_btn3.text = "Equipped"
-	
+	weapon_info.visible = false
+	buy_btn.visible = false
+	Events.check_class()

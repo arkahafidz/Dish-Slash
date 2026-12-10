@@ -9,19 +9,15 @@ var _enemy_damage: int = Events.enemy_dmg
 var cooldown: float = 0.0
 var dead = false
 
-var player: Node2D
+@export var player: Node2D
 @export var coins_scene: PackedScene
 @export var powerup_scene: PackedScene
 
 @onready var sprite2d: Node2D = $Node2D
-var base_y: float = 0.0
-var jumpedikd: bool = true
-var cd_jump: float = 0.0
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 	match_enemy_type()
-	base_y = sprite2d.position.y
 
 func _physics_process(delta: float) -> void:
 	cooldown -= delta
@@ -42,9 +38,6 @@ func _physics_process(delta: float) -> void:
 				colliderr.take_dmg_plr(_enemy_damage)
 				cooldown = 2
 				break
-				
-
-	
 
 func match_enemy_type() -> void:
 		match enemy_type:

@@ -5,15 +5,19 @@ signal player_died
 signal change_to_knife
 signal change_to_hammer
 signal change_to_chainsaw
-signal change_to_normalchar
-signal change_to_athletechar
-signal change_to_bodybuilderchar
+signal change_to_char1
+signal change_to_char2
+signal change_to_char3
 signal item_drop_enemy
 signal buff_added_power
 signal buff_added_speed
 signal buff_removed
+signal init_statusui
 signal health_label_triggered
 signal coins_label_triggered
+signal dmg_label_triggered
+signal ws_label_triggered
+signal ss_label_triggered
 
 var game_running = true
 
@@ -30,7 +34,9 @@ var player_walkspeed = player_walkspeed_base + player_walkspeed_mod
 var player_dmg = player_dmg_base + player_dmg_mod
 
 var weapon_count: int = 1
-var swing_speed: int = 10
+var ss_base: int = 10
+var ss_mod: int = 0
+var swing_speed = ss_base + ss_mod
 
 var hammer_cost = 100
 var chainsaw_cost = 500
@@ -99,6 +105,7 @@ func recalculate_var() -> void:
 	player_hp = player_hp_base + player_hp_mod
 	player_dmg = player_dmg_base + player_dmg_mod
 	player_walkspeed = player_walkspeed_base + player_walkspeed_mod
+	swing_speed = ss_base + ss_mod
 
 func add_kills() -> void:
 	kills += 1
@@ -110,36 +117,27 @@ func add_coins() -> void:
 func check_weapon() -> void:
 	if knife_bought == true and knife_equipped == true:
 		player_dmg_base = 5
-		swing_speed = 10
+		ss_base = 10
 		change_to_knife.emit()
 		recalculate_var()
 	elif hammer_bought == true and hammer_equipped == true:
 		player_dmg_base = 10
-		swing_speed = 5
+		ss_base = 5
 		change_to_hammer.emit()
 		recalculate_var()
 	elif Events.chainsaw_bought == true and chainsaw_equipped == true:
-		Events.player_dmg_base = 15
-		Events.swing_speed = 8
-		Events.change_to_chainsaw.emit()
+		player_dmg_base = 30
+		ss_base = 2
+		change_to_chainsaw.emit()
 		recalculate_var()
 		
 func check_class() -> void:
 	if normalchar_bought == true and normalchar_equipped == true:
-		player_hp_base = 20
-		player_walkspeed_base = 400
-		change_to_normalchar.emit()
-		recalculate_var()
+		change_to_char1.emit()
 	elif athletechar_bought == true and athletechar_equipped == true:
-		player_hp_base = 10
-		player_walkspeed_base = 700
-		change_to_athletechar.emit()
-		recalculate_var()
+		change_to_char2.emit()
 	elif bodybuilderchar_bought == true and bodybuilderchar_equipped == true:
-		player_hp_base = 40
-		player_walkspeed_base = 200
-		change_to_bodybuilderchar.emit()
-		recalculate_var()
+		change_to_char3.emit()
 		
 func reset_var() -> void:
 	player_hp_mod = 0
@@ -153,6 +151,8 @@ func reset_var() -> void:
 	damage_buff_timer = 0.0
 	speed_buff_timer = 0.0
 	minimum_upgrade = 20
+	ss_base = 10
+	ss_mod = 0
 
 func speed_buff() -> void:
 	if speed_buff_timer <= 0.0:

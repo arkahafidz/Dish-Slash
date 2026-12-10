@@ -53,10 +53,12 @@ func _on_card_pickup(index_card: int) -> void:
 		"Add +10 Walkspeed":
 			Events.game_running = true
 			Events.player_walkspeed_mod  += 10
+			Events.init_statusui.emit()
 			_trigger_close_upg()
 		"Add +2 Damage":
 			Events.game_running = true
 			Events.player_dmg_mod += 2
+			Events.init_statusui.emit()
 			_trigger_close_upg()
 		"Add +1 Weapon":
 			Events.game_running = true
@@ -67,6 +69,7 @@ func _on_card_pickup(index_card: int) -> void:
 		"Add +5 Damage":
 			Events.game_running = true
 			Events.player_dmg_mod += 5
+			Events.init_statusui.emit()
 			_trigger_close_upg()
 		"Heal +10 HP":
 			Events.game_running = true
