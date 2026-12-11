@@ -18,6 +18,7 @@ signal coins_label_triggered
 signal dmg_label_triggered
 signal ws_label_triggered
 signal ss_label_triggered
+signal nwp
 
 var game_running = true
 
@@ -72,6 +73,7 @@ var enemy_runner_hp: int = 10
 var enemy_runner_dmg: int = 3
 var enemy_runner_walkspeed: int = 500
 
+var is_wave: bool = false
 var enemy_spawnrate: int = 2
 var current_wave: int = 1
 
@@ -83,6 +85,9 @@ var total_kills: int = 0
 var money: int = 1000
 
 var minimum_upgrade: int = 20
+
+var bgm: int = 0
+var sfx: int = 0
 
 func _process(delta: float) -> void:
 	if speed_buff_timer > 0.0 and game_running == true:
@@ -153,6 +158,7 @@ func reset_var() -> void:
 	minimum_upgrade = 20
 	ss_base = 10
 	ss_mod = 0
+	is_wave = false
 
 func speed_buff() -> void:
 	if speed_buff_timer <= 0.0:

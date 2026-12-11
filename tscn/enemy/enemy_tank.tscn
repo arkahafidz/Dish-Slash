@@ -9,6 +9,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
 size = Vector2(126, 129)
 
+[sub_resource type="Theme" id="Theme_v3hbv"]
+
 [node name="Enemy_Tank" type="CharacterBody2D" unique_id=1130203405]
 collision_layer = 2
 script = ExtResource("1_4rcep")
@@ -38,5 +40,13 @@ texture = ExtResource("4_7rhb8")
 [node name="Eyes" parent="Node2D/Sprite2D" unique_id=745277502 instance=ExtResource("5_v3hbv")]
 position = Vector2(-5.6491227, 0)
 scale = Vector2(0.13662279, 0.13662279)
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1374682103]
+offset_left = -45.0
+offset_top = -70.0
+offset_right = 45.0
+offset_bottom = -59.0
+theme = SubResource("Theme_v3hbv")
+show_percentage = false
 
 [connection signal="body_entered" from="Area2D" to="." method="on_body_entered"]

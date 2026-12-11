@@ -8,13 +8,20 @@ extends CanvasLayer
 @onready var objselect: CanvasLayer = $"../ObjectiveSelect"
 @onready var pause_menu: CanvasLayer = $"../PauseMenu"
 @onready var player: CharacterBody2D = $"../Player"
+@onready var obj_btn1: Button = $"../ObjectiveSelect/VBoxContainer/ObjButton1"
+@onready var wave_label: Label = $"../StatusUI/WaveLabel"
+@onready var wave_label_info: Label = $"../StatusUI/WaveLabelInfo"
+@onready var nwp: ProgressBar = $"../StatusUI/NextWaveProgress"
+@onready var spawn_obj1: Sprite2D = $"../ObjectiveMap1/Icon9"
+@onready var obj_target: Label = $"../StatusUI/ObjectiveTarget"
 
 func _ready() -> void:
 	Events.game_running = false
 	StatusUI.visible = false
 	endlessbtn.pressed.connect(play_endless_pressed)
 	playbutton.pressed.connect(play_pressed)
-	#objbtn.pressed.connect(play_obj_pressed)
+	objbtn.pressed.connect(play_obj_pressed)
+	obj_btn1.pressed.connect(play_obj_1)
 	Events.reset_var()
 	Events.check_weapon()
 	Events.check_class()
@@ -34,8 +41,22 @@ func play_endless_pressed() -> void:
 	print("Health: " + str(Events.player_hp) + " Wave: " + str(Events.current_wave))
 	pause_menu.visible = true
 	Events.init_statusui.emit()
+	Events.is_wave = true
+	obj_target.visible = false
 	
 func play_obj_pressed() -> void:
 	mainmenu.visible = false
 	objselect.visible = true
+	
+func play_obj_1() -> void:
+	player.global_position = spawn_obj1.global_position
+	objselect.visible = false
+	mainmenu.visible = false
+	player.visible = true
+	StatusUI.visible = true
+	nwp.visible = false
+	wave_label.visible = false
+	wave_label_info.visible = false
+	Events.game_running = true
 	pause_menu.visible = true
+	Events.init_statusui.emit()

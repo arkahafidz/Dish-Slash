@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://cpc7fdyp5wewl" path="res://assets/knife.png" id="15_og52d"]
 [ext_resource type="Script" uid="uid://dx1xr55ym8q64" path="res://tscn/ui/pause_menu.gd" id="17_rtk06"]
 [ext_resource type="AudioStream" uid="uid://bfdxsblo5oen2" path="res://assets/sfx/freesound_community-slash1-94367.mp3" id="18_3g31h"]
+[ext_resource type="Script" uid="uid://oqtc1uy6dj3g" path="res://tscn/ui/settings.gd" id="20_aw32u"]
+[ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="21_bylmc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 size = Vector2(97, 96)
@@ -206,6 +208,16 @@ label_settings = SubResource("LabelSettings_8d387")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ObjectiveTarget" type="Label" parent="StatusUI" unique_id=1443717071]
+offset_left = 502.0
+offset_top = 104.0
+offset_right = 672.0
+offset_bottom = 121.0
+text = "Your Objective: what?"
+label_settings = SubResource("LabelSettings_8d387")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="StatusUI" unique_id=368086936]
 offset_left = 52.0
 offset_top = 219.0
@@ -252,6 +264,14 @@ offset_right = 1070.0
 offset_bottom = 479.0
 max_value = 5.0
 value = 5.0
+show_percentage = false
+
+[node name="NextWaveProgress" type="ProgressBar" parent="StatusUI" unique_id=497087603]
+offset_left = 1048.0
+offset_top = 124.0
+offset_right = 1107.0
+offset_bottom = 136.0
+max_value = 5.0
 show_percentage = false
 
 [node name="UpgradeUI" type="CanvasLayer" parent="." unique_id=1748252288]
@@ -661,9 +681,11 @@ text = "Quit"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1800008302]
 stream = ExtResource("18_3g31h")
+bus = &"SFX"
 
 [node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=749298054]
 visible = false
+script = ExtResource("20_aw32u")
 
 [node name="Panel" type="Panel" parent="SettingsLayer" unique_id=1705784465]
 offset_left = 30.0
@@ -671,14 +693,39 @@ offset_top = 355.0
 offset_right = 431.0
 offset_bottom = 621.0
 
-[node name="Label" type="Label" parent="SettingsLayer/Panel" unique_id=1719456486]
+[node name="SFXLabel" type="Label" parent="SettingsLayer/Panel" unique_id=1719456486]
 layout_mode = 0
-offset_left = 160.0
-offset_top = 116.0
-offset_right = 238.0
-offset_bottom = 139.0
-text = "empty boi"
+offset_left = 71.0
+offset_top = 31.0
+offset_right = 149.0
+offset_bottom = 54.0
+text = "SFX"
 label_settings = SubResource("LabelSettings_04yqd")
+
+[node name="SFXSlider" type="HSlider" parent="SettingsLayer/Panel" unique_id=642639008]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 59.0
+offset_right = 360.0
+offset_bottom = 75.0
+value = 100.0
+
+[node name="BGMLabel" type="Label" parent="SettingsLayer/Panel" unique_id=869461582]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 124.0
+offset_right = 149.0
+offset_bottom = 147.0
+text = "BGM"
+label_settings = SubResource("LabelSettings_04yqd")
+
+[node name="BGMSlider" type="HSlider" parent="SettingsLayer/Panel" unique_id=1675168021]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 152.0
+offset_right = 360.0
+offset_bottom = 168.0
+value = 50.0
 
 [node name="Back" type="Button" parent="SettingsLayer" unique_id=356560503]
 offset_left = 30.0
@@ -686,6 +733,56 @@ offset_top = 317.0
 offset_right = 81.0
 offset_bottom = 348.0
 text = "Back"
+
+[node name="ObjectiveMap1" type="Node2D" parent="." unique_id=726706502]
+
+[node name="Icon" type="Sprite2D" parent="ObjectiveMap1" unique_id=2055579955]
+position = Vector2(4703, -100)
+scale = Vector2(20.148438, 1)
+texture = ExtResource("21_bylmc")
+
+[node name="Icon2" type="Sprite2D" parent="ObjectiveMap1" unique_id=1010203579]
+position = Vector2(4675, 2688)
+scale = Vector2(20.148438, 1)
+texture = ExtResource("21_bylmc")
+
+[node name="Icon8" type="Sprite2D" parent="ObjectiveMap1" unique_id=2113265231]
+position = Vector2(7329, 5220)
+scale = Vector2(20.148438, 1)
+texture = ExtResource("21_bylmc")
+
+[node name="Icon6" type="Sprite2D" parent="ObjectiveMap1" unique_id=681336036]
+position = Vector2(7342, -101)
+scale = Vector2(20.148438, 1)
+texture = ExtResource("21_bylmc")
+
+[node name="Icon3" type="Sprite2D" parent="ObjectiveMap1" unique_id=2062920337]
+position = Vector2(3414, 1304)
+rotation = 1.5707964
+scale = Vector2(20.148438, 1)
+texture = ExtResource("21_bylmc")
+
+[node name="Icon4" type="Sprite2D" parent="ObjectiveMap1" unique_id=387161731]
+position = Vector2(8515, 1316.0002)
+rotation = 1.5707964
+scale = Vector2(20.148438, 1)
+texture = ExtResource("21_bylmc")
+
+[node name="Icon5" type="Sprite2D" parent="ObjectiveMap1" unique_id=1986878670]
+position = Vector2(5965, 4105)
+rotation = 1.5707964
+scale = Vector2(20.148438, 1)
+texture = ExtResource("21_bylmc")
+
+[node name="Icon7" type="Sprite2D" parent="ObjectiveMap1" unique_id=1732414898]
+position = Vector2(8521, 3958)
+rotation = 1.5707964
+scale = Vector2(20.148438, 1)
+texture = ExtResource("21_bylmc")
+
+[node name="Icon9" type="Sprite2D" parent="ObjectiveMap1" unique_id=828952812]
+position = Vector2(6057, 1199)
+texture = ExtResource("21_bylmc")
 
 [connection signal="area_entered" from="Player/Magnet" to="Player/Magnet" method="_on_area_entered"]
 [connection signal="body_entered" from="Player/Magnet" to="Player/Magnet" method="_on_body_entered"]

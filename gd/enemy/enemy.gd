@@ -13,6 +13,7 @@ var dead = false
 @export var coins_scene: PackedScene
 @export var powerup_scene: PackedScene
 
+@onready var health_bar: ProgressBar = $HealthBar
 @onready var sprite2d: Node2D = $Node2D
 
 func _ready() -> void:
@@ -45,28 +46,37 @@ func match_enemy_type() -> void:
 				_enemy_hp = Events.enemy_hp
 				_enemy_walkspeed = Events.enemy_walkspeed
 				_enemy_damage = Events.enemy_dmg
+				health_bar.max_value = Events.enemy_hp
+				health_bar.value = Events.enemy_hp
 			Type.Runner:
 				_enemy_hp = Events.enemy_runner_hp
 				_enemy_walkspeed = Events.enemy_runner_walkspeed
 				_enemy_damage = Events.enemy_runner_dmg
+				health_bar.max_value = Events.enemy_runner_hp
+				health_bar.value = Events.enemy_runner_hp
 			Type.Tank:
 				_enemy_hp = Events.enemy_tank_hp
 				_enemy_walkspeed = Events.enemy_tank_walkspeed
 				_enemy_damage = Events.enemy_tank_dmg	
+				health_bar.max_value = Events.enemy_tank_hp
+				health_bar.value = Events.enemy_tank_hp
 				
 		_enemy_basewalkspeed = _enemy_walkspeed
 
 func take_dmg(amount: int) -> void:	
 	_enemy_hp -= amount
+	health_bar.value -= amount
 	modulate = Color.RED
 	var tween_modulate = create_tween()
 	var tween_knockback = create_tween()
+	var tween_healthbar = create_tween()
 	tween_knockback.set_parallel(true)
 	tween_modulate.tween_property(self, "modulate", Color.WHITE, 0.15)
 	var _tween_position = global_position + global_position.direction_to(player.global_position) * -50
 	tween_knockback.tween_property(self, "global_position", _tween_position, 0.1)
 	_enemy_walkspeed = 0
 	tween_knockback.tween_property(self, "_enemy_walkspeed", _enemy_basewalkspeed, 1)
+	tween_healthbar.tween_property(health_bar, "value", _enemy_hp, 0.1)
 	if _enemy_hp <= 0 and dead == false: 
 		tween_modulate.kill()
 		dead = true
@@ -93,6 +103,7 @@ func take_dmg(amount: int) -> void:
 		tween_knockback.kill()
 		
 		Events.add_kills()
+		Events.nwp.emit()
 		var coins_new = coins_scene.instantiate()
 		coins_new.global_position = global_position
 		get_tree().current_scene.add_child.call_deferred(coins_new)

@@ -9,6 +9,7 @@ extends CharacterBody2D
 @onready var ws_label: Label = $"../StatusUI/WsLabel"
 @onready var ss_label: Label = $"../StatusUI/SsLabel"
 @onready var coins_label: Label = $"../StatusUI/CoinsLabel"
+@onready var next_wave_progress: ProgressBar = $"../StatusUI/NextWaveProgress"
 
 @export var orbit_range: float = 50.0
 @export var knife_scene: PackedScene
@@ -28,6 +29,7 @@ func _ready() -> void:
 	Events.health_label_triggered.connect(buff_health)
 	Events.coins_label_triggered.connect(coins_label_plus)
 	Events.init_statusui.connect(init_statusui)
+	Events.nwp.connect(next_wave_progress_tr)
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
@@ -138,7 +140,7 @@ func coins_label_plus() -> void:
 	tween_visible.tween_property(dup_label, "modulate:a", float(0), 0.5)
 	await tween.finished
 	dup_label.queue_free()
-	
+
 func init_statusui() -> void:
 	Events.recalculate_var()
 	health_ui()
@@ -146,3 +148,8 @@ func init_statusui() -> void:
 	ws_ui()
 	ss_ui()
 	coins_ui()
+	
+func next_wave_progress_tr() -> void:
+	var tween = create_tween()
+	tween.tween_property(next_wave_progress, "value", Events.kills, 0.1)
+	

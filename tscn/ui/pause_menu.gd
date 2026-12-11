@@ -19,6 +19,7 @@ func resume() -> void:
 	resume_btn.visible = false
 	quit_btn.visible = false
 	menu_btn.text = "Menu"
+	Events.game_running = true
 	
 func quit_game() -> void:
 	get_tree().reload_current_scene()
