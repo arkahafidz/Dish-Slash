@@ -5,11 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://ie2h3msmke1b" path="res://tscn/player/powerup.tscn" id="3_v3hbv"]
 [ext_resource type="Texture2D" uid="uid://bakltugi0efe7" path="res://assets/Burger.png" id="4_7rhb8"]
 [ext_resource type="PackedScene" uid="uid://ca6x0ofeon4r5" path="res://tscn/enemy/eyes.tscn" id="5_v3hbv"]
+[ext_resource type="StyleBox" uid="uid://b3o0crfyfbt8n" path="res://new_style_box_flat.tres" id="6_6i2un"]
+[ext_resource type="StyleBox" uid="uid://qfhugi342tkt" path="res://health_bar.tres" id="7_q0hoq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
 size = Vector2(126, 129)
 
 [sub_resource type="Theme" id="Theme_v3hbv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v3hbv"]
+font_size = 71
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Enemy_Tank" type="CharacterBody2D" unique_id=1130203405]
 collision_layer = 2
@@ -47,6 +54,33 @@ offset_top = -70.0
 offset_right = 45.0
 offset_bottom = -59.0
 theme = SubResource("Theme_v3hbv")
+theme_override_styles/background = ExtResource("6_6i2un")
+theme_override_styles/fill = ExtResource("7_q0hoq")
 show_percentage = false
+
+[node name="DealLabel" type="Label" parent="." unique_id=753034589]
+offset_left = 65.0
+offset_top = -44.0
+offset_right = 105.0
+offset_bottom = 53.0
+label_settings = SubResource("LabelSettings_v3hbv")
+
+[node name="Particles" type="CPUParticles2D" parent="." unique_id=638333913]
+z_index = -100
+position = Vector2(45, 44)
+amount = 10
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 17.37
+spread = 180.0
+gravity = Vector2(150, 0)
+initial_velocity_max = 1.0
+angular_velocity_max = 50.0
+radial_accel_max = 100.0
+angle_min = -99.0
+angle_max = 32.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+color = Color(0, 0, 0, 0.2784314)
 
 [connection signal="body_entered" from="Area2D" to="." method="on_body_entered"]

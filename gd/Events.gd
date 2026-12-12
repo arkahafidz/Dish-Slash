@@ -19,6 +19,9 @@ signal dmg_label_triggered
 signal ws_label_triggered
 signal ss_label_triggered
 signal nwp
+signal enemy_remaining_triggered
+signal shake_cam(amount: float)
+signal update_upg_progress
 
 var game_running = true
 
@@ -76,6 +79,9 @@ var enemy_runner_walkspeed: int = 500
 var is_wave: bool = false
 var enemy_spawnrate: int = 2
 var current_wave: int = 1
+var enemy_remaining_base: int = 5
+var enemy_remaining = enemy_remaining_base
+var spawned_enemy = 0
 
 var speed_buff_timer: float = 0.0
 var damage_buff_timer: float = 0.0
@@ -86,8 +92,8 @@ var money: int = 1000
 
 var minimum_upgrade: int = 20
 
-var bgm: int = 0
-var sfx: int = 0
+var sfx: int = 100
+var bgm: int = 50
 
 func _process(delta: float) -> void:
 	if speed_buff_timer > 0.0 and game_running == true:
@@ -111,6 +117,7 @@ func recalculate_var() -> void:
 	player_dmg = player_dmg_base + player_dmg_mod
 	player_walkspeed = player_walkspeed_base + player_walkspeed_mod
 	swing_speed = ss_base + ss_mod
+	enemy_remaining = int(enemy_remaining_base)
 
 func add_kills() -> void:
 	kills += 1

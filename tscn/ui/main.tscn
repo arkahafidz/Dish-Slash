@@ -13,14 +13,20 @@
 [ext_resource type="Script" uid="uid://cohio16j1lrf" path="res://gd/ui/main_menu.gd" id="9_aw32u"]
 [ext_resource type="Script" uid="uid://chenaxb2ob626" path="res://gd/ui/game_over.gd" id="10_bylmc"]
 [ext_resource type="Script" uid="uid://ca4kj3ukawx7v" path="res://tscn/ui/skill.gd" id="10_rwl3i"]
+[ext_resource type="Texture2D" uid="uid://c2v4csag3g6uq" path="res://assets/boot-1.png.png" id="11_dlw40"]
+[ext_resource type="StyleBox" uid="uid://b3o0crfyfbt8n" path="res://new_style_box_flat.tres" id="11_g2v52"]
 [ext_resource type="Script" uid="uid://brbydym5b26qg" path="res://gd/ui/weapon.gd" id="11_hbj6v"]
+[ext_resource type="Texture2D" uid="uid://xydnxwqm1hwq" path="res://assets/heart (1)-1.png.png" id="12_3yy87"]
 [ext_resource type="Script" uid="uid://u0ulloy6xy83" path="res://gd/ui/class.gd" id="12_jp4t1"]
+[ext_resource type="StyleBox" uid="uid://cg12mmn4ail6d" path="res://new_style_box_flat_fill.tres" id="12_s3kl2"]
+[ext_resource type="Texture2D" uid="uid://cb6dbdls1uh07" path="res://assets/sword-1.png.png" id="13_g2v52"]
 [ext_resource type="Script" uid="uid://cmj84oy4bjsum" path="res://tscn/ui/credit_layer.gd" id="14_fuvc0"]
 [ext_resource type="Texture2D" uid="uid://cpc7fdyp5wewl" path="res://assets/knife.png" id="15_og52d"]
 [ext_resource type="Script" uid="uid://dx1xr55ym8q64" path="res://tscn/ui/pause_menu.gd" id="17_rtk06"]
 [ext_resource type="AudioStream" uid="uid://bfdxsblo5oen2" path="res://assets/sfx/freesound_community-slash1-94367.mp3" id="18_3g31h"]
 [ext_resource type="Script" uid="uid://oqtc1uy6dj3g" path="res://tscn/ui/settings.gd" id="20_aw32u"]
 [ext_resource type="Texture2D" uid="uid://krpvmgfdld0p" path="res://assets/icon.svg" id="21_bylmc"]
+[ext_resource type="Texture2D" uid="uid://j4x5pftbki6h" path="res://assets/arm-1.png.png" id="25_s3kl2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 size = Vector2(97, 96)
@@ -67,6 +73,11 @@ font_size = 12
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_hbj6v"]
+font_size = 128
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_k0c2n"]
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
@@ -101,10 +112,11 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D" unique_id=887480829]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1764962030 groups=["Player"]]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1764962030 node_paths=PackedStringArray("particles") groups=["Player"]]
 visible = false
 position = Vector2(581, 317)
 script = ExtResource("1_2phf4")
+particles = NodePath("Particles")
 knife_scene = ExtResource("2_mdsrl")
 
 [node name="Class1" type="Sprite2D" parent="Player" unique_id=797737493 groups=["Player"]]
@@ -136,93 +148,132 @@ script = ExtResource("8_mdsrl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Magnet" unique_id=1894641957]
 shape = SubResource("CircleShape2D_pll8k")
 
+[node name="Particles" type="CPUParticles2D" parent="Player" unique_id=950892373]
+visible = false
+z_index = -100
+position = Vector2(24, 69)
+amount = 10
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 17.37
+spread = 180.0
+gravity = Vector2(150, 0)
+initial_velocity_max = 1.0
+angular_velocity_max = 50.0
+radial_accel_max = 100.0
+angle_min = -99.0
+angle_max = 32.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+color = Color(0, 0, 0, 0.2784314)
+
 [node name="StatusUI" type="CanvasLayer" parent="." unique_id=178770042]
 visible = false
 
 [node name="HealthLabel" type="Label" parent="StatusUI" unique_id=1581216594]
-offset_left = 52.0
-offset_top = 41.0
-offset_right = 151.0
-offset_bottom = 73.0
-text = "Health: 0"
+offset_left = 90.0
+offset_top = 82.0
+offset_right = 99.0
+offset_bottom = 104.0
+text = "0"
 label_settings = SubResource("LabelSettings_og52d")
 
 [node name="DmgLabel" type="Label" parent="StatusUI" unique_id=1502594487]
-offset_left = 52.0
-offset_top = 60.0
-offset_right = 151.0
-offset_bottom = 92.0
-text = "Damage: 0"
+offset_left = 90.0
+offset_top = 113.0
+offset_right = 99.0
+offset_bottom = 135.0
+text = "0"
 label_settings = SubResource("LabelSettings_aw32u")
 
 [node name="WsLabel" type="Label" parent="StatusUI" unique_id=1450542345]
-offset_left = 52.0
-offset_top = 82.0
-offset_right = 151.0
-offset_bottom = 114.0
-text = "Walkspeed: 0"
+offset_left = 90.0
+offset_top = 140.0
+offset_right = 99.0
+offset_bottom = 162.0
+text = "0"
 label_settings = SubResource("LabelSettings_bylmc")
 
 [node name="SsLabel" type="Label" parent="StatusUI" unique_id=1428542185]
-offset_left = 52.0
-offset_top = 104.0
-offset_right = 160.0
-offset_bottom = 136.0
-text = "Swing Speed: 0"
+offset_left = 90.0
+offset_top = 173.0
+offset_right = 99.0
+offset_bottom = 195.0
+text = "0"
 label_settings = SubResource("LabelSettings_q8ief")
 
 [node name="CoinsLabel" type="Label" parent="StatusUI" unique_id=724344162]
-offset_left = 52.0
-offset_top = 186.0
-offset_right = 137.0
-offset_bottom = 209.0
+offset_left = 59.0
+offset_top = 211.0
+offset_right = 144.0
+offset_bottom = 234.0
 text = "Coins: 0"
 label_settings = SubResource("LabelSettings_rtk06")
 
 [node name="PlusLabel" type="Label" parent="StatusUI" unique_id=527463312]
 visible = false
-offset_left = 151.0
-offset_top = 186.0
-offset_right = 212.0
-offset_bottom = 209.0
+offset_left = 167.0
+offset_top = 211.0
+offset_right = 228.0
+offset_bottom = 234.0
 text = "+1"
 label_settings = SubResource("LabelSettings_3g31h")
 
 [node name="WaveLabel" type="Label" parent="StatusUI" unique_id=1319625242]
-offset_left = 1031.0
-offset_top = 41.0
-offset_right = 1122.0
-offset_bottom = 114.0
+offset_left = 1015.0
+offset_top = 73.0
+offset_right = 1106.0
+offset_bottom = 146.0
 text = "0"
 label_settings = SubResource("LabelSettings_ao1ln")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="WaveLabelInfo" type="Label" parent="StatusUI" unique_id=1035557644]
-offset_left = 1057.0
-offset_top = 104.0
-offset_right = 1095.0
-offset_bottom = 121.0
+offset_left = 1041.0
+offset_top = 136.0
+offset_right = 1079.0
+offset_bottom = 153.0
 text = "Wave"
 label_settings = SubResource("LabelSettings_8d387")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="WaveTimer" type="Label" parent="StatusUI" unique_id=1014787838]
+visible = false
+offset_left = 552.0
+offset_top = 466.0
+offset_right = 625.0
+offset_bottom = 641.0
+text = "3"
+label_settings = SubResource("LabelSettings_hbj6v")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyRemaining" type="Label" parent="StatusUI" unique_id=897564016]
+offset_left = 1002.0
+offset_top = 171.0
+offset_right = 1134.0
+offset_bottom = 188.0
+text = "Enemy remaining: 5"
+label_settings = SubResource("LabelSettings_8d387")
+vertical_alignment = 1
+
 [node name="ObjectiveTarget" type="Label" parent="StatusUI" unique_id=1443717071]
-offset_left = 502.0
-offset_top = 104.0
-offset_right = 672.0
-offset_bottom = 121.0
+offset_left = 495.0
+offset_top = 87.0
+offset_right = 665.0
+offset_bottom = 104.0
 text = "Your Objective: what?"
 label_settings = SubResource("LabelSettings_8d387")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="StatusUI" unique_id=368086936]
-offset_left = 52.0
-offset_top = 219.0
-offset_right = 127.0
-offset_bottom = 259.0
+offset_left = 59.0
+offset_top = 238.0
+offset_right = 134.0
+offset_bottom = 278.0
 
 [node name="PowerupInfo" type="Label" parent="StatusUI/VBoxContainer" unique_id=1153721361]
 visible = false
@@ -267,12 +318,50 @@ value = 5.0
 show_percentage = false
 
 [node name="NextWaveProgress" type="ProgressBar" parent="StatusUI" unique_id=497087603]
-offset_left = 1048.0
-offset_top = 124.0
-offset_right = 1107.0
-offset_bottom = 136.0
+offset_left = 1038.0
+offset_top = 156.0
+offset_right = 1083.0
+offset_bottom = 167.0
+theme_override_styles/background = ExtResource("11_g2v52")
+theme_override_styles/fill = ExtResource("12_s3kl2")
 max_value = 5.0
 show_percentage = false
+
+[node name="UpgProgress" type="ProgressBar" parent="StatusUI" unique_id=985635920]
+offset_left = 519.0
+offset_top = 73.0
+offset_right = 643.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 7
+theme_override_styles/background = ExtResource("11_g2v52")
+theme_override_styles/fill = ExtResource("12_s3kl2")
+max_value = 20.0
+
+[node name="Boot1_png" type="Sprite2D" parent="StatusUI" unique_id=1145583583]
+texture_filter = 1
+position = Vector2(72, 152)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_dlw40")
+
+[node name="Heart(1)1_png" type="Sprite2D" parent="StatusUI" unique_id=443143350]
+texture_filter = 1
+position = Vector2(71, 94)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("12_3yy87")
+
+[node name="Sword1_png" type="Sprite2D" parent="StatusUI" unique_id=1315454936]
+texture_filter = 1
+position = Vector2(72, 185.00002)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("13_g2v52")
+
+[node name="Arm1_png" type="Sprite2D" parent="StatusUI" unique_id=469715477]
+texture_filter = 1
+position = Vector2(72, 120)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("25_s3kl2")
 
 [node name="UpgradeUI" type="CanvasLayer" parent="." unique_id=1748252288]
 visible = false

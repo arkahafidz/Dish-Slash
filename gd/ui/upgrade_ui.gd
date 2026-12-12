@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var upg_btn3 = $Upg_Btn3
 @onready var upg_label3 = $Upg_Label3
 @onready var health_label = $"../StatusUI/HealthLabel"
+@onready var upg_progress: ProgressBar = $"../StatusUI/UpgProgress"
 
 var u = false
 
@@ -26,6 +27,7 @@ func _ready() -> void:
 	upg_btn1.pressed.connect(_on_card_pickup.bind(0))
 	upg_btn2.pressed.connect(_on_card_pickup.bind(1))
 	upg_btn3.pressed.connect(_on_card_pickup.bind(2))
+	Events.update_upg_progress.connect(update_upg_progress)
 	
 func _process(delta: float) -> void:
 	_trigger_upgrade()
@@ -74,16 +76,23 @@ func _on_card_pickup(index_card: int) -> void:
 		"Heal +10 HP":
 			Events.game_running = true
 			Events.player_hp_mod += 10
-			health_label.text = "Health: " + str(Events.player_hp)
+			health_label.text = str(Events.player_hp)
 			Events.health_label_triggered.emit()
 			_trigger_close_upg()
 			
 func _trigger_upgrade() -> void:
 	if Events.total_kills >= Events.minimum_upgrade:
 		Events.minimum_upgrade *= 1.5
+		Events.total_kills = 0
 		Events.game_running = false
 		randomizer_card_upg()
 		upg_ui.visible = true
 		
 func _trigger_close_upg() -> void:
 		upg_ui.visible = false
+		
+func update_upg_progress() -> void:
+	upg_progress.max_value = Events.minimum_upgrade
+	var tween = create_tween()
+	tween.tween_property(upg_progress, "value", Events.total_kills, 0.25)
+	

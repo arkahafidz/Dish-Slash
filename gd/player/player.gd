@@ -10,6 +10,9 @@ extends CharacterBody2D
 @onready var ss_label: Label = $"../StatusUI/SsLabel"
 @onready var coins_label: Label = $"../StatusUI/CoinsLabel"
 @onready var next_wave_progress: ProgressBar = $"../StatusUI/NextWaveProgress"
+@onready var enemy_remaining: Label = $"../StatusUI/EnemyRemaining"
+@export var particles: CPUParticles2D
+
 
 @export var orbit_range: float = 50.0
 @export var knife_scene: PackedScene
@@ -30,6 +33,7 @@ func _ready() -> void:
 	Events.coins_label_triggered.connect(coins_label_plus)
 	Events.init_statusui.connect(init_statusui)
 	Events.nwp.connect(next_wave_progress_tr)
+	Events.enemy_remaining_triggered.connect(enemy_remaing_f)
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
@@ -53,6 +57,9 @@ func _physics_process(delta: float) -> void:
 			
 		if abs(dir.x) >= 0.05:
 			sprite.flip_h = dir.x > 0.0
+			
+		if particles != null:
+			particles.emitting = dir.length() > 0.01
 	
 func take_dmg_plr(amount: int) -> void:
 	sprite.modulate = Color.RED
@@ -60,6 +67,7 @@ func take_dmg_plr(amount: int) -> void:
 	Events.player_hp -= amount
 	health_deal_dmgs()
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.15)
+	Events.shake_cam.emit(0.5)
 		
 	if Events.player_hp <= 0:
 		if walk_anim and walk_anim.is_valid():
@@ -68,16 +76,16 @@ func take_dmg_plr(amount: int) -> void:
 		Events.game_running = false
 
 func health_ui() -> void:
-	health_label.text = "Health: " + str(Events.player_hp)
+	health_label.text = str(Events.player_hp)
 	
 func dmg_ui() -> void:
-	dmg_label.text = "Damage: " + str(Events.player_dmg)
+	dmg_label.text = str(Events.player_dmg)
 	
 func ws_ui() -> void:
-	ws_label.text = "Walkspeed: " + str(Events.player_walkspeed)
+	ws_label.text = str(Events.player_walkspeed)
 	
 func ss_ui() -> void:
-	ss_label.text = "Swing Speed: " + str(Events.swing_speed)
+	ss_label.text = str(Events.swing_speed)
 	
 func coins_ui() -> void:
 	coins_label.text = "Coins: " + str(Events.money)
@@ -133,7 +141,6 @@ func coins_label_plus() -> void:
 	dup_label.position = Vector2(current_x + randf_range(-15, 15), current_y + randf_range(0, 15))
 	dup_label.visible = true
 	dup_label.text = "+5" 
-	await get_tree().create_timer(0.1).timeout
 	var tween = create_tween()
 	var tween_visible = create_tween()
 	tween.tween_property(dup_label, "position:y", current_y + 50, 0.5)
@@ -150,6 +157,9 @@ func init_statusui() -> void:
 	coins_ui()
 	
 func next_wave_progress_tr() -> void:
+	next_wave_progress.max_value = Events.enemy_remaining_base
 	var tween = create_tween()
 	tween.tween_property(next_wave_progress, "value", Events.kills, 0.1)
 	
+func enemy_remaing_f() -> void:
+	enemy_remaining.text = "Enemy remaining: " + str(Events.enemy_remaining)
