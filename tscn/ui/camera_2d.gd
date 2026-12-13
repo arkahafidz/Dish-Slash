@@ -23,7 +23,6 @@ func _process(delta: float) -> void:
 		offset = offset.lerp(Vector2.ZERO, 10.5 * delta)
 		rotation = lerp(rotation, 0.0, 10.5 * delta)
 		
-		
 func add_trauma(amount: float) -> void:
 	if is_nan(amount): 
 		return	

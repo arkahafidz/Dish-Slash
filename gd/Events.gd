@@ -22,8 +22,18 @@ signal nwp
 signal enemy_remaining_triggered
 signal shake_cam(amount: float)
 signal update_upg_progress
+signal sound_triggered
+signal clear_map
+
+signal start_obj1
+signal obj1_finished
 
 var game_running = true
+var obj1_running = false
+
+var cheese_eliminated = 0
+var croissant_eliminated = 0
+var burger_eliminated = 0
 
 var player_hp_base: int = 20
 var player_walkspeed_base: int = 400

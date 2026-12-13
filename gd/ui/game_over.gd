@@ -3,7 +3,7 @@ extends Node
 @onready var Gameover: CanvasLayer = $"."
 @onready var restartbtn: Button = $RestartButton
 
-func _ready() -> void:
+func _ready() -> void:	
 	Events.player_died.connect(show_gameover)
 	restartbtn.pressed.connect(restart)
 

@@ -13,6 +13,10 @@ extends CharacterBody2D
 @onready var enemy_remaining: Label = $"../StatusUI/EnemyRemaining"
 @export var particles: CPUParticles2D
 
+var playback: AudioStreamPlaybackPolyphonic
+@onready var coins_sfx: AudioStreamPlayer2D = $CoinsSFX
+@onready var hurt_sfx: AudioStreamPlayer2D = $HurtSFX
+@onready var sip_sfx: AudioStreamPlayer2D = $SipSFX
 
 @export var orbit_range: float = 50.0
 @export var knife_scene: PackedScene
@@ -21,7 +25,7 @@ var is_moving = false
 var walk_anim: Tween
 @onready var sprite: Sprite2D = $Class1
 
-func _ready() -> void:
+func _ready() -> void:	
 	health_ui()
 	update_knives(Events.weapon_count)	
 	Events.trigger_upgrade_knife.connect(knife_update_triggered)
@@ -34,6 +38,7 @@ func _ready() -> void:
 	Events.init_statusui.connect(init_statusui)
 	Events.nwp.connect(next_wave_progress_tr)
 	Events.enemy_remaining_triggered.connect(enemy_remaing_f)
+	Events.sound_triggered.connect(play_sfx_powerups)
 
 func _physics_process(delta: float) -> void:
 	if Events.game_running == true:
@@ -60,8 +65,12 @@ func _physics_process(delta: float) -> void:
 			
 		if particles != null:
 			particles.emitting = dir.length() > 0.01
+
+func play_sfx_powerups() -> void:
+	sip_sfx.play()
 	
 func take_dmg_plr(amount: int) -> void:
+	hurt_sfx.play()
 	sprite.modulate = Color.RED
 	var tween = create_tween()
 	Events.player_hp -= amount
@@ -134,6 +143,7 @@ func health_deal_dmgs() -> void:
 	health_ui()
 	
 func coins_label_plus() -> void:
+	coins_sfx.play()
 	var dup_label = plus_label.duplicate()
 	plus_label.get_parent().add_child(dup_label)
 	var current_y = dup_label.position.y

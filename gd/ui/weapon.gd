@@ -11,6 +11,9 @@ extends CanvasLayer
 @onready var sprite: Sprite2D = $Weapon
 @onready var buy_btn: Button = $WeaponBuy
 @onready var weapon_info: Label = $WeaponInfo
+@onready var asp: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var buy_sfx = preload("res://assets/sfx/universfield-spinning-coin-on-table-352448.mp3")
+@onready var fail_sfx = preload("res://assets/sfx/universfield-error-notification-010-206498.mp3")
 
 @onready var knife = preload("res://assets/knife.png")
 @onready var pan = preload("res://assets/pan.png")
@@ -25,6 +28,9 @@ func _ready() -> void:
 	buy_btn.pressed.connect(buy_rr_equip)
 	backbtn.pressed.connect(back)
 	
+func _process(delta: float) -> void:
+	sprite.rotate(0.05)
+
 func open_chooseui() -> void:
 	moneylabel.text = "Coins: " + str(Events.money)
 	chooselayer.visible = true
@@ -81,12 +87,22 @@ func sync_whole_idk() -> void:
 func buy_rr_equip() -> void:
 	if selected == 2 and Events.hammer_bought == false:
 		if Events.money >= Events.hammer_cost:
+			asp.stream = buy_sfx
+			asp.play()
 			Events.money -= Events.hammer_cost
 			Events.hammer_bought = true
+		else:
+			asp.stream = fail_sfx
+			asp.play()
 	elif selected == 3 and Events.chainsaw_bought == false:
 		if Events.money >= Events.chainsaw_cost:
+			asp.stream = buy_sfx
+			asp.play()
 			Events.money -= Events.chainsaw_cost
 			Events.chainsaw_bought = true
+		else:
+			asp.stream = fail_sfx
+			asp.play()
 			
 	if selected == 1:
 		Events.knife_equipped = true

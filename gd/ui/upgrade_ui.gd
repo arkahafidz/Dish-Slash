@@ -90,6 +90,7 @@ func _trigger_upgrade() -> void:
 		
 func _trigger_close_upg() -> void:
 		upg_ui.visible = false
+		update_upg_progress()
 		
 func update_upg_progress() -> void:
 	upg_progress.max_value = Events.minimum_upgrade

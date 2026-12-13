@@ -16,6 +16,7 @@ var dead = false
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var sprite2d: Node2D = $Node2D
 @onready var deal_label: Label = $DealLabel
+@onready var hit_particles: CPUParticles2D = $HitParticles
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
@@ -79,6 +80,7 @@ func take_dmg(amount: int) -> void:
 	_enemy_walkspeed = 0
 	tween_knockback.tween_property(self, "_enemy_walkspeed", _enemy_basewalkspeed, 1)
 	tween_healthbar.tween_property(health_bar, "value", _enemy_hp, 0.1)
+	hit_particles.emitting = true
 	
 	var dup_deal_label = deal_label.duplicate()
 	deal_label.get_parent().add_child(dup_deal_label)
@@ -130,4 +132,12 @@ func take_dmg(amount: int) -> void:
 			powerup_new.global_position = global_position
 			get_tree().current_scene.add_child.call_deferred(powerup_new)
 			Events.item_drop_enemy.emit()
+			
+		if enemy_type == Type.Normal:
+			Events.cheese_eliminated += 1
+		elif enemy_type == Type.Runner:
+			Events.croissant_eliminated += 1
+		elif enemy_type == Type.Tank:
+			Events.burger_eliminated += 1
+		
 		queue_free()

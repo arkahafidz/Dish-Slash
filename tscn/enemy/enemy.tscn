@@ -82,4 +82,25 @@ scale_amount_min = 5.0
 scale_amount_max = 10.0
 color = Color(0, 0, 0, 0.2784314)
 
+[node name="HitParticles" type="CPUParticles2D" parent="." unique_id=162802227]
+z_index = -100
+emitting = false
+amount = 10
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 17.91
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 250.0
+initial_velocity_max = 250.0
+angular_velocity_max = 50.0
+radial_accel_max = 100.0
+angle_min = -99.0
+angle_max = 32.0
+scale_amount_max = 25.0
+color = Color(0.9490196, 0.6, 0.1764706, 1)
+
 [connection signal="body_entered" from="Area2D" to="." method="on_body_entered"]

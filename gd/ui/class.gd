@@ -11,6 +11,9 @@ extends CanvasLayer
 @onready var sprite: Sprite2D = $Weapon
 @onready var buy_btn: Button = $WeaponBuy
 @onready var weapon_info: Label = $WeaponInfo
+@onready var asp: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var buy_sfx = preload("res://assets/sfx/universfield-spinning-coin-on-table-352448.mp3")
+@onready var fail_sfx = preload("res://assets/sfx/universfield-error-notification-010-206498.mp3")
 
 @onready var char1 = preload("res://assets/chef.png")
 @onready var char2 = preload("res://assets/athlete.png")
@@ -76,11 +79,21 @@ func buy_rr_equip() -> void:
 	if selected == 2 and Events.athletechar_bought == false:
 		if Events.money >= Events.athlete_cost:
 			Events.money -= Events.athlete_cost
+			asp.stream = buy_sfx
+			asp.play()
 			Events.athletechar_bought = true
+		else: 
+			asp.stream = fail_sfx
+			asp.play()
 	elif selected == 3 and Events.bodybuilderchar_bought == false:
 		if Events.money >= Events.bodybuilder_cost:
+			asp.stream = buy_sfx
+			asp.play()
 			Events.money -= Events.bodybuilder_cost
 			Events.bodybuilderchar_bought = true
+		else: 
+			asp.stream = fail_sfx
+			asp.play()
 			
 	if selected == 1:
 		Events.normalchar_equipped = true

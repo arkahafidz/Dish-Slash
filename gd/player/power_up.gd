@@ -30,6 +30,7 @@ func apply_powerup() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
+		Events.sound_triggered.emit()
 		apply_buff()
 		queue_free()
 
