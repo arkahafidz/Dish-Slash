@@ -17,6 +17,7 @@ extends CanvasLayer
 
 @onready var char1 = preload("res://assets/chef.png")
 @onready var char2 = preload("res://assets/athlete.png")
+@onready var char3 = preload("res://assets/soldier.png")
 
 var selected: int = 0
 
@@ -29,7 +30,7 @@ func _ready() -> void:
 	backbtn.pressed.connect(back)
 	
 func open_chooseui() -> void:
-	moneylabel.text = "Coins: " + str(Events.money)
+	moneylabel.text = str(Events.money)
 	chooselayer.visible = true
 	mainmenu.visible = false
 	
@@ -49,7 +50,7 @@ func select_view(id: int) -> void:
 	elif id == 3: 
 		weapon_info.text = "you but born fearless.
 		Ability: charge for 10s"
-		sprite.texture = char2
+		sprite.texture = char3
 	sync_whole_idk()
 		
 func sync_whole_idk() -> void:
@@ -82,6 +83,7 @@ func buy_rr_equip() -> void:
 			asp.stream = buy_sfx
 			asp.play()
 			Events.athletechar_bought = true
+			Savemanager.save_g()
 		else: 
 			asp.stream = fail_sfx
 			asp.play()
@@ -91,24 +93,25 @@ func buy_rr_equip() -> void:
 			asp.play()
 			Events.money -= Events.bodybuilder_cost
 			Events.bodybuilderchar_bought = true
+			Savemanager.save_g()
 		else: 
 			asp.stream = fail_sfx
 			asp.play()
 			
-	if selected == 1:
+	if selected == 1 and Events.normalchar_bought == true:
 		Events.normalchar_equipped = true
 		Events.athletechar_equipped = false
 		Events.bodybuilderchar_equipped = false
-	elif selected == 2:
+	elif selected == 2 and Events.athletechar_bought == true:
 		Events.normalchar_equipped = false
 		Events.athletechar_equipped = true
 		Events.bodybuilderchar_equipped = false
-	elif selected == 3:
+	elif selected == 3 and Events.bodybuilderchar_bought == true:
 		Events.normalchar_equipped = false
 		Events.athletechar_equipped = false
 		Events.bodybuilderchar_equipped = true
 		
-	moneylabel.text = "Coins: " + str(Events.money)
+	moneylabel.text = str(Events.money)
 	sync_whole_idk()
 	Events.check_class()
 	

@@ -13,7 +13,6 @@ extends CanvasLayer
 var u = false
 
 var list_upgrades: Array[String] = [
-	"Heal +5 HP",
 	"Add +10 Walkspeed",
 	"Add +2 Damage",
 	"Add +1 Weapon",
@@ -46,12 +45,6 @@ func _on_card_pickup(index_card: int) -> void:
 	var picked_upgrade = current_card[index_card]
 	
 	match picked_upgrade: 
-		"Heal +5 HP":
-			Events.game_running = true
-			Events.player_hp_mod += 5
-			Events.player_hp = Events.player_hp_base + Events.player_hp_mod
-			Events.health_label_triggered.emit()
-			_trigger_close_upg()
 		"Add +10 Walkspeed":
 			Events.game_running = true
 			Events.player_walkspeed_mod  += 10
@@ -75,8 +68,7 @@ func _on_card_pickup(index_card: int) -> void:
 			_trigger_close_upg()
 		"Heal +10 HP":
 			Events.game_running = true
-			Events.player_hp_mod += 10
-			health_label.text = str(Events.player_hp)
+			Events.heal_buff()
 			Events.health_label_triggered.emit()
 			_trigger_close_upg()
 			

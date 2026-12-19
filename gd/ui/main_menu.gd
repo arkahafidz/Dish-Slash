@@ -32,9 +32,12 @@ func _ready() -> void:
 	Events.reset_var()
 	Events.check_weapon()
 	Events.check_class()
-	Events.player_hp = Events.player_hp_base + Events.player_hp_mod
-	Events.player_dmg = Events.player_dmg_base + Events.player_dmg_mod
-	Events.player_walkspeed = Events.player_walkspeed_base + Events.player_walkspeed_mod
+	Events.recalculate_var()
+	
+	for enemy_group in ["enemy", "enemy_runner", "enemy_tank"]:
+		for enemy in get_tree().get_nodes_in_group(enemy_group):
+			if is_instance_valid(enemy):
+				enemy.queue_free()
 		
 func play_pressed() -> void:
 	endlessbtn.visible = true
@@ -46,7 +49,6 @@ func play_endless_pressed() -> void:
 	player.visible = true
 	StatusUI.visible = true
 	Events.game_running = true
-	print("Health: " + str(Events.player_hp) + " Wave: " + str(Events.current_wave))
 	pause_menu.visible = true
 	Events.init_statusui.emit()
 	Events.is_wave = true

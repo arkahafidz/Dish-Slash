@@ -11,6 +11,10 @@ extends CharacterBody2D
 @onready var coins_label: Label = $"../StatusUI/CoinsLabel"
 @onready var next_wave_progress: ProgressBar = $"../StatusUI/NextWaveProgress"
 @onready var enemy_remaining: Label = $"../StatusUI/EnemyRemaining"
+@onready var sprite: Sprite2D = $Class1
+@onready var combo_label: Label = $"../StatusUI/ComboLabel"
+@onready var combo_time_pg: ProgressBar = $"../StatusUI/ComboProgress"
+@onready var combo_info_label: Label = $"../StatusUI/ComboInfo"
 @export var particles: CPUParticles2D
 
 var playback: AudioStreamPlaybackPolyphonic
@@ -23,11 +27,12 @@ var playback: AudioStreamPlaybackPolyphonic
 
 var is_moving = false
 var walk_anim: Tween
-@onready var sprite: Sprite2D = $Class1
+var combo_cd: float = 0.0
+var combo_decay: float = 3.0
 
-func _ready() -> void:	
+func _ready() -> void:
 	health_ui()
-	update_knives(Events.weapon_count)	
+	update_knives(Events.weapon_count)
 	Events.trigger_upgrade_knife.connect(knife_update_triggered)
 	Events.check_weapon()
 	Events.buff_added_power.connect(buff_added_power)
@@ -39,8 +44,11 @@ func _ready() -> void:
 	Events.nwp.connect(next_wave_progress_tr)
 	Events.enemy_remaining_triggered.connect(enemy_remaing_f)
 	Events.sound_triggered.connect(play_sfx_powerups)
+	Events.enemy_being_hit.connect(combo_system)
 
 func _physics_process(delta: float) -> void:
+	print("base" + str(Events.player_hp_base))
+	
 	if Events.game_running == true:
 		var dir: Vector2 = Vector2.ZERO
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -65,6 +73,16 @@ func _physics_process(delta: float) -> void:
 			
 		if particles != null:
 			particles.emitting = dir.length() > 0.01
+			
+		if Events.combo > 0:
+			combo_cd -= delta
+			combo_time_pg.value -= delta
+			if combo_cd <= 0.0:
+				Events.combo = 0
+				combo_cd = 0.0
+				combo_label.visible = false
+				combo_time_pg.visible = false
+				combo_info_label.visible = false
 
 func play_sfx_powerups() -> void:
 	sip_sfx.play()
@@ -73,19 +91,23 @@ func take_dmg_plr(amount: int) -> void:
 	hurt_sfx.play()
 	sprite.modulate = Color.RED
 	var tween = create_tween()
-	Events.player_hp -= amount
+	Events.player_hp_base -= amount
 	health_deal_dmgs()
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.15)
 	Events.shake_cam.emit(0.5)
 		
-	if Events.player_hp <= 0:
+	if Events.player_hp_base <= 0:
 		if walk_anim and walk_anim.is_valid():
 			walk_anim.kill()
-		Events.player_died.emit()
+		
+		if Events.is_wave == true:
+			Events.player_died.emit()
+		elif Events.obj1_running == true or Events.is_wave == false:
+			Events.player_died_obj1.emit()
 		Events.game_running = false
 
 func health_ui() -> void:
-	health_label.text = str(Events.player_hp)
+	health_label.text = str(Events.player_hp_base)
 	
 func dmg_ui() -> void:
 	dmg_label.text = str(Events.player_dmg)
@@ -97,7 +119,7 @@ func ss_ui() -> void:
 	ss_label.text = str(Events.swing_speed)
 	
 func coins_ui() -> void:
-	coins_label.text = "Coins: " + str(Events.money)
+	coins_label.text = str(Events.money)
 	
 func update_knives(amount: int) -> void:
 	for child in orbit_loc.get_children():
@@ -150,7 +172,10 @@ func coins_label_plus() -> void:
 	var current_x = dup_label.position.x
 	dup_label.position = Vector2(current_x + randf_range(-15, 15), current_y + randf_range(0, 15))
 	dup_label.visible = true
-	dup_label.text = "+5" 
+	if Events.combo <= 0:
+		dup_label.text = "+1"
+	elif Events.combo >= 10:
+		dup_label.text = "+10"
 	var tween = create_tween()
 	var tween_visible = create_tween()
 	tween.tween_property(dup_label, "position:y", current_y + 50, 0.5)
@@ -173,3 +198,17 @@ func next_wave_progress_tr() -> void:
 	
 func enemy_remaing_f() -> void:
 	enemy_remaining.text = "Enemy remaining: " + str(Events.enemy_remaining)
+	
+func combo_system() -> void:
+	var is_combo_active = Events.combo >= 0
+	Events.combo += 1
+	if Events.combo > 10:
+		Events.combo = 10
+	combo_cd = combo_decay
+	combo_time_pg.value = combo_decay
+	combo_label.visible = is_combo_active
+	combo_label.text = str(Events.combo) + "x"
+	combo_time_pg.visible = is_combo_active
+	combo_time_pg.max_value = combo_decay
+	combo_info_label.visible = is_combo_active
+	

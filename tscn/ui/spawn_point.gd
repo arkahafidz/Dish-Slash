@@ -8,7 +8,7 @@ enum Type { Normal, Runner, Tank}
 @export var enemy_tank: PackedScene = preload("res://tscn/enemy/enemy_tank.tscn")
 @onready var spawn_point: Node2D = $"."
 
-var cooldown:float = 0.0
+var cooldown: float = 0.0
 var spawned_enemy: Array[Node2D] = []
 
 func _ready() -> void:
@@ -17,7 +17,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Events.game_running == true and Events.obj1_running == true:
 		cooldown -=  delta
-		if cooldown <= 0.0:
+		if cooldown <= 0.0 and Events.can_spawn_obj1 == true:
 			cooldown = 2.0
 			spawn_enemy()
 
@@ -46,6 +46,7 @@ func spawn_scene(scene: PackedScene) -> Node2D:
 	return enemy
 	
 func clear_map() -> void:
+	cooldown = 2.0
 	for enemy in spawned_enemy:
 		if is_instance_valid(enemy):
 			enemy.queue_free()

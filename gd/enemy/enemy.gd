@@ -67,6 +67,7 @@ func match_enemy_type() -> void:
 		_enemy_basewalkspeed = _enemy_walkspeed
 
 func take_dmg(amount: int) -> void:
+	Events.enemy_being_hit.emit()
 	_enemy_hp -= amount
 	health_bar.value -= amount
 	modulate = Color.RED
@@ -127,7 +128,7 @@ func take_dmg(amount: int) -> void:
 		coins_new.global_position = global_position
 		get_tree().current_scene.add_child.call_deferred(coins_new)
 		
-		if randf() < 0.2:
+		if randf() < 1:
 			var powerup_new = powerup_scene.instantiate()
 			powerup_new.global_position = global_position
 			get_tree().current_scene.add_child.call_deferred(powerup_new)

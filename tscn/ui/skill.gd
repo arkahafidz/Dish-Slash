@@ -7,6 +7,7 @@ extends Button
 @onready var sprite: Sprite2D = $"../../Player/Class1"
 @onready var Char1 = preload("res://assets/chef.png")
 @onready var Char2 = preload("res://assets/athlete.png")
+@onready var Char3 = preload("res://assets/soldier.png")
 
 var current_char = ""
 var is_sprinting: bool = false
@@ -38,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	
 	if current_char == "char2" and sprint_cd == true and Events.game_running == true: 
 		ability_bar.value += delta
-		if ability_bar.value == 5.0:
+		if ability_bar.value >= 5.0:
 			sprint_cd = false
 			ability_btn.disabled = false
 			
@@ -52,7 +53,7 @@ func _physics_process(delta: float) -> void:
 	
 	if current_char == "char3" and charge_cd == true and Events.game_running == true: 
 		ability_bar.value += delta
-		if ability_bar.value == 5.0:
+		if ability_bar.value >= 5.0:
 			charge_cd = false
 			ability_btn.disabled = false
 			
@@ -76,6 +77,7 @@ func char3() -> void:
 	ability_btn.text = "Charge"
 	ability_label.visible = true
 	ability_bar.visible = true
+	sprite.texture = Char3
 	current_char = "char3"
 	
 func btn_pressed() -> void:

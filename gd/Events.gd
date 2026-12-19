@@ -2,6 +2,7 @@ extends Node
 
 signal trigger_upgrade_knife
 signal player_died
+signal player_died_obj1
 signal change_to_knife
 signal change_to_hammer
 signal change_to_chainsaw
@@ -24,26 +25,27 @@ signal shake_cam(amount: float)
 signal update_upg_progress
 signal sound_triggered
 signal clear_map
+signal enemy_being_hit
 
 signal start_obj1
 signal obj1_finished
 
 var game_running = true
 var obj1_running = false
+var can_spawn_obj1 = false
 
 var cheese_eliminated = 0
 var croissant_eliminated = 0
 var burger_eliminated = 0
 
 var player_hp_base: int = 20
+var max_hp: int = 20
 var player_walkspeed_base: int = 400
 var player_dmg_base: int = 5
 
-var player_hp_mod: int = 0
 var player_walkspeed_mod: int = 0
 var player_dmg_mod: int = 0
 
-var player_hp = player_hp_base + player_hp_mod
 var player_walkspeed = player_walkspeed_base + player_walkspeed_mod
 var player_dmg = player_dmg_base + player_dmg_mod
 
@@ -52,11 +54,11 @@ var ss_base: int = 10
 var ss_mod: int = 0
 var swing_speed = ss_base + ss_mod
 
-var hammer_cost = 100
-var chainsaw_cost = 500
+var hammer_cost = 125
+var chainsaw_cost = 250
 
-var athlete_cost = 50
-var bodybuilder_cost = 75
+var athlete_cost = 300
+var bodybuilder_cost = 500
 
 var knife_equipped = true
 var hammer_equipped = false
@@ -98,7 +100,8 @@ var damage_buff_timer: float = 0.0
 
 var kills: int = 0
 var total_kills: int = 0
-var money: int = 1000
+var money: int = 0
+var combo: int = 0
 
 var minimum_upgrade: int = 20
 
@@ -123,18 +126,19 @@ func _process(delta: float) -> void:
 			recalculate_var()
 
 func recalculate_var() -> void:
-	player_hp = player_hp_base + player_hp_mod
 	player_dmg = player_dmg_base + player_dmg_mod
 	player_walkspeed = player_walkspeed_base + player_walkspeed_mod
 	swing_speed = ss_base + ss_mod
-	enemy_remaining = int(enemy_remaining_base)
 
 func add_kills() -> void:
 	kills += 1
 	total_kills += 1
 	
 func add_coins() -> void:
-	money += 5
+	if combo <= 9:
+		money += 1
+	elif combo >= 10:
+		money += 10
 	
 func check_weapon() -> void:
 	if knife_bought == true and knife_equipped == true:
@@ -162,7 +166,6 @@ func check_class() -> void:
 		change_to_char3.emit()
 		
 func reset_var() -> void:
-	player_hp_mod = 0
 	player_dmg_mod = 0
 	player_walkspeed_mod = 0
 	weapon_count = 1
@@ -192,6 +195,8 @@ func damage_buff() -> void:
 	buff_added_power.emit()
 	
 func heal_buff() -> void:
-	player_hp_mod += 10
+	player_hp_base += 10
+	if player_hp_base > max_hp:
+		player_hp_base = max_hp
 	recalculate_var()
 	health_label_triggered.emit()

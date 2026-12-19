@@ -48,6 +48,7 @@ func wave_updater() -> void:
 		Events.enemy_remaining_base *= 1.2
 		Events.enemy_spawnrate *= 1.2
 		Events.current_wave += 1
+		Events.enemy_remaining = int(Events.enemy_remaining_base)
 		Events.recalculate_var()
 		Events.nwp.emit()
 		wave_label.text = str(Events.current_wave)

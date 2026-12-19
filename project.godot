@@ -18,6 +18,7 @@ config/icon="res://assets/icon.svg"
 [autoload]
 
 Events="*uid://bt678n7id1qvm"
+Savemanager="*uid://dkdr5s4yerrct"
 
 [display]
 
@@ -34,6 +35,7 @@ Player=""
 enemy_tank=""
 enemy_runner=""
 drops=""
+enemy=""
 
 [input]
 

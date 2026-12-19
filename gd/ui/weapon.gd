@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 	sprite.rotate(0.05)
 
 func open_chooseui() -> void:
-	moneylabel.text = "Coins: " + str(Events.money)
+	moneylabel.text = str(Events.money)
 	chooselayer.visible = true
 	mainmenu.visible = false
 	
@@ -91,6 +91,7 @@ func buy_rr_equip() -> void:
 			asp.play()
 			Events.money -= Events.hammer_cost
 			Events.hammer_bought = true
+			Savemanager.save_g()
 		else:
 			asp.stream = fail_sfx
 			asp.play()
@@ -100,24 +101,25 @@ func buy_rr_equip() -> void:
 			asp.play()
 			Events.money -= Events.chainsaw_cost
 			Events.chainsaw_bought = true
+			Savemanager.save_g()
 		else:
 			asp.stream = fail_sfx
 			asp.play()
 			
-	if selected == 1:
+	if selected == 1 and Events.knife_bought == true:
 		Events.knife_equipped = true
 		Events.hammer_equipped = false
 		Events.chainsaw_equipped = false
-	elif selected == 2:
+	elif selected == 2 and Events.hammer_bought == true:
 		Events.knife_equipped = false
 		Events.hammer_equipped = true
 		Events.chainsaw_equipped = false
-	elif selected == 3:
+	elif selected == 3 and Events.chainsaw_bought == true:
 		Events.knife_equipped = false
 		Events.hammer_equipped = false
 		Events.chainsaw_equipped = true
 		
-	moneylabel.text = "Coins: " + str(Events.money)
+	moneylabel.text = str(Events.money)
 	sync_whole_idk()
 	Events.check_weapon()
 	
