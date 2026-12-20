@@ -172,10 +172,27 @@ func coins_label_plus() -> void:
 	var current_x = dup_label.position.x
 	dup_label.position = Vector2(current_x + randf_range(-15, 15), current_y + randf_range(0, 15))
 	dup_label.visible = true
-	if Events.combo <= 0:
-		dup_label.text = "+1"
-	elif Events.combo >= 10:
-		dup_label.text = "+10"
+	match Events.combo:
+		1:
+			dup_label.text = "+1"
+		2:
+			dup_label.text = "+2"
+		3:
+			dup_label.text = "+3"
+		4:
+			dup_label.text = "+4"
+		5:
+			dup_label.text = "+5"
+		6:
+			dup_label.text = "+6"
+		8:
+			dup_label.text = "+7"
+		8:
+			dup_label.text = "+8"
+		9:
+			dup_label.text = "+9"
+		10:
+			dup_label.text = "+10"
 	var tween = create_tween()
 	var tween_visible = create_tween()
 	tween.tween_property(dup_label, "position:y", current_y + 50, 0.5)

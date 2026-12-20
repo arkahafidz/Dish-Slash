@@ -103,7 +103,7 @@ var total_kills: int = 0
 var money: int = 0
 var combo: int = 0
 
-var minimum_upgrade: int = 20
+var minimum_upgrade: int = 10
 
 var sfx: int = 100
 var bgm: int = 50
@@ -116,6 +116,7 @@ func _process(delta: float) -> void:
 			player_walkspeed_mod -= 15
 			buff_removed.emit()
 			recalculate_var()
+			Events.init_statusui.emit()
 			
 	if damage_buff_timer > 0.0 and game_running == true:
 		damage_buff_timer -= delta
@@ -124,6 +125,7 @@ func _process(delta: float) -> void:
 			player_dmg_mod -= 10
 			buff_removed.emit()
 			recalculate_var()
+			Events.init_statusui.emit()
 
 func recalculate_var() -> void:
 	player_dmg = player_dmg_base + player_dmg_mod
@@ -135,10 +137,27 @@ func add_kills() -> void:
 	total_kills += 1
 	
 func add_coins() -> void:
-	if combo <= 9:
-		money += 1
-	elif combo >= 10:
-		money += 10
+	match Events.combo:
+			1:
+				money += 1
+			2:
+				money += 2
+			3:
+				money += 3
+			4:
+				money += 4
+			5:
+				money += 5
+			6:
+				money += 6
+			8:
+				money += 7
+			8:
+				money += 8
+			9:
+				money += 9
+			10:
+				money += 10
 	
 func check_weapon() -> void:
 	if knife_bought == true and knife_equipped == true:
@@ -175,7 +194,7 @@ func reset_var() -> void:
 	total_kills = 0
 	damage_buff_timer = 0.0
 	speed_buff_timer = 0.0
-	minimum_upgrade = 20
+	minimum_upgrade = 10
 	ss_base = 10
 	ss_mod = 0
 	is_wave = false
@@ -184,6 +203,7 @@ func speed_buff() -> void:
 	if speed_buff_timer <= 0.0:
 		player_walkspeed_mod += 15
 		recalculate_var()
+		Events.init_statusui.emit()
 	speed_buff_timer = 10
 	buff_added_speed.emit()
 	
@@ -191,6 +211,7 @@ func damage_buff() -> void:
 	if damage_buff_timer <= 0.0:
 		player_dmg_mod += 10
 		recalculate_var()
+		Events.init_statusui.emit()
 	damage_buff_timer = 10
 	buff_added_power.emit()
 	
@@ -199,4 +220,5 @@ func heal_buff() -> void:
 	if player_hp_base > max_hp:
 		player_hp_base = max_hp
 	recalculate_var()
+	Events.init_statusui.emit()
 	health_label_triggered.emit()

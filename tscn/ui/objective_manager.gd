@@ -20,7 +20,6 @@ func _process(delta: float) -> void:
 		if Events.cheese_eliminated >= 30:
 			obj1_finished()
 			
-	
 func start_obj1() -> void:
 	Events.can_spawn_obj1 = true
 	pause_button.visible = false

@@ -18,6 +18,7 @@ extends CanvasLayer
 @onready var dialogue_label: Label = $"../StatusUI/DialogueLabel"
 @onready var obj_desc: Label = $"../ObjectiveSelect/ObjDescLabel"
 @onready var play_button: Button = $"../ObjectiveSelect/PlayButton"
+@onready var back_button: Button = $"../ObjectiveSelect/Back"
 
 var selected_obj: String = ""
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 	objbtn.pressed.connect(play_obj_pressed)
 	obj_btn1.pressed.connect(view_obj_1)
 	play_button.pressed.connect(check_obj)
+	back_button.pressed.connect(back)
 	Events.reset_var()
 	Events.check_weapon()
 	Events.check_class()
@@ -39,6 +41,10 @@ func _ready() -> void:
 			if is_instance_valid(enemy):
 				enemy.queue_free()
 		
+func back() -> void:
+	mainmenu.visible = true
+	objselect.visible = false
+	
 func play_pressed() -> void:
 	endlessbtn.visible = true
 	objbtn.visible = true
@@ -49,6 +55,10 @@ func play_endless_pressed() -> void:
 	player.visible = true
 	StatusUI.visible = true
 	Events.game_running = true
+	Events.enemy_remaining = Events.enemy_remaining_base
+	Events.spawned_enemy = 0
+	Events.current_wave = 1
+	wave_label.text = "1"
 	pause_menu.visible = true
 	Events.init_statusui.emit()
 	Events.is_wave = true
@@ -57,6 +67,7 @@ func play_endless_pressed() -> void:
 	
 func play_obj_pressed() -> void:
 	objselect.visible = true
+	mainmenu.visible = false
 	
 func check_obj() -> void:
 	if selected_obj == "Obj1":
@@ -75,6 +86,7 @@ func play_obj_1() -> void:
 	objselect.visible = false
 	mainmenu.visible = false
 	player.visible = true
+	Events.is_wave = false
 	StatusUI.visible = true
 	nwp.visible = false
 	wave_label.visible = false
