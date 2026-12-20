@@ -11,10 +11,11 @@ func _ready() -> void:
 	quit_btn.pressed.connect(quit_game)
 
 func open_menu() -> void:
-	resume_btn.visible = true
-	quit_btn.visible = true
-	Events.game_running = false
-	Events.play_btn_sfx()
+	if Events.game_running == true:
+		resume_btn.visible = true
+		quit_btn.visible = true
+		Events.game_running = false
+		Events.play_btn_sfx()
 	
 func resume() -> void:
 	resume_btn.visible = false

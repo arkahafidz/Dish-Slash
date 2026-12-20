@@ -73,10 +73,18 @@ func _physics_process(delta: float) -> void:
 		if particles != null:
 			particles.emitting = dir.length() > 0.01
 		
-		if Events.combo > 0 and Events.game_running:
-			if combo_cd <= 0.0:
+		if Events.combo > 0 and Events.game_running == true:
+			if combo_cd <= 0.0 and Events.game_running == true:
 				combo_expired()
 
+		if combo_tween and Events.game_running == false:
+			combo_tween.set_speed_scale(0.0)
+		elif combo_tween and Events.game_running == true:
+			combo_tween.set_speed_scale(1.0)
+			
+		if combo_tween:
+			print(combo_tween.is_running())
+			
 func play_sfx_powerups() -> void:
 	sip_sfx.play()
 	
@@ -87,7 +95,7 @@ func take_dmg_plr(amount: int) -> void:
 	Events.player_hp_base -= amount
 	health_deal_dmgs()
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.15)
-	Events.shake_cam.emit(0.5)
+	Events.shake_cam.emit(0.4)
 		
 	if Events.player_hp_base <= 0:
 		combo_expired()
@@ -228,6 +236,7 @@ func combo_system() -> void:
 		combo_tween.kill()
 	combo_tween = create_tween()
 	combo_tween.tween_property(combo_time_pg, "value", 0.0, 3.0)
+	combo_tween.set_speed_scale(1.0 if Events.game_running else 0.0)
 	combo_tween.finished.connect(combo_expired)
 	
 func combo_expired() -> void:

@@ -99,7 +99,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3pslx"]
 font = ExtResource("20_buiys")
-font_size = 10
+font_size = 12
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
@@ -579,10 +579,10 @@ script = ExtResource("10_rwl3i")
 
 [node name="AbilityLabel" type="Label" parent="StatusUI" unique_id=540641998]
 visible = false
-offset_left = 993.0
-offset_top = 559.0
-offset_right = 1079.0
-offset_bottom = 582.0
+offset_left = 999.0
+offset_top = 558.0
+offset_right = 1074.0
+offset_bottom = 581.0
 text = "(Q - Ability)"
 label_settings = SubResource("LabelSettings_xln0u")
 

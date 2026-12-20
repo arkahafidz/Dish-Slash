@@ -197,8 +197,12 @@ func check_class() -> void:
 		change_to_char3.emit()
 		
 func reset_var() -> void:
+	player_hp_base = 20
 	player_dmg_mod = 0
+	player_walkspeed_base = 400
 	player_walkspeed_mod = 0
+	ss_base = 10
+	ss_mod = 0
 	weapon_count = 1
 	enemy_spawnrate = 2
 	current_wave = 1
@@ -207,9 +211,8 @@ func reset_var() -> void:
 	damage_buff_timer = 0.0
 	speed_buff_timer = 0.0
 	minimum_upgrade = 10
-	ss_base = 10
-	ss_mod = 0
 	is_wave = false
+	check_weapon()
 
 func speed_buff() -> void:
 	if speed_buff_timer <= 0.0:
