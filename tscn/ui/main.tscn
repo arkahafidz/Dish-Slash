@@ -29,6 +29,9 @@
 [ext_resource type="AudioStream" uid="uid://bfdxsblo5oen2" path="res://assets/sfx/freesound_community-slash1-94367.mp3" id="18_3g31h"]
 [ext_resource type="Script" uid="uid://oqtc1uy6dj3g" path="res://tscn/ui/settings.gd" id="20_aw32u"]
 [ext_resource type="Texture2D" uid="uid://qgmq2jjemnhm" path="res://assets/coins.png" id="20_eagsc"]
+[ext_resource type="StyleBox" uid="uid://ci4oacol8d033" path="res://bread_button.tres" id="20_q8g5c"]
+[ext_resource type="StyleBox" uid="uid://brwnm4jnn3fpa" path="res://bread_pressed.tres" id="21_uvddq"]
+[ext_resource type="StyleBox" uid="uid://brra3tmggxan6" path="res://bread_hover.tres" id="22_xln0u"]
 [ext_resource type="Texture2D" uid="uid://ddu0ilwfprjxv" path="res://assets/Cup of coffee.png" id="23_tw3gb"]
 [ext_resource type="Texture2D" uid="uid://j4x5pftbki6h" path="res://assets/arm-1.png.png" id="25_s3kl2"]
 [ext_resource type="Script" uid="uid://bbud25cacts87" path="res://tscn/ui/objective_manager.gd" id="26_clvi1"]
@@ -39,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://bakltugi0efe7" path="res://assets/Burger.png" id="35_nkp25"]
 [ext_resource type="Texture2D" uid="uid://cj70p27rfsmks" path="res://assets/Cheese.png" id="36_tw3gb"]
 [ext_resource type="Texture2D" uid="uid://betvdlvjii1ub" path="res://assets/Croissant.png" id="37_b0vvk"]
+[ext_resource type="StyleBox" uid="uid://cdr64vgi2tjj4" path="res://bread_panel.tres" id="37_xln0u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pll8k"]
 size = Vector2(97, 96)
@@ -51,90 +55,23 @@ font_size = 79
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_og52d"]
-font_size = 15
-outline_size = 10
+[sub_resource type="LabelSettings" id="LabelSettings_xln0u"]
+outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_aw32u"]
-font_size = 15
-outline_size = 10
+[sub_resource type="LabelSettings" id="LabelSettings_buiys"]
+font_size = 60
+outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_bylmc"]
-font_size = 15
-outline_size = 10
+[sub_resource type="LabelSettings" id="LabelSettings_w5d0b"]
+font_size = 60
+outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_q8ief"]
-font_size = 15
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_rtk06"]
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_3g31h"]
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_ao1ln"]
-font_size = 53
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 85
-
-[sub_resource type="LabelSettings" id="LabelSettings_8d387"]
-font_size = 12
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_hbj6v"]
-font_size = 75
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_eagsc"]
-font_size = 25
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_l5a6h"]
-font_size = 9
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_k0c2n"]
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_mdsrl"]
-font_size = 20
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_b0vvk"]
-font_size = 50
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_b7ebu"]
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_fuvc0"]
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_pll8k"]
-font_size = 20
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 0
-
-[sub_resource type="LabelSettings" id="LabelSettings_04yqd"]
-outline_size = 10
+[sub_resource type="LabelSettings" id="LabelSettings_5dlsh"]
+font_size = 10
+outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
@@ -225,7 +162,6 @@ stream = ExtResource("12_clvi1")
 bus = &"SFX"
 
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=1240821474]
-visible = false
 script = ExtResource("9_aw32u")
 
 [node name="CupOfCoffee" type="Sprite2D" parent="MainMenu" unique_id=1624089690]
@@ -277,23 +213,6 @@ rotation = 1.0112249
 scale = Vector2(3, 3)
 texture = ExtResource("37_b0vvk")
 
-[node name="ObjectiveButton" type="Button" parent="MainMenu" unique_id=885886417]
-visible = false
-offset_left = 239.0
-offset_top = 149.0
-offset_right = 363.0
-offset_bottom = 203.0
-text = "Objective"
-
-[node name="EndlessButton" type="Button" parent="MainMenu" unique_id=1123338005]
-visible = false
-offset_left = 378.0
-offset_top = 149.0
-offset_right = 502.0
-offset_bottom = 203.0
-text = "Endless
-"
-
 [node name="GameTitle" type="Label" parent="MainMenu" unique_id=646800111]
 offset_left = 42.0
 offset_top = 41.0
@@ -309,35 +228,107 @@ offset_left = 52.0
 offset_top = 150.0
 offset_right = 205.0
 offset_bottom = 202.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
 text = "Play"
 
-[node name="CreditButton" type="Button" parent="MainMenu" unique_id=732353142]
-offset_left = 52.0
-offset_top = 414.0
-offset_right = 205.0
-offset_bottom = 466.0
-text = "Credits"
+[node name="ObjectiveButton" type="Button" parent="MainMenu" unique_id=105636222]
+visible = false
+offset_left = 223.0
+offset_top = 150.0
+offset_right = 376.0
+offset_bottom = 202.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Objective"
 
-[node name="SettingsButton" type="Button" parent="MainMenu" unique_id=1029239801]
+[node name="EndlessButton" type="Button" parent="MainMenu" unique_id=656810858]
+visible = false
+offset_left = 399.0
+offset_top = 150.0
+offset_right = 552.0
+offset_bottom = 202.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Endless"
+
+[node name="ChooseButton" type="Button" parent="MainMenu" unique_id=362515562]
 offset_left = 52.0
-offset_top = 348.0
+offset_top = 211.0
 offset_right = 205.0
-offset_bottom = 400.0
+offset_bottom = 263.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Choose Weapon"
+
+[node name="ClassButton" type="Button" parent="MainMenu" unique_id=632939466]
+offset_left = 52.0
+offset_top = 274.0
+offset_right = 205.0
+offset_bottom = 326.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Choose Classes"
+
+[node name="SettingsButton" type="Button" parent="MainMenu" unique_id=1553804296]
+offset_left = 52.0
+offset_top = 340.0
+offset_right = 205.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
 text = "Settings"
 
-[node name="ClassButton" type="Button" parent="MainMenu" unique_id=685742490]
+[node name="CreditButton" type="Button" parent="MainMenu" unique_id=171724418]
 offset_left = 52.0
-offset_top = 283.0
+offset_top = 409.0
 offset_right = 205.0
-offset_bottom = 335.0
-text = "Choose Characters"
-
-[node name="ChooseButton" type="Button" parent="MainMenu" unique_id=1545602062]
-offset_left = 52.0
-offset_top = 215.0
-offset_right = 205.0
-offset_bottom = 267.0
-text = "Choose Weapon"
+offset_bottom = 461.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Credits"
 
 [node name="StatusUI" type="CanvasLayer" parent="." unique_id=178770042]
 visible = false
@@ -349,7 +340,7 @@ offset_right = 91.0
 offset_bottom = 100.0
 scale = Vector2(0.7527076, 0.7527076)
 text = "0"
-label_settings = SubResource("LabelSettings_og52d")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="DmgLabel" type="Label" parent="StatusUI" unique_id=1502594487]
 offset_left = 82.0
@@ -358,7 +349,7 @@ offset_right = 91.0
 offset_bottom = 124.0
 scale = Vector2(0.7527076, 0.7527076)
 text = "0"
-label_settings = SubResource("LabelSettings_aw32u")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="WsLabel" type="Label" parent="StatusUI" unique_id=1450542345]
 offset_left = 82.0
@@ -367,7 +358,7 @@ offset_right = 91.0
 offset_bottom = 148.0
 scale = Vector2(0.7527076, 0.7527076)
 text = "0"
-label_settings = SubResource("LabelSettings_bylmc")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="SsLabel" type="Label" parent="StatusUI" unique_id=1428542185]
 offset_left = 82.0
@@ -376,7 +367,7 @@ offset_right = 91.0
 offset_bottom = 172.0
 scale = Vector2(0.7527076, 0.7527076)
 text = "0"
-label_settings = SubResource("LabelSettings_q8ief")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="CoinsLabel" type="Label" parent="StatusUI" unique_id=724344162]
 offset_left = 89.0
@@ -385,7 +376,7 @@ offset_right = 174.0
 offset_bottom = 209.0
 scale = Vector2(0.7527076, 0.7527076)
 text = "0"
-label_settings = SubResource("LabelSettings_rtk06")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="PlusLabel" type="Label" parent="StatusUI" unique_id=527463312]
 visible = false
@@ -394,46 +385,47 @@ offset_top = 183.0
 offset_right = 195.0
 offset_bottom = 206.0
 text = "+1"
-label_settings = SubResource("LabelSettings_3g31h")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="WaveLabel" type="Label" parent="StatusUI" unique_id=1319625242]
-offset_left = 1015.0
-offset_top = 73.0
-offset_right = 1106.0
-offset_bottom = 146.0
+offset_left = 1014.0
+offset_top = 72.0
+offset_right = 1105.0
+offset_bottom = 155.0
 text = "0"
-label_settings = SubResource("LabelSettings_ao1ln")
+label_settings = SubResource("LabelSettings_buiys")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="WaveLabelInfo" type="Label" parent="StatusUI" unique_id=1035557644]
-offset_left = 1041.0
-offset_top = 136.0
-offset_right = 1079.0
-offset_bottom = 153.0
+offset_left = 1037.0
+offset_top = 135.0
+offset_right = 1080.0
+offset_bottom = 158.0
 text = "Wave"
-label_settings = SubResource("LabelSettings_8d387")
+label_settings = SubResource("LabelSettings_xln0u")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="WaveTimer" type="Label" parent="StatusUI" unique_id=1014787838]
 visible = false
-offset_left = 565.0
-offset_top = 447.0
-offset_right = 608.0
-offset_bottom = 550.0
+offset_left = 572.0
+offset_top = 475.0
+offset_right = 615.0
+offset_bottom = 558.0
 text = "3"
-label_settings = SubResource("LabelSettings_hbj6v")
+label_settings = SubResource("LabelSettings_w5d0b")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="EnemyRemaining" type="Label" parent="StatusUI" unique_id=897564016]
-offset_left = 1002.0
-offset_top = 171.0
-offset_right = 1134.0
-offset_bottom = 188.0
+offset_left = 991.0
+offset_top = 167.0
+offset_right = 1129.0
+offset_bottom = 190.0
 text = "Enemy remaining: 5"
-label_settings = SubResource("LabelSettings_8d387")
+label_settings = SubResource("LabelSettings_5dlsh")
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ComboLabel" type="Label" parent="StatusUI" unique_id=1059065091]
@@ -443,7 +435,7 @@ offset_top = 177.0
 offset_right = 194.0
 offset_bottom = 212.0
 text = "1x"
-label_settings = SubResource("LabelSettings_eagsc")
+label_settings = SubResource("LabelSettings_xln0u")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -453,7 +445,7 @@ offset_left = 920.0
 offset_top = 284.0
 offset_right = 995.0
 offset_bottom = 297.0
-label_settings = SubResource("LabelSettings_l5a6h")
+label_settings = SubResource("LabelSettings_xln0u")
 vertical_alignment = 1
 
 [node name="ObjectiveTarget" type="Label" parent="StatusUI" unique_id=1443717071]
@@ -461,19 +453,19 @@ offset_left = 495.0
 offset_top = 87.0
 offset_right = 665.0
 offset_bottom = 104.0
-label_settings = SubResource("LabelSettings_8d387")
+label_settings = SubResource("LabelSettings_xln0u")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="DialogueLabel" type="Label" parent="StatusUI" unique_id=791050664]
-offset_left = 497.0
-offset_top = 607.0
-offset_right = 667.0
-offset_bottom = 624.0
+offset_top = 563.0
+offset_right = 1152.0
+offset_bottom = 630.0
 text = "You: hey"
-label_settings = SubResource("LabelSettings_8d387")
+label_settings = SubResource("LabelSettings_xln0u")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="StatusUI" unique_id=368086936]
 offset_left = 52.0
@@ -485,14 +477,14 @@ offset_bottom = 260.0
 visible = false
 layout_mode = 2
 text = "A"
-label_settings = SubResource("LabelSettings_8d387")
+label_settings = SubResource("LabelSettings_xln0u")
 vertical_alignment = 1
 
 [node name="PowerupInfo2" type="Label" parent="StatusUI/VBoxContainer" unique_id=589287294]
 visible = false
 layout_mode = 2
 text = "B"
-label_settings = SubResource("LabelSettings_8d387")
+label_settings = SubResource("LabelSettings_xln0u")
 vertical_alignment = 1
 
 [node name="AbilityButton" type="Button" parent="StatusUI" unique_id=190939070]
@@ -501,6 +493,11 @@ offset_left = 1002.0
 offset_top = 484.0
 offset_right = 1070.0
 offset_bottom = 554.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
 text = "[Ability]"
 script = ExtResource("10_rwl3i")
 
@@ -511,7 +508,7 @@ offset_top = 559.0
 offset_right = 1079.0
 offset_bottom = 582.0
 text = "(Q - Ability)"
-label_settings = SubResource("LabelSettings_k0c2n")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="AbilityBar" type="ProgressBar" parent="StatusUI" unique_id=1622129573]
 visible = false
@@ -603,7 +600,7 @@ offset_top = 446.0
 offset_right = 469.0
 offset_bottom = 535.0
 text = "LabelTXT"
-label_settings = SubResource("LabelSettings_mdsrl")
+label_settings = SubResource("LabelSettings_xln0u")
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -612,6 +609,11 @@ offset_left = 360.0
 offset_top = 533.0
 offset_right = 469.0
 offset_bottom = 589.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
 text = "Upgrade"
 
 [node name="Upg_Label2" type="Label" parent="UpgradeUI" unique_id=1859015555]
@@ -620,7 +622,7 @@ offset_top = 446.0
 offset_right = 629.0
 offset_bottom = 533.0
 text = "LabelTXT"
-label_settings = SubResource("LabelSettings_mdsrl")
+label_settings = SubResource("LabelSettings_xln0u")
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -629,6 +631,11 @@ offset_left = 520.0
 offset_top = 533.0
 offset_right = 629.0
 offset_bottom = 589.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
 text = "Upgrade"
 
 [node name="Upg_Label3" type="Label" parent="UpgradeUI" unique_id=1989247102]
@@ -637,7 +644,7 @@ offset_top = 446.0
 offset_right = 788.0
 offset_bottom = 533.0
 text = "LabelTXT"
-label_settings = SubResource("LabelSettings_mdsrl")
+label_settings = SubResource("LabelSettings_xln0u")
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -646,6 +653,11 @@ offset_left = 679.0
 offset_top = 533.0
 offset_right = 788.0
 offset_bottom = 589.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
 text = "Upgrade"
 
 [node name="Gameover" type="CanvasLayer" parent="." unique_id=739009484]
@@ -658,7 +670,7 @@ offset_top = 163.0
 offset_right = 793.0
 offset_bottom = 312.0
 text = "Lose :("
-label_settings = SubResource("LabelSettings_b0vvk")
+label_settings = SubResource("LabelSettings_xln0u")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -668,6 +680,11 @@ offset_left = 520.0
 offset_top = 317.0
 offset_right = 639.0
 offset_bottom = 355.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
 text = "Restart
 "
 
@@ -675,19 +692,35 @@ text = "Restart
 visible = false
 script = ExtResource("11_hbj6v")
 
-[node name="Back" type="Button" parent="ChooseWeapon" unique_id=568850303]
+[node name="Back" type="Button" parent="ChooseWeapon" unique_id=1939200554]
 offset_left = 30.0
-offset_top = 396.0
-offset_right = 81.0
-offset_bottom = 427.0
+offset_top = 386.0
+offset_right = 89.0
+offset_bottom = 424.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
 text = "Back"
 
-[node name="WeaponBuy" type="Button" parent="ChooseWeapon" unique_id=2091383269]
+[node name="WeaponBuy" type="Button" parent="ChooseWeapon" unique_id=1660624463]
 visible = false
-offset_left = 919.0
-offset_top = 397.0
-offset_right = 970.0
-offset_bottom = 428.0
+offset_left = 920.0
+offset_top = 386.0
+offset_right = 979.0
+offset_bottom = 424.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
 text = "Buy"
 
 [node name="MoneyLabel" type="Label" parent="ChooseWeapon" unique_id=172078097]
@@ -696,7 +729,7 @@ offset_top = 441.0
 offset_right = 138.0
 offset_bottom = 464.0
 text = "000"
-label_settings = SubResource("LabelSettings_b7ebu")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="WeaponInfo" type="Label" parent="ChooseWeapon" unique_id=482614091]
 visible = false
@@ -707,7 +740,7 @@ offset_bottom = 375.0
 text = "just normal knife that used in your kitchen.
 DMG: ++
 Swing Speed: ++++"
-label_settings = SubResource("LabelSettings_b7ebu")
+label_settings = SubResource("LabelSettings_xln0u")
 autowrap_mode = 2
 
 [node name="WeaponScroll" type="HBoxContainer" parent="ChooseWeapon" unique_id=784570981]
@@ -724,11 +757,19 @@ layout_mode = 2
 text = "Knife
 
 Cost: 0"
-label_settings = SubResource("LabelSettings_fuvc0")
+label_settings = SubResource("LabelSettings_xln0u")
 
-[node name="WeaponButton" type="Button" parent="ChooseWeapon/WeaponScroll/Weapon1" unique_id=1362466302]
+[node name="WeaponButton" type="Button" parent="ChooseWeapon/WeaponScroll/Weapon1" unique_id=1664502436]
 layout_mode = 2
-text = "View"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Buy"
 
 [node name="Weapon2" type="VBoxContainer" parent="ChooseWeapon/WeaponScroll" unique_id=1102343741]
 layout_mode = 2
@@ -738,11 +779,19 @@ layout_mode = 2
 text = "Pan
 
 Cost: 125"
-label_settings = SubResource("LabelSettings_fuvc0")
+label_settings = SubResource("LabelSettings_xln0u")
 
-[node name="WeaponButton" type="Button" parent="ChooseWeapon/WeaponScroll/Weapon2" unique_id=2027376510]
+[node name="WeaponButton" type="Button" parent="ChooseWeapon/WeaponScroll/Weapon2" unique_id=1838089588]
 layout_mode = 2
-text = "View"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Buy"
 
 [node name="Weapon3" type="VBoxContainer" parent="ChooseWeapon/WeaponScroll" unique_id=2040330545]
 layout_mode = 2
@@ -752,11 +801,19 @@ layout_mode = 2
 text = "BIGGER PAN
 
 Cost: 250"
-label_settings = SubResource("LabelSettings_fuvc0")
+label_settings = SubResource("LabelSettings_xln0u")
 
-[node name="WeaponButton" type="Button" parent="ChooseWeapon/WeaponScroll/Weapon3" unique_id=77560973]
+[node name="WeaponButton" type="Button" parent="ChooseWeapon/WeaponScroll/Weapon3" unique_id=1125617407]
 layout_mode = 2
-text = "View"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Buy"
 
 [node name="Weapon" type="Sprite2D" parent="ChooseWeapon" unique_id=1304147674]
 visible = false
@@ -776,28 +833,13 @@ texture = ExtResource("20_eagsc")
 visible = false
 script = ExtResource("12_jp4t1")
 
-[node name="Back" type="Button" parent="ChooseClass" unique_id=2067261370]
-offset_left = 30.0
-offset_top = 396.0
-offset_right = 81.0
-offset_bottom = 427.0
-text = "Back"
-
-[node name="WeaponBuy" type="Button" parent="ChooseClass" unique_id=499462555]
-visible = false
-offset_left = 919.0
-offset_top = 397.0
-offset_right = 970.0
-offset_bottom = 428.0
-text = "Buy"
-
 [node name="MoneyLabel" type="Label" parent="ChooseClass" unique_id=500539728]
 offset_left = 76.0
 offset_top = 441.0
 offset_right = 137.0
 offset_bottom = 464.0
 text = "000"
-label_settings = SubResource("LabelSettings_b7ebu")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="WeaponInfo" type="Label" parent="ChooseClass" unique_id=1464296935]
 visible = false
@@ -808,7 +850,7 @@ offset_bottom = 375.0
 text = "just normal knife that used in your kitchen.
 DMG: ++
 Swing Speed: ++++"
-label_settings = SubResource("LabelSettings_b7ebu")
+label_settings = SubResource("LabelSettings_xln0u")
 autowrap_mode = 2
 
 [node name="WeaponScroll" type="HBoxContainer" parent="ChooseClass" unique_id=313898767]
@@ -825,11 +867,19 @@ layout_mode = 2
 text = "Normal
 
 Cost: 0"
-label_settings = SubResource("LabelSettings_fuvc0")
+label_settings = SubResource("LabelSettings_xln0u")
 
-[node name="WeaponButton" type="Button" parent="ChooseClass/WeaponScroll/Weapon1" unique_id=1985540678]
+[node name="WeaponButton" type="Button" parent="ChooseClass/WeaponScroll/Weapon1" unique_id=1576123528]
 layout_mode = 2
-text = "View"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Buy"
 
 [node name="Weapon2" type="VBoxContainer" parent="ChooseClass/WeaponScroll" unique_id=89692391]
 layout_mode = 2
@@ -839,11 +889,19 @@ layout_mode = 2
 text = "Athlete
 
 Cost: 300"
-label_settings = SubResource("LabelSettings_fuvc0")
+label_settings = SubResource("LabelSettings_xln0u")
 
-[node name="WeaponButton" type="Button" parent="ChooseClass/WeaponScroll/Weapon2" unique_id=1347930383]
+[node name="WeaponButton" type="Button" parent="ChooseClass/WeaponScroll/Weapon2" unique_id=281883708]
 layout_mode = 2
-text = "View"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Buy"
 
 [node name="Weapon3" type="VBoxContainer" parent="ChooseClass/WeaponScroll" unique_id=1227904821]
 layout_mode = 2
@@ -853,11 +911,19 @@ layout_mode = 2
 text = "Soldier
 
 Cost: 500"
-label_settings = SubResource("LabelSettings_fuvc0")
+label_settings = SubResource("LabelSettings_xln0u")
 
-[node name="WeaponButton" type="Button" parent="ChooseClass/WeaponScroll/Weapon3" unique_id=1223132172]
+[node name="WeaponButton" type="Button" parent="ChooseClass/WeaponScroll/Weapon3" unique_id=1674221117]
 layout_mode = 2
-text = "View"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Buy"
 
 [node name="Weapon" type="Sprite2D" parent="ChooseClass" unique_id=97205363]
 visible = false
@@ -873,17 +939,40 @@ position = Vector2(47.99997, 453.00003)
 scale = Vector2(0.21875, 0.21875)
 texture = ExtResource("20_eagsc")
 
+[node name="Back" type="Button" parent="ChooseClass" unique_id=1421371988]
+offset_left = 30.0
+offset_top = 386.0
+offset_right = 89.0
+offset_bottom = 424.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Back"
+
+[node name="WeaponBuy" type="Button" parent="ChooseClass" unique_id=2040381393]
+visible = false
+offset_left = 920.0
+offset_top = 386.0
+offset_right = 979.0
+offset_bottom = 424.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Buy"
+
 [node name="ObjectiveSelect" type="CanvasLayer" parent="." unique_id=1550176758]
 visible = false
 script = ExtResource("26_clvi1")
-
-[node name="PlayButton" type="Button" parent="ObjectiveSelect" unique_id=2076057006]
-visible = false
-offset_left = 519.0
-offset_top = 585.0
-offset_right = 642.0
-offset_bottom = 616.0
-text = "Play"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ObjectiveSelect" unique_id=544426493]
 offset_left = 42.0
@@ -891,17 +980,41 @@ offset_top = 515.0
 offset_right = 201.0
 offset_bottom = 616.0
 
-[node name="ObjButton1" type="Button" parent="ObjectiveSelect/VBoxContainer" unique_id=406220386]
+[node name="ObjButton1" type="Button" parent="ObjectiveSelect/VBoxContainer" unique_id=1392566387]
 layout_mode = 2
-text = "Cheese Chase"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Cheese Madness"
 
-[node name="ObjButton2" type="Button" parent="ObjectiveSelect/VBoxContainer" unique_id=1095446071]
+[node name="ObjButton2" type="Button" parent="ObjectiveSelect/VBoxContainer" unique_id=947645425]
 layout_mode = 2
-text = "Coming Soon"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Play"
 
-[node name="ObjButton3" type="Button" parent="ObjectiveSelect/VBoxContainer" unique_id=513476610]
+[node name="ObjButton3" type="Button" parent="ObjectiveSelect/VBoxContainer" unique_id=1711012439]
 layout_mode = 2
-text = "Coming Soon"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Play"
 
 [node name="ObjDescLabel" type="Label" parent="ObjectiveSelect" unique_id=1359389045]
 visible = false
@@ -910,32 +1023,50 @@ offset_top = 471.0
 offset_right = 674.0
 offset_bottom = 572.0
 text = "oui"
-label_settings = SubResource("LabelSettings_b7ebu")
+label_settings = SubResource("LabelSettings_xln0u")
 autowrap_mode = 3
 
-[node name="Back" type="Button" parent="ObjectiveSelect" unique_id=1630862841]
-offset_left = 30.0
-offset_top = 471.0
-offset_right = 81.0
-offset_bottom = 502.0
+[node name="Back" type="Button" parent="ObjectiveSelect" unique_id=111691210]
+offset_left = 42.0
+offset_top = 466.0
+offset_right = 101.0
+offset_bottom = 504.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
 text = "Back"
+
+[node name="PlayButton" type="Button" parent="ObjectiveSelect" unique_id=1171061261]
+visible = false
+offset_left = 552.0
+offset_top = 581.0
+offset_right = 611.0
+offset_bottom = 619.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Play"
 
 [node name="CreditLayer" type="CanvasLayer" parent="." unique_id=1719381922]
 visible = false
 script = ExtResource("14_fuvc0")
-
-[node name="Back" type="Button" parent="CreditLayer" unique_id=246460439]
-offset_left = 30.0
-offset_top = 317.0
-offset_right = 81.0
-offset_bottom = 348.0
-text = "Back"
 
 [node name="Panel" type="Panel" parent="CreditLayer" unique_id=1716048954]
 offset_left = 30.0
 offset_top = 355.0
 offset_right = 428.0
 offset_bottom = 622.0
+theme_override_styles/panel = ExtResource("37_xln0u")
 
 [node name="Label" type="Label" parent="CreditLayer/Panel" unique_id=1799231087]
 layout_mode = 0
@@ -947,33 +1078,72 @@ text = "Made with love <3
 
 Thanks to Karsiori for awesome foods! 
 https://karsiori.itch.io/"
-label_settings = SubResource("LabelSettings_pll8k")
+label_settings = SubResource("LabelSettings_xln0u")
+
+[node name="Back" type="Button" parent="CreditLayer" unique_id=2056965104]
+offset_left = 32.0
+offset_top = 302.0
+offset_right = 91.0
+offset_bottom = 340.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
+text = "Back"
 
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1686335918]
 visible = false
 script = ExtResource("17_rtk06")
 
-[node name="MenuButton" type="Button" parent="PauseMenu" unique_id=485156698]
+[node name="MenuButton" type="Button" parent="PauseMenu" unique_id=228750118]
 offset_left = 552.0
-offset_top = 41.0
-offset_right = 605.0
-offset_bottom = 72.0
+offset_top = 25.0
+offset_right = 611.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
 text = "Menu"
 
-[node name="ResumeButton" type="Button" parent="PauseMenu" unique_id=659998581]
+[node name="ResumeButton" type="Button" parent="PauseMenu" unique_id=1401622187]
 visible = false
-offset_left = 467.0
-offset_top = 41.0
+offset_left = 469.0
+offset_top = 25.0
 offset_right = 537.0
-offset_bottom = 72.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
 text = "Resume"
 
-[node name="QuitButton" type="Button" parent="PauseMenu" unique_id=397583103]
+[node name="QuitButton" type="Button" parent="PauseMenu" unique_id=185719637]
 visible = false
-offset_left = 621.0
-offset_top = 41.0
-offset_right = 689.0
-offset_bottom = 72.0
+offset_left = 629.0
+offset_top = 25.0
+offset_right = 699.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
 text = "Quit"
 
 [node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=749298054]
@@ -985,6 +1155,7 @@ offset_left = 30.0
 offset_top = 355.0
 offset_right = 431.0
 offset_bottom = 621.0
+theme_override_styles/panel = ExtResource("37_xln0u")
 
 [node name="SFXLabel" type="Label" parent="SettingsLayer/Panel" unique_id=1719456486]
 layout_mode = 0
@@ -993,7 +1164,7 @@ offset_top = 31.0
 offset_right = 149.0
 offset_bottom = 54.0
 text = "SFX"
-label_settings = SubResource("LabelSettings_04yqd")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="SFXSlider" type="HSlider" parent="SettingsLayer/Panel" unique_id=642639008]
 layout_mode = 0
@@ -1010,7 +1181,7 @@ offset_top = 124.0
 offset_right = 149.0
 offset_bottom = 147.0
 text = "BGM"
-label_settings = SubResource("LabelSettings_04yqd")
+label_settings = SubResource("LabelSettings_xln0u")
 
 [node name="BGMSlider" type="HSlider" parent="SettingsLayer/Panel" unique_id=1675168021]
 layout_mode = 0
@@ -1020,11 +1191,19 @@ offset_right = 360.0
 offset_bottom = 168.0
 value = 50.0
 
-[node name="Back" type="Button" parent="SettingsLayer" unique_id=356560503]
+[node name="Back" type="Button" parent="SettingsLayer" unique_id=1173265942]
 offset_left = 30.0
-offset_top = 317.0
-offset_right = 81.0
-offset_bottom = 348.0
+offset_top = 302.0
+offset_right = 89.0
+offset_bottom = 340.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_styles/normal = ExtResource("20_q8g5c")
+theme_override_styles/pressed = ExtResource("21_uvddq")
+theme_override_styles/hover = ExtResource("22_xln0u")
 text = "Back"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1800008302]

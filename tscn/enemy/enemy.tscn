@@ -15,7 +15,7 @@ size = Vector2(126, 129)
 
 [sub_resource type="LabelSettings" id="LabelSettings_gcg8i"]
 font_size = 32
-outline_size = 10
+outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1834085928 groups=["enemy"]]

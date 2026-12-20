@@ -15,7 +15,7 @@ size = Vector2(126, 129)
 
 [sub_resource type="LabelSettings" id="LabelSettings_oausf"]
 font_size = 32
-outline_size = 10
+outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [node name="Enemy_Runner" type="CharacterBody2D" unique_id=1001359943 groups=["enemy_runner"]]
