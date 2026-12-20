@@ -13,6 +13,7 @@ extends CanvasLayer
 @onready var wave_label_info: Label = $"../StatusUI/WaveLabelInfo"
 @onready var nwp: ProgressBar = $"../StatusUI/NextWaveProgress"
 @onready var spawn_obj1: Node2D = $"../ObjectiveMap1/SpawnPoint"
+@onready var spawn_endless: Node2D = $"../EndlessMap/SpawnPoint"
 @onready var obj_target: Label = $"../StatusUI/ObjectiveTarget"
 @onready var enemy_remaining: Label = $"../StatusUI/EnemyRemaining"
 @onready var dialogue_label: Label = $"../StatusUI/DialogueLabel"
@@ -53,6 +54,7 @@ func play_pressed() -> void:
 	Events.play_btn_sfx()
 	
 func play_endless_pressed() -> void:
+	player.global_position = spawn_endless.global_position
 	mainmenu.visible = false
 	objselect.visible = false
 	player.visible = true

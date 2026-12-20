@@ -55,6 +55,10 @@ font_size = 79
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_cvojx"]
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_xln0u"]
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
@@ -74,6 +78,22 @@ font_size = 10
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_wegq8"]
+font_size = 10
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_w5d0b"]
+thickness = 5
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_buiys"]
+color = Color(1, 1, 1, 1)
+thickness = 5
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_xln0u"]
+color = Color(1, 1, 1, 1)
+thickness = 5
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0c2n"]
 size = Vector2(6335, 590)
 
@@ -85,6 +105,12 @@ size = Vector2(2709.25, 590)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l5a6h"]
 size = Vector2(2104.625, 590)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jivgt"]
+bg_color = Color(0.14406255, 0.14406255, 0.14406249, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
+size = Vector2(19166, 544)
 
 [node name="Node2D" type="Node2D" unique_id=887480829]
 
@@ -340,7 +366,7 @@ offset_right = 91.0
 offset_bottom = 100.0
 scale = Vector2(0.7527076, 0.7527076)
 text = "0"
-label_settings = SubResource("LabelSettings_xln0u")
+label_settings = SubResource("LabelSettings_cvojx")
 
 [node name="DmgLabel" type="Label" parent="StatusUI" unique_id=1502594487]
 offset_left = 82.0
@@ -477,14 +503,14 @@ offset_bottom = 260.0
 visible = false
 layout_mode = 2
 text = "A"
-label_settings = SubResource("LabelSettings_xln0u")
+label_settings = SubResource("LabelSettings_wegq8")
 vertical_alignment = 1
 
 [node name="PowerupInfo2" type="Label" parent="StatusUI/VBoxContainer" unique_id=589287294]
 visible = false
 layout_mode = 2
 text = "B"
-label_settings = SubResource("LabelSettings_xln0u")
+label_settings = SubResource("LabelSettings_wegq8")
 vertical_alignment = 1
 
 [node name="AbilityButton" type="Button" parent="StatusUI" unique_id=190939070]
@@ -532,13 +558,14 @@ show_percentage = false
 
 [node name="ComboProgress" type="ProgressBar" parent="StatusUI" unique_id=268594950]
 visible = false
-offset_left = 150.0
-offset_top = 210.0
-offset_right = 200.0
-offset_bottom = 216.0
+offset_left = 167.0
+offset_top = 205.0
+offset_right = 181.0
+offset_bottom = 211.0
 theme_override_styles/background = ExtResource("11_g2v52")
 theme_override_styles/fill = ExtResource("12_s3kl2")
 max_value = 5.0
+step = 0.001
 show_percentage = false
 
 [node name="UpgProgress" type="ProgressBar" parent="StatusUI" unique_id=985635920]
@@ -582,6 +609,7 @@ offset_top = 72.0
 offset_right = 134.0
 offset_bottom = 211.0
 scale = Vector2(0.7527076, 0.7527076)
+theme_override_styles/panel = ExtResource("37_xln0u")
 metadata/_edit_lock_ = true
 
 [node name="Coins" type="Sprite2D" parent="StatusUI" unique_id=2002709935]
@@ -1172,6 +1200,9 @@ offset_left = 52.0
 offset_top = 59.0
 offset_right = 360.0
 offset_bottom = 75.0
+theme_override_styles/slider = SubResource("StyleBoxLine_w5d0b")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_buiys")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_xln0u")
 value = 100.0
 
 [node name="BGMLabel" type="Label" parent="SettingsLayer/Panel" unique_id=869461582]
@@ -1189,6 +1220,9 @@ offset_left = 52.0
 offset_top = 152.0
 offset_right = 360.0
 offset_bottom = 168.0
+theme_override_styles/slider = SubResource("StyleBoxLine_w5d0b")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_buiys")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_xln0u")
 value = 50.0
 
 [node name="Back" type="Button" parent="SettingsLayer" unique_id=1173265942]
@@ -1331,6 +1365,69 @@ shape = SubResource("RectangleShape2D_l5a6h")
 position = Vector2(5229, 2842)
 rotation = -3.1415925
 shape = SubResource("RectangleShape2D_l5a6h")
+
+[node name="EndlessMap" type="Node2D" parent="." unique_id=1025897354]
+
+[node name="Wall" type="StaticBody2D" parent="EndlessMap" unique_id=924250157]
+z_index = 100
+position = Vector2(-9250, 0)
+
+[node name="Panel" type="Panel" parent="EndlessMap/Wall" unique_id=656775272]
+offset_left = -12883.0
+offset_right = 6297.0
+offset_bottom = 545.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jivgt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndlessMap/Wall" unique_id=1559794193]
+position = Vector2(-3298, 271)
+shape = SubResource("RectangleShape2D_04yqd")
+
+[node name="Wall2" type="StaticBody2D" parent="EndlessMap" unique_id=1499712386]
+z_index = 100
+position = Vector2(-9633, 18719)
+
+[node name="Panel" type="Panel" parent="EndlessMap/Wall2" unique_id=40448047]
+offset_left = -12883.0
+offset_right = 6297.0
+offset_bottom = 545.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jivgt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndlessMap/Wall2" unique_id=1152912228]
+position = Vector2(-3298, 271)
+shape = SubResource("RectangleShape2D_04yqd")
+
+[node name="Wall3" type="StaticBody2D" parent="EndlessMap" unique_id=1004454388]
+z_index = 100
+position = Vector2(-22133, 12897)
+rotation = 1.5707964
+
+[node name="Panel" type="Panel" parent="EndlessMap/Wall3" unique_id=1894661932]
+offset_left = -12883.0
+offset_right = 6297.0
+offset_bottom = 545.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jivgt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndlessMap/Wall3" unique_id=1798921223]
+position = Vector2(-3298, 271)
+shape = SubResource("RectangleShape2D_04yqd")
+
+[node name="Wall4" type="StaticBody2D" parent="EndlessMap" unique_id=894824650]
+z_index = 100
+position = Vector2(-2953, 12952)
+rotation = 1.5707964
+
+[node name="Panel" type="Panel" parent="EndlessMap/Wall4" unique_id=1921049160]
+offset_left = -12883.0
+offset_right = 6297.0
+offset_bottom = 545.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jivgt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndlessMap/Wall4" unique_id=1937498106]
+position = Vector2(-3298, 271)
+shape = SubResource("RectangleShape2D_04yqd")
+
+[node name="SpawnPoint" type="Node2D" parent="EndlessMap" unique_id=1081874090]
+position = Vector2(-12548, 9335)
 
 [connection signal="area_entered" from="Player/Magnet" to="Player/Magnet" method="_on_area_entered"]
 [connection signal="body_entered" from="Player/Magnet" to="Player/Magnet" method="_on_body_entered"]

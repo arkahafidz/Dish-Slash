@@ -29,6 +29,7 @@ var is_moving = false
 var walk_anim: Tween
 var combo_cd: float = 0.0
 var combo_decay: float = 3.0
+var combo_tween: Tween
 
 func _ready() -> void:
 	health_ui()
@@ -47,8 +48,6 @@ func _ready() -> void:
 	Events.enemy_being_hit.connect(combo_system)
 
 func _physics_process(delta: float) -> void:
-	print("base" + str(Events.player_hp_base))
-	
 	if Events.game_running == true:
 		var dir: Vector2 = Vector2.ZERO
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -73,16 +72,10 @@ func _physics_process(delta: float) -> void:
 			
 		if particles != null:
 			particles.emitting = dir.length() > 0.01
-			
-		if Events.combo > 0:
-			combo_cd -= delta
-			combo_time_pg.value -= delta
+		
+		if Events.combo > 0 and Events.game_running:
 			if combo_cd <= 0.0:
-				Events.combo = 0
-				combo_cd = 0.0
-				combo_label.visible = false
-				combo_time_pg.visible = false
-				combo_info_label.visible = false
+				combo_expired()
 
 func play_sfx_powerups() -> void:
 	sip_sfx.play()
@@ -97,6 +90,7 @@ func take_dmg_plr(amount: int) -> void:
 	Events.shake_cam.emit(0.5)
 		
 	if Events.player_hp_base <= 0:
+		combo_expired()
 		if walk_anim and walk_anim.is_valid():
 			walk_anim.kill()
 		
@@ -185,7 +179,7 @@ func coins_label_plus() -> void:
 			dup_label.text = "+5"
 		6:
 			dup_label.text = "+6"
-		8:
+		7:
 			dup_label.text = "+7"
 		8:
 			dup_label.text = "+8"
@@ -221,6 +215,7 @@ func combo_system() -> void:
 	Events.combo += 1
 	if Events.combo > 10:
 		Events.combo = 10
+	combo_decay = 3.0
 	combo_cd = combo_decay
 	combo_time_pg.value = combo_decay
 	combo_label.visible = is_combo_active
@@ -228,4 +223,18 @@ func combo_system() -> void:
 	combo_time_pg.visible = is_combo_active
 	combo_time_pg.max_value = combo_decay
 	combo_info_label.visible = is_combo_active
+
+	if combo_tween and combo_tween.is_valid():
+		combo_tween.kill()
+	combo_tween = create_tween()
+	combo_tween.tween_property(combo_time_pg, "value", 0.0, 3.0)
+	combo_tween.finished.connect(combo_expired)
 	
+func combo_expired() -> void:
+	if combo_tween and combo_tween.is_valid():
+		combo_tween.kill()
+	Events.combo = 0
+	combo_cd = 0.0
+	combo_label.visible = false
+	combo_time_pg.visible = false
+	combo_info_label.visible = false
