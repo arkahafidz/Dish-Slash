@@ -14,5 +14,6 @@ func show_gameover() -> void:
 	
 func restart() -> void:
 	get_tree().reload_current_scene()
+	Events.reset_var()
 	Savemanager.save_g()
 	Events.play_btn_sfx()

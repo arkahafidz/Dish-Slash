@@ -33,10 +33,10 @@ func _ready() -> void:
 	obj_btn1.pressed.connect(view_obj_1)
 	play_button.pressed.connect(check_obj)
 	back_button.pressed.connect(back)
-	Events.reset_var()
 	Events.check_weapon()
 	Events.check_class()
 	Events.recalculate_var()
+	Events.reset_var()
 	
 	for enemy_group in ["enemy", "enemy_runner", "enemy_tank"]:
 		for enemy in get_tree().get_nodes_in_group(enemy_group):
@@ -89,6 +89,8 @@ func view_obj_1() -> void:
 	Events.play_btn_sfx()
 	
 func play_obj_1() -> void:
+	Events.recalculate_var()
+	Events.reset_var()
 	Events.start_obj1.emit()
 	player.global_position = spawn_obj1.global_position
 	enemy_remaining.visible = false

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ca6x0ofeon4r5" path="res://tscn/enemy/eyes.tscn" id="5_gcg8i"]
 [ext_resource type="StyleBox" uid="uid://b3o0crfyfbt8n" path="res://new_style_box_flat.tres" id="6_dkh6o"]
 [ext_resource type="StyleBox" uid="uid://qfhugi342tkt" path="res://health_bar.tres" id="7_ovw7n"]
+[ext_resource type="FontFile" uid="uid://dslibim1t5v76" path="res://assets/Schoolbell-Regular.ttf" id="8_dxbcq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04yqd"]
 size = Vector2(126, 129)
@@ -14,6 +15,7 @@ size = Vector2(126, 129)
 [sub_resource type="Theme" id="Theme_gcg8i"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_gcg8i"]
+font = ExtResource("8_dxbcq")
 font_size = 32
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)

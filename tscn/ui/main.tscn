@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://dx1xr55ym8q64" path="res://tscn/ui/pause_menu.gd" id="17_rtk06"]
 [ext_resource type="AudioStream" uid="uid://bfdxsblo5oen2" path="res://assets/sfx/freesound_community-slash1-94367.mp3" id="18_3g31h"]
 [ext_resource type="Script" uid="uid://oqtc1uy6dj3g" path="res://tscn/ui/settings.gd" id="20_aw32u"]
+[ext_resource type="FontFile" uid="uid://dslibim1t5v76" path="res://assets/Schoolbell-Regular.ttf" id="20_buiys"]
 [ext_resource type="Texture2D" uid="uid://qgmq2jjemnhm" path="res://assets/coins.png" id="20_eagsc"]
 [ext_resource type="StyleBox" uid="uid://ci4oacol8d033" path="res://bread_button.tres" id="20_q8g5c"]
 [ext_resource type="StyleBox" uid="uid://brwnm4jnn3fpa" path="res://bread_pressed.tres" id="21_uvddq"]
@@ -51,54 +52,65 @@ size = Vector2(97, 96)
 radius = 222.27235
 
 [sub_resource type="LabelSettings" id="LabelSettings_ap273"]
+font = ExtResource("20_buiys")
 font_size = 79
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_epoeh"]
+font = ExtResource("20_buiys")
 font_size = 10
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_cvojx"]
+font = ExtResource("20_buiys")
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_xln0u"]
+font = ExtResource("20_buiys")
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_buiys"]
+font = ExtResource("20_buiys")
 font_size = 60
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_w5d0b"]
+font = ExtResource("20_buiys")
 font_size = 60
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5dlsh"]
+font = ExtResource("20_buiys")
 font_size = 10
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_cnf8k"]
+font = ExtResource("20_buiys")
 font_size = 12
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3pslx"]
+font = ExtResource("20_buiys")
 font_size = 10
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_wegq8"]
+font = ExtResource("20_buiys")
 font_size = 10
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_fjn0y"]
+font = ExtResource("20_buiys")
 font_size = 15
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
@@ -289,6 +301,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -305,6 +318,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -321,6 +335,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -336,6 +351,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -351,6 +367,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -366,6 +383,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -381,6 +399,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -554,6 +573,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 text = "[Ability]"
 script = ExtResource("10_rwl3i")
 
@@ -672,7 +692,7 @@ label_settings = SubResource("LabelSettings_xln0u")
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Label" type="Label" parent="UpgradeUI" unique_id=1989247102]
+[node name="Upg_Label3" type="Label" parent="UpgradeUI" unique_id=1989247102]
 offset_left = 679.0
 offset_top = 446.0
 offset_right = 788.0
@@ -692,6 +712,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -707,6 +728,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -722,6 +744,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -752,6 +775,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -771,6 +795,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -787,6 +812,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -835,10 +861,11 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
-text = "Buy"
+text = "View"
 
 [node name="Weapon2" type="VBoxContainer" parent="ChooseWeapon/WeaponScroll" unique_id=1102343741]
 layout_mode = 2
@@ -857,10 +884,11 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
-text = "Buy"
+text = "View"
 
 [node name="Weapon3" type="VBoxContainer" parent="ChooseWeapon/WeaponScroll" unique_id=2040330545]
 layout_mode = 2
@@ -879,10 +907,11 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
-text = "Buy"
+text = "View"
 
 [node name="Weapon" type="Sprite2D" parent="ChooseWeapon" unique_id=1304147674]
 visible = false
@@ -945,10 +974,11 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
-text = "Buy"
+text = "View"
 
 [node name="Weapon2" type="VBoxContainer" parent="ChooseClass/WeaponScroll" unique_id=89692391]
 layout_mode = 2
@@ -967,10 +997,11 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
-text = "Buy"
+text = "View"
 
 [node name="Weapon3" type="VBoxContainer" parent="ChooseClass/WeaponScroll" unique_id=1227904821]
 layout_mode = 2
@@ -989,10 +1020,11 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
-text = "Buy"
+text = "View"
 
 [node name="Weapon" type="Sprite2D" parent="ChooseClass" unique_id=97205363]
 visible = false
@@ -1018,6 +1050,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1034,6 +1067,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1056,6 +1090,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1068,6 +1103,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1080,6 +1116,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1105,6 +1142,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1121,6 +1159,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1165,6 +1204,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1184,6 +1224,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1200,6 +1241,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1216,6 +1258,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
@@ -1282,6 +1325,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("20_buiys")
 theme_override_styles/normal = ExtResource("20_q8g5c")
 theme_override_styles/pressed = ExtResource("21_uvddq")
 theme_override_styles/hover = ExtResource("22_xln0u")
