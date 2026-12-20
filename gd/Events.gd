@@ -105,8 +105,17 @@ var combo: int = 0
 
 var minimum_upgrade: int = 10
 
-var sfx: int = 100
-var bgm: int = 50
+var sfx: float = 100.0
+var bgm: float = 50.0
+
+var asp: AudioStreamPlayer
+@onready var button_sfx = preload("res://assets/sfx/betoelguapillo-cartoon-eating-sound-effect-427528 (mp3cut.net).mp3")
+
+func _ready() -> void:
+	asp = AudioStreamPlayer.new()
+	asp.stream = button_sfx
+	asp.bus = "SFX"
+	add_child(asp)
 
 func _process(delta: float) -> void:
 	if speed_buff_timer > 0.0 and game_running == true:
@@ -126,6 +135,9 @@ func _process(delta: float) -> void:
 			buff_removed.emit()
 			recalculate_var()
 			Events.init_statusui.emit()
+
+func play_btn_sfx() -> void:
+	asp.play()
 
 func recalculate_var() -> void:
 	player_dmg = player_dmg_base + player_dmg_mod

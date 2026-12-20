@@ -6,7 +6,7 @@ extends Area2D
 @onready var pan_cb: CollisionShape2D = $Weapon_CB2
 @onready var bigpan_2d: Sprite2D = $Weapon_2D3
 @onready var bigpan_cb: CollisionShape2D = $Weapon_CB3
-@onready var hit_sfx: AudioStreamPlayer = $"../../../AudioStreamPlayer"
+@onready var hit_sfx: AudioStreamPlayer2D = $"../../SlashSFX"
 
 func _ready() -> void:
 	Events.change_to_knife.connect(change_to_knife)

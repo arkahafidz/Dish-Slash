@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cfiyrr5t7g4ao"
+path="res://.godot/imported/Kevin MacLeod [Official] - Upbeat Forever - incompetech.com - Kevin MacLeod.mp3-6e82a3626f0e7998879f98262e4806b6.mp3str"
+
+[deps]
+
+source_file="res://assets/sfx/Kevin MacLeod [Official] - Upbeat Forever - incompetech.com - Kevin MacLeod.mp3"
+dest_files=["res://.godot/imported/Kevin MacLeod [Official] - Upbeat Forever - incompetech.com - Kevin MacLeod.mp3-6e82a3626f0e7998879f98262e4806b6.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

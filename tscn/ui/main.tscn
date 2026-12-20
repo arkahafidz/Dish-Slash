@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://xiodlm4r5b1q" path="res://tscn/ui/spawn_point.gd" id="32_gdbvc"]
 [ext_resource type="Texture2D" uid="uid://h6ns7i373kcb" path="res://assets/cheese_wall.png" id="33_eagsc"]
 [ext_resource type="TileSet" uid="uid://b23v7gfno80qw" path="res://new_tile_set.tres" id="33_liq4j"]
+[ext_resource type="AudioStream" uid="uid://cfiyrr5t7g4ao" path="res://assets/sfx/Kevin MacLeod [Official] - Upbeat Forever - incompetech.com - Kevin MacLeod.mp3" id="35_b0vvk"]
 [ext_resource type="Texture2D" uid="uid://bakltugi0efe7" path="res://assets/Burger.png" id="35_nkp25"]
 [ext_resource type="Texture2D" uid="uid://cj70p27rfsmks" path="res://assets/Cheese.png" id="36_tw3gb"]
 [ext_resource type="Texture2D" uid="uid://betvdlvjii1ub" path="res://assets/Croissant.png" id="37_b0vvk"]
@@ -44,6 +45,11 @@ size = Vector2(97, 96)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pll8k"]
 radius = 222.27235
+
+[sub_resource type="LabelSettings" id="LabelSettings_ap273"]
+font_size = 79
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_og52d"]
 font_size = 15
@@ -104,12 +110,12 @@ outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_mdsrl"]
-font_size = 25
+font_size = 20
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_ap273"]
-font_size = 79
+[sub_resource type="LabelSettings" id="LabelSettings_b0vvk"]
+font_size = 50
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
@@ -206,6 +212,10 @@ color = Color(0, 0, 0, 0.2784314)
 stream = ExtResource("10_s3kl2")
 bus = &"SFX"
 
+[node name="SlashSFX" type="AudioStreamPlayer2D" parent="Player" unique_id=1340157052]
+stream = ExtResource("18_3g31h")
+bus = &"SFX"
+
 [node name="HurtSFX" type="AudioStreamPlayer2D" parent="Player" unique_id=1633307607]
 stream = ExtResource("11_u4wtl")
 bus = &"SFX"
@@ -214,316 +224,8 @@ bus = &"SFX"
 stream = ExtResource("12_clvi1")
 bus = &"SFX"
 
-[node name="StatusUI" type="CanvasLayer" parent="." unique_id=178770042]
-visible = false
-
-[node name="HealthLabel" type="Label" parent="StatusUI" unique_id=1581216594]
-offset_left = 82.0
-offset_top = 78.0
-offset_right = 91.0
-offset_bottom = 100.0
-scale = Vector2(0.7527076, 0.7527076)
-text = "0"
-label_settings = SubResource("LabelSettings_og52d")
-
-[node name="DmgLabel" type="Label" parent="StatusUI" unique_id=1502594487]
-offset_left = 82.0
-offset_top = 102.0
-offset_right = 91.0
-offset_bottom = 124.0
-scale = Vector2(0.7527076, 0.7527076)
-text = "0"
-label_settings = SubResource("LabelSettings_aw32u")
-
-[node name="WsLabel" type="Label" parent="StatusUI" unique_id=1450542345]
-offset_left = 82.0
-offset_top = 126.0
-offset_right = 91.0
-offset_bottom = 148.0
-scale = Vector2(0.7527076, 0.7527076)
-text = "0"
-label_settings = SubResource("LabelSettings_bylmc")
-
-[node name="SsLabel" type="Label" parent="StatusUI" unique_id=1428542185]
-offset_left = 82.0
-offset_top = 150.0
-offset_right = 91.0
-offset_bottom = 172.0
-scale = Vector2(0.7527076, 0.7527076)
-text = "0"
-label_settings = SubResource("LabelSettings_q8ief")
-
-[node name="CoinsLabel" type="Label" parent="StatusUI" unique_id=724344162]
-offset_left = 89.0
-offset_top = 186.0
-offset_right = 174.0
-offset_bottom = 209.0
-scale = Vector2(0.7527076, 0.7527076)
-text = "0"
-label_settings = SubResource("LabelSettings_rtk06")
-
-[node name="PlusLabel" type="Label" parent="StatusUI" unique_id=527463312]
-visible = false
-offset_left = 134.0
-offset_top = 183.0
-offset_right = 195.0
-offset_bottom = 206.0
-text = "+1"
-label_settings = SubResource("LabelSettings_3g31h")
-
-[node name="WaveLabel" type="Label" parent="StatusUI" unique_id=1319625242]
-offset_left = 1015.0
-offset_top = 73.0
-offset_right = 1106.0
-offset_bottom = 146.0
-text = "0"
-label_settings = SubResource("LabelSettings_ao1ln")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="WaveLabelInfo" type="Label" parent="StatusUI" unique_id=1035557644]
-offset_left = 1041.0
-offset_top = 136.0
-offset_right = 1079.0
-offset_bottom = 153.0
-text = "Wave"
-label_settings = SubResource("LabelSettings_8d387")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="WaveTimer" type="Label" parent="StatusUI" unique_id=1014787838]
-visible = false
-offset_left = 565.0
-offset_top = 447.0
-offset_right = 608.0
-offset_bottom = 550.0
-text = "3"
-label_settings = SubResource("LabelSettings_hbj6v")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="EnemyRemaining" type="Label" parent="StatusUI" unique_id=897564016]
-offset_left = 1002.0
-offset_top = 171.0
-offset_right = 1134.0
-offset_bottom = 188.0
-text = "Enemy remaining: 5"
-label_settings = SubResource("LabelSettings_8d387")
-vertical_alignment = 1
-
-[node name="ComboLabel" type="Label" parent="StatusUI" unique_id=1059065091]
-visible = false
-offset_left = 157.0
-offset_top = 177.0
-offset_right = 185.0
-offset_bottom = 212.0
-text = "1x"
-label_settings = SubResource("LabelSettings_eagsc")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ComboInfo" type="Label" parent="StatusUI" unique_id=1239557480]
-visible = false
-offset_left = 920.0
-offset_top = 284.0
-offset_right = 995.0
-offset_bottom = 297.0
-label_settings = SubResource("LabelSettings_l5a6h")
-vertical_alignment = 1
-
-[node name="ObjectiveTarget" type="Label" parent="StatusUI" unique_id=1443717071]
-offset_left = 495.0
-offset_top = 87.0
-offset_right = 665.0
-offset_bottom = 104.0
-label_settings = SubResource("LabelSettings_8d387")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DialogueLabel" type="Label" parent="StatusUI" unique_id=791050664]
-offset_left = 502.0
-offset_top = 554.0
-offset_right = 672.0
-offset_bottom = 571.0
-text = "You: hey"
-label_settings = SubResource("LabelSettings_8d387")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="VBoxContainer" type="VBoxContainer" parent="StatusUI" unique_id=368086936]
-offset_left = 52.0
-offset_top = 220.0
-offset_right = 127.0
-offset_bottom = 260.0
-
-[node name="PowerupInfo" type="Label" parent="StatusUI/VBoxContainer" unique_id=1153721361]
-visible = false
-layout_mode = 2
-text = "A"
-label_settings = SubResource("LabelSettings_8d387")
-vertical_alignment = 1
-
-[node name="PowerupInfo2" type="Label" parent="StatusUI/VBoxContainer" unique_id=589287294]
-visible = false
-layout_mode = 2
-text = "B"
-label_settings = SubResource("LabelSettings_8d387")
-vertical_alignment = 1
-
-[node name="AbilityButton" type="Button" parent="StatusUI" unique_id=190939070]
-visible = false
-offset_left = 1002.0
-offset_top = 484.0
-offset_right = 1070.0
-offset_bottom = 554.0
-text = "[Ability]"
-script = ExtResource("10_rwl3i")
-
-[node name="AbilityLabel" type="Label" parent="StatusUI" unique_id=540641998]
-visible = false
-offset_left = 993.0
-offset_top = 559.0
-offset_right = 1079.0
-offset_bottom = 582.0
-text = "(Q - Ability)"
-label_settings = SubResource("LabelSettings_k0c2n")
-
-[node name="AbilityBar" type="ProgressBar" parent="StatusUI" unique_id=1622129573]
-visible = false
-offset_left = 1002.0
-offset_top = 471.0
-offset_right = 1070.0
-offset_bottom = 479.0
-max_value = 5.0
-value = 5.0
-show_percentage = false
-
-[node name="NextWaveProgress" type="ProgressBar" parent="StatusUI" unique_id=497087603]
-offset_left = 1037.0
-offset_top = 158.0
-offset_right = 1082.0
-offset_bottom = 164.0
-theme_override_styles/background = ExtResource("11_g2v52")
-theme_override_styles/fill = ExtResource("12_s3kl2")
-max_value = 5.0
-show_percentage = false
-
-[node name="ComboProgress" type="ProgressBar" parent="StatusUI" unique_id=268594950]
-visible = false
-offset_left = 150.0
-offset_top = 210.0
-offset_right = 195.0
-offset_bottom = 216.0
-theme_override_styles/background = ExtResource("11_g2v52")
-theme_override_styles/fill = ExtResource("12_s3kl2")
-max_value = 5.0
-show_percentage = false
-
-[node name="UpgProgress" type="ProgressBar" parent="StatusUI" unique_id=985635920]
-offset_left = 519.0
-offset_top = 73.0
-offset_right = 643.0
-offset_bottom = 79.0
-theme_override_styles/background = ExtResource("11_g2v52")
-theme_override_styles/fill = ExtResource("12_s3kl2")
-max_value = 20.0
-show_percentage = false
-
-[node name="Boot1_png" type="Sprite2D" parent="StatusUI" unique_id=1145583583]
-texture_filter = 1
-position = Vector2(67, 135)
-scale = Vector2(0.11290614, 0.11290614)
-texture = ExtResource("11_dlw40")
-
-[node name="Heart(1)1_png" type="Sprite2D" parent="StatusUI" unique_id=443143350]
-texture_filter = 1
-position = Vector2(67.00001, 87)
-scale = Vector2(0.11290614, 0.11290614)
-texture = ExtResource("12_3yy87")
-
-[node name="Sword1_png" type="Sprite2D" parent="StatusUI" unique_id=1315454936]
-texture_filter = 1
-position = Vector2(67.00001, 163)
-scale = Vector2(0.11290614, 0.11290614)
-texture = ExtResource("13_g2v52")
-
-[node name="Arm1_png" type="Sprite2D" parent="StatusUI" unique_id=469715477]
-texture_filter = 1
-position = Vector2(67.00001, 108)
-scale = Vector2(0.11290613, 0.11290613)
-texture = ExtResource("25_s3kl2")
-
-[node name="Panel" type="Panel" parent="StatusUI" unique_id=608195467]
-z_index = -10
-offset_left = 52.0
-offset_top = 72.0
-offset_right = 134.0
-offset_bottom = 211.0
-scale = Vector2(0.7527076, 0.7527076)
-metadata/_edit_lock_ = true
-
-[node name="Coins" type="Sprite2D" parent="StatusUI" unique_id=2002709935]
-texture_filter = 1
-position = Vector2(67, 197.00002)
-scale = Vector2(0.16874999, 0.16874999)
-texture = ExtResource("20_eagsc")
-
-[node name="UpgradeUI" type="CanvasLayer" parent="." unique_id=1748252288]
-visible = false
-script = ExtResource("8_og52d")
-
-[node name="Upg_Label" type="Label" parent="UpgradeUI" unique_id=248112074]
-offset_left = 360.0
-offset_top = 446.0
-offset_right = 469.0
-offset_bottom = 535.0
-text = "LabelTXT"
-label_settings = SubResource("LabelSettings_mdsrl")
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Upg_Btn" type="Button" parent="UpgradeUI" unique_id=1039450397]
-offset_left = 360.0
-offset_top = 533.0
-offset_right = 469.0
-offset_bottom = 589.0
-text = "Upgrade"
-
-[node name="Upg_Label2" type="Label" parent="UpgradeUI" unique_id=1859015555]
-offset_left = 520.0
-offset_top = 446.0
-offset_right = 629.0
-offset_bottom = 533.0
-text = "LabelTXT"
-label_settings = SubResource("LabelSettings_mdsrl")
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Upg_Btn2" type="Button" parent="UpgradeUI" unique_id=2018811418]
-offset_left = 520.0
-offset_top = 533.0
-offset_right = 629.0
-offset_bottom = 589.0
-text = "Upgrade"
-
-[node name="Upg_Label3" type="Label" parent="UpgradeUI" unique_id=1989247102]
-offset_left = 679.0
-offset_top = 446.0
-offset_right = 788.0
-offset_bottom = 533.0
-text = "LabelTXT"
-label_settings = SubResource("LabelSettings_mdsrl")
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Upg_Btn3" type="Button" parent="UpgradeUI" unique_id=469813480]
-offset_left = 679.0
-offset_top = 533.0
-offset_right = 788.0
-offset_bottom = 589.0
-text = "Upgrade"
-
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=1240821474]
+visible = false
 script = ExtResource("9_aw32u")
 
 [node name="CupOfCoffee" type="Sprite2D" parent="MainMenu" unique_id=1624089690]
@@ -637,18 +339,329 @@ offset_right = 205.0
 offset_bottom = 267.0
 text = "Choose Weapon"
 
+[node name="StatusUI" type="CanvasLayer" parent="." unique_id=178770042]
+visible = false
+
+[node name="HealthLabel" type="Label" parent="StatusUI" unique_id=1581216594]
+offset_left = 82.0
+offset_top = 78.0
+offset_right = 91.0
+offset_bottom = 100.0
+scale = Vector2(0.7527076, 0.7527076)
+text = "0"
+label_settings = SubResource("LabelSettings_og52d")
+
+[node name="DmgLabel" type="Label" parent="StatusUI" unique_id=1502594487]
+offset_left = 82.0
+offset_top = 102.0
+offset_right = 91.0
+offset_bottom = 124.0
+scale = Vector2(0.7527076, 0.7527076)
+text = "0"
+label_settings = SubResource("LabelSettings_aw32u")
+
+[node name="WsLabel" type="Label" parent="StatusUI" unique_id=1450542345]
+offset_left = 82.0
+offset_top = 126.0
+offset_right = 91.0
+offset_bottom = 148.0
+scale = Vector2(0.7527076, 0.7527076)
+text = "0"
+label_settings = SubResource("LabelSettings_bylmc")
+
+[node name="SsLabel" type="Label" parent="StatusUI" unique_id=1428542185]
+offset_left = 82.0
+offset_top = 150.0
+offset_right = 91.0
+offset_bottom = 172.0
+scale = Vector2(0.7527076, 0.7527076)
+text = "0"
+label_settings = SubResource("LabelSettings_q8ief")
+
+[node name="CoinsLabel" type="Label" parent="StatusUI" unique_id=724344162]
+offset_left = 89.0
+offset_top = 186.0
+offset_right = 174.0
+offset_bottom = 209.0
+scale = Vector2(0.7527076, 0.7527076)
+text = "0"
+label_settings = SubResource("LabelSettings_rtk06")
+
+[node name="PlusLabel" type="Label" parent="StatusUI" unique_id=527463312]
+visible = false
+offset_left = 134.0
+offset_top = 183.0
+offset_right = 195.0
+offset_bottom = 206.0
+text = "+1"
+label_settings = SubResource("LabelSettings_3g31h")
+
+[node name="WaveLabel" type="Label" parent="StatusUI" unique_id=1319625242]
+offset_left = 1015.0
+offset_top = 73.0
+offset_right = 1106.0
+offset_bottom = 146.0
+text = "0"
+label_settings = SubResource("LabelSettings_ao1ln")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveLabelInfo" type="Label" parent="StatusUI" unique_id=1035557644]
+offset_left = 1041.0
+offset_top = 136.0
+offset_right = 1079.0
+offset_bottom = 153.0
+text = "Wave"
+label_settings = SubResource("LabelSettings_8d387")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveTimer" type="Label" parent="StatusUI" unique_id=1014787838]
+visible = false
+offset_left = 565.0
+offset_top = 447.0
+offset_right = 608.0
+offset_bottom = 550.0
+text = "3"
+label_settings = SubResource("LabelSettings_hbj6v")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyRemaining" type="Label" parent="StatusUI" unique_id=897564016]
+offset_left = 1002.0
+offset_top = 171.0
+offset_right = 1134.0
+offset_bottom = 188.0
+text = "Enemy remaining: 5"
+label_settings = SubResource("LabelSettings_8d387")
+vertical_alignment = 1
+
+[node name="ComboLabel" type="Label" parent="StatusUI" unique_id=1059065091]
+visible = false
+offset_left = 152.0
+offset_top = 177.0
+offset_right = 194.0
+offset_bottom = 212.0
+text = "1x"
+label_settings = SubResource("LabelSettings_eagsc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ComboInfo" type="Label" parent="StatusUI" unique_id=1239557480]
+visible = false
+offset_left = 920.0
+offset_top = 284.0
+offset_right = 995.0
+offset_bottom = 297.0
+label_settings = SubResource("LabelSettings_l5a6h")
+vertical_alignment = 1
+
+[node name="ObjectiveTarget" type="Label" parent="StatusUI" unique_id=1443717071]
+offset_left = 495.0
+offset_top = 87.0
+offset_right = 665.0
+offset_bottom = 104.0
+label_settings = SubResource("LabelSettings_8d387")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogueLabel" type="Label" parent="StatusUI" unique_id=791050664]
+offset_left = 497.0
+offset_top = 607.0
+offset_right = 667.0
+offset_bottom = 624.0
+text = "You: hey"
+label_settings = SubResource("LabelSettings_8d387")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StatusUI" unique_id=368086936]
+offset_left = 52.0
+offset_top = 220.0
+offset_right = 127.0
+offset_bottom = 260.0
+
+[node name="PowerupInfo" type="Label" parent="StatusUI/VBoxContainer" unique_id=1153721361]
+visible = false
+layout_mode = 2
+text = "A"
+label_settings = SubResource("LabelSettings_8d387")
+vertical_alignment = 1
+
+[node name="PowerupInfo2" type="Label" parent="StatusUI/VBoxContainer" unique_id=589287294]
+visible = false
+layout_mode = 2
+text = "B"
+label_settings = SubResource("LabelSettings_8d387")
+vertical_alignment = 1
+
+[node name="AbilityButton" type="Button" parent="StatusUI" unique_id=190939070]
+visible = false
+offset_left = 1002.0
+offset_top = 484.0
+offset_right = 1070.0
+offset_bottom = 554.0
+text = "[Ability]"
+script = ExtResource("10_rwl3i")
+
+[node name="AbilityLabel" type="Label" parent="StatusUI" unique_id=540641998]
+visible = false
+offset_left = 993.0
+offset_top = 559.0
+offset_right = 1079.0
+offset_bottom = 582.0
+text = "(Q - Ability)"
+label_settings = SubResource("LabelSettings_k0c2n")
+
+[node name="AbilityBar" type="ProgressBar" parent="StatusUI" unique_id=1622129573]
+visible = false
+offset_left = 1002.0
+offset_top = 471.0
+offset_right = 1070.0
+offset_bottom = 479.0
+max_value = 5.0
+value = 5.0
+show_percentage = false
+
+[node name="NextWaveProgress" type="ProgressBar" parent="StatusUI" unique_id=497087603]
+offset_left = 1037.0
+offset_top = 158.0
+offset_right = 1082.0
+offset_bottom = 164.0
+theme_override_styles/background = ExtResource("11_g2v52")
+theme_override_styles/fill = ExtResource("12_s3kl2")
+max_value = 5.0
+show_percentage = false
+
+[node name="ComboProgress" type="ProgressBar" parent="StatusUI" unique_id=268594950]
+visible = false
+offset_left = 150.0
+offset_top = 210.0
+offset_right = 200.0
+offset_bottom = 216.0
+theme_override_styles/background = ExtResource("11_g2v52")
+theme_override_styles/fill = ExtResource("12_s3kl2")
+max_value = 5.0
+show_percentage = false
+
+[node name="UpgProgress" type="ProgressBar" parent="StatusUI" unique_id=985635920]
+offset_left = 519.0
+offset_top = 73.0
+offset_right = 643.0
+offset_bottom = 79.0
+theme_override_styles/background = ExtResource("11_g2v52")
+theme_override_styles/fill = ExtResource("12_s3kl2")
+max_value = 20.0
+show_percentage = false
+
+[node name="Boot1_png" type="Sprite2D" parent="StatusUI" unique_id=1145583583]
+texture_filter = 1
+position = Vector2(67, 135)
+scale = Vector2(0.11290614, 0.11290614)
+texture = ExtResource("11_dlw40")
+
+[node name="Heart(1)1_png" type="Sprite2D" parent="StatusUI" unique_id=443143350]
+texture_filter = 1
+position = Vector2(67.00001, 87)
+scale = Vector2(0.11290614, 0.11290614)
+texture = ExtResource("12_3yy87")
+
+[node name="Sword1_png" type="Sprite2D" parent="StatusUI" unique_id=1315454936]
+texture_filter = 1
+position = Vector2(67.00001, 163)
+scale = Vector2(0.11290614, 0.11290614)
+texture = ExtResource("13_g2v52")
+
+[node name="Arm1_png" type="Sprite2D" parent="StatusUI" unique_id=469715477]
+texture_filter = 1
+position = Vector2(67.00001, 108)
+scale = Vector2(0.11290613, 0.11290613)
+texture = ExtResource("25_s3kl2")
+
+[node name="Panel" type="Panel" parent="StatusUI" unique_id=608195467]
+z_index = -10
+offset_left = 52.0
+offset_top = 72.0
+offset_right = 134.0
+offset_bottom = 211.0
+scale = Vector2(0.7527076, 0.7527076)
+metadata/_edit_lock_ = true
+
+[node name="Coins" type="Sprite2D" parent="StatusUI" unique_id=2002709935]
+texture_filter = 1
+position = Vector2(67, 197.00002)
+scale = Vector2(0.16874999, 0.16874999)
+texture = ExtResource("20_eagsc")
+
+[node name="UpgradeUI" type="CanvasLayer" parent="." unique_id=1748252288]
+visible = false
+script = ExtResource("8_og52d")
+
+[node name="Upg_Label" type="Label" parent="UpgradeUI" unique_id=248112074]
+offset_left = 360.0
+offset_top = 446.0
+offset_right = 469.0
+offset_bottom = 535.0
+text = "LabelTXT"
+label_settings = SubResource("LabelSettings_mdsrl")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Upg_Btn" type="Button" parent="UpgradeUI" unique_id=1039450397]
+offset_left = 360.0
+offset_top = 533.0
+offset_right = 469.0
+offset_bottom = 589.0
+text = "Upgrade"
+
+[node name="Upg_Label2" type="Label" parent="UpgradeUI" unique_id=1859015555]
+offset_left = 520.0
+offset_top = 446.0
+offset_right = 629.0
+offset_bottom = 533.0
+text = "LabelTXT"
+label_settings = SubResource("LabelSettings_mdsrl")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Upg_Btn2" type="Button" parent="UpgradeUI" unique_id=2018811418]
+offset_left = 520.0
+offset_top = 533.0
+offset_right = 629.0
+offset_bottom = 589.0
+text = "Upgrade"
+
+[node name="Upg_Label3" type="Label" parent="UpgradeUI" unique_id=1989247102]
+offset_left = 679.0
+offset_top = 446.0
+offset_right = 788.0
+offset_bottom = 533.0
+text = "LabelTXT"
+label_settings = SubResource("LabelSettings_mdsrl")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Upg_Btn3" type="Button" parent="UpgradeUI" unique_id=469813480]
+offset_left = 679.0
+offset_top = 533.0
+offset_right = 788.0
+offset_bottom = 589.0
+text = "Upgrade"
+
 [node name="Gameover" type="CanvasLayer" parent="." unique_id=739009484]
 visible = false
 script = ExtResource("10_bylmc")
 
 [node name="Label" type="Label" parent="Gameover" unique_id=1784839180]
-offset_top = 197.0
-offset_right = 1150.0
-offset_bottom = 306.0
+offset_left = 372.0
+offset_top = 163.0
+offset_right = 793.0
+offset_bottom = 312.0
 text = "Lose :("
-label_settings = SubResource("LabelSettings_ap273")
+label_settings = SubResource("LabelSettings_b0vvk")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="RestartButton" type="Button" parent="Gameover" unique_id=384320798]
 offset_left = 520.0
@@ -963,10 +976,6 @@ offset_right = 689.0
 offset_bottom = 72.0
 text = "Quit"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1800008302]
-stream = ExtResource("18_3g31h")
-bus = &"SFX"
-
 [node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=749298054]
 visible = false
 script = ExtResource("20_aw32u")
@@ -1017,6 +1026,11 @@ offset_top = 317.0
 offset_right = 81.0
 offset_bottom = 348.0
 text = "Back"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1800008302]
+stream = ExtResource("35_b0vvk")
+volume_db = 1.0
+bus = &"BGM"
 
 [node name="ObjectiveMap1" type="Node2D" parent="." unique_id=726706502]
 

@@ -19,6 +19,7 @@ extends CanvasLayer
 @onready var obj_desc: Label = $"../ObjectiveSelect/ObjDescLabel"
 @onready var play_button: Button = $"../ObjectiveSelect/PlayButton"
 @onready var back_button: Button = $"../ObjectiveSelect/Back"
+@onready var bgm_asp: AudioStreamPlayer = $"../AudioStreamPlayer"
 
 var selected_obj: String = ""
 
@@ -44,10 +45,12 @@ func _ready() -> void:
 func back() -> void:
 	mainmenu.visible = true
 	objselect.visible = false
+	Events.play_btn_sfx()
 	
 func play_pressed() -> void:
 	endlessbtn.visible = true
 	objbtn.visible = true
+	Events.play_btn_sfx()
 	
 func play_endless_pressed() -> void:
 	mainmenu.visible = false
@@ -64,10 +67,13 @@ func play_endless_pressed() -> void:
 	Events.is_wave = true
 	obj_target.visible = false
 	dialogue_label.visible = false
+	bgm_asp.play()
+	Events.play_btn_sfx()
 	
 func play_obj_pressed() -> void:
 	objselect.visible = true
 	mainmenu.visible = false
+	Events.play_btn_sfx()
 	
 func check_obj() -> void:
 	if selected_obj == "Obj1":
@@ -78,6 +84,7 @@ func view_obj_1() -> void:
 	obj_desc.visible = true
 	obj_desc.text = "you dont know anything suddenly teleported to weird place"
 	selected_obj = "Obj1"
+	Events.play_btn_sfx()
 	
 func play_obj_1() -> void:
 	Events.start_obj1.emit()
@@ -94,3 +101,5 @@ func play_obj_1() -> void:
 	Events.game_running = true
 	pause_menu.visible = true
 	Events.init_statusui.emit()
+	bgm_asp.play()
+	Events.play_btn_sfx()

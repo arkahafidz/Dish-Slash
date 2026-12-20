@@ -12,7 +12,9 @@ func _ready() -> void:
 func open_credit() -> void:
 	credit_layer.visible = true
 	main_menu.visible = false
+	Events.play_btn_sfx()
 
 func close_credit() -> void: 
 	credit_layer.visible = false
 	main_menu.visible = true
+	Events.play_btn_sfx()

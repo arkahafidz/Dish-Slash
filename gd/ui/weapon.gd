@@ -35,8 +35,10 @@ func open_chooseui() -> void:
 	moneylabel.text = str(Events.money)
 	chooselayer.visible = true
 	mainmenu.visible = false
+	Events.play_btn_sfx()
 	
 func select_view(id: int) -> void:
+	Events.play_btn_sfx()
 	selected = id
 	buy_btn.visible = true
 	weapon_info.visible = true
@@ -129,3 +131,4 @@ func back() -> void:
 	weapon_info.visible = false
 	buy_btn.visible = false
 	Events.check_weapon()
+	Events.play_btn_sfx()

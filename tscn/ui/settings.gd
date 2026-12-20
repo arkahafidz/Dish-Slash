@@ -21,10 +21,12 @@ func _ready() -> void:
 func settings_pressed() -> void:
 	main_layer.visible = false
 	settings_layer.visible = true
+	Events.play_btn_sfx()
 	
 func back() -> void:
 	main_layer.visible = true
 	settings_layer.visible = false
+	Events.play_btn_sfx()
 
 func s_triggered(value: float) -> void:
 	Events.sfx = sfx_slider.value

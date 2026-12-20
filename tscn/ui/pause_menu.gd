@@ -14,13 +14,16 @@ func open_menu() -> void:
 	resume_btn.visible = true
 	quit_btn.visible = true
 	Events.game_running = false
+	Events.play_btn_sfx()
 	
 func resume() -> void:
 	resume_btn.visible = false
 	quit_btn.visible = false
 	menu_btn.text = "Menu"
 	Events.game_running = true
+	Events.play_btn_sfx()
 	
 func quit_game() -> void:
 	get_tree().reload_current_scene()
+	Events.play_btn_sfx()
 	

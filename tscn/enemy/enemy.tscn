@@ -14,7 +14,7 @@ size = Vector2(126, 129)
 [sub_resource type="Theme" id="Theme_gcg8i"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_gcg8i"]
-font_size = 71
+font_size = 32
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 

@@ -49,27 +49,32 @@ func _on_card_pickup(index_card: int) -> void:
 			Events.game_running = true
 			Events.player_walkspeed_mod  += 10
 			Events.init_statusui.emit()
+			Events.play_btn_sfx()
 			_trigger_close_upg()
 		"Add +2 Damage":
 			Events.game_running = true
 			Events.player_dmg_mod += 2
 			Events.init_statusui.emit()
+			Events.play_btn_sfx()
 			_trigger_close_upg()
 		"Add +1 Weapon":
 			Events.game_running = true
 			Events.weapon_count += 1
 			Events.trigger_upgrade_knife.emit()
+			Events.play_btn_sfx()
 			_trigger_close_upg()
 			Events.check_weapon()
 		"Add +5 Damage":
 			Events.game_running = true
 			Events.player_dmg_mod += 5
 			Events.init_statusui.emit()
+			Events.play_btn_sfx()
 			_trigger_close_upg()
 		"Heal +10 HP":
 			Events.game_running = true
 			Events.heal_buff()
 			Events.health_label_triggered.emit()
+			Events.play_btn_sfx()
 			_trigger_close_upg()
 			
 func _trigger_upgrade() -> void:
