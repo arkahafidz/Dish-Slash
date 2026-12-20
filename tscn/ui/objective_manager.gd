@@ -16,29 +16,29 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	if started == true:
-		obj_label.text = "Eliminate 30 Cheeses (" + str(Events.cheese_eliminated) + "/30)"
+		obj_label.text = "Eliminate 30 Cheese (" + str(Events.cheese_eliminated) + "/30)"
 		if Events.cheese_eliminated >= 30:
 			obj1_finished()
 			
 func start_obj1() -> void:
 	Events.can_spawn_obj1 = true
 	pause_button.visible = false
-	dialogue_label.text = "You: ouchh thats hurts"
+	dialogue_label.text = "You: Aww, it hurts.."
 	await get_tree().create_timer(2.0).timeout
-	dialogue_label.text = "You: what is this place..?"
+	dialogue_label.text = "You: What kind of strange place is this..?"
 	await get_tree().create_timer(2.0).timeout
-	dialogue_label.text = "You: did i smell cheesy things? weird"
+	dialogue_label.text = "You: AND WHAT IS THAT SMELL? IT'S SO STRANGE"
 	await get_tree().create_timer(2.0).timeout
-	dialogue_label.text = "CHEESE: WHAT DID U SAY???!!!"
+	dialogue_label.text = "CHEESE: WHAT ARE YOU SAYING????!!!"
 	await get_tree().create_timer(2.0).timeout
-	dialogue_label.text = "You: oh damn."
+	dialogue_label.text = "You: Damn, it looks like I'm going to die.."
 	await get_tree().create_timer(2.0).timeout
 	pause_button.visible = true
 	dialogue_label.visible = false
 	started = true
 	Events.obj1_running = true
 	Events.game_running = true
-	obj_label.text = "Eliminate 30 Cheeses (" + str(Events.cheese_eliminated) + "/30)"
+	obj_label.text = "Eliminate 30 Cheese (" + str(Events.cheese_eliminated) + "/30)"
 	
 func obj1_finished() -> void:
 	Events.clear_map.emit()
