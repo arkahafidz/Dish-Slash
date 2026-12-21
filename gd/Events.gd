@@ -216,7 +216,7 @@ func reset_var() -> void:
 
 func speed_buff() -> void:
 	if speed_buff_timer <= 0.0:
-		player_walkspeed_mod += 15
+		player_walkspeed_mod += 50
 		recalculate_var()
 		Events.init_statusui.emit()
 	speed_buff_timer = 10
