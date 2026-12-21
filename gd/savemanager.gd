@@ -9,6 +9,11 @@ signal load_completed(success: bool)
 func _ready() -> void:
 	load_g()
 	
+func save_when_quit(status: int) -> void:
+	if status == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_g()
+		get_tree().quit()
+
 func save_g() -> bool:
 	var config = ConfigFile.new()
 	
@@ -22,6 +27,12 @@ func save_g() -> bool:
 	config.set_value("data", "c1_purchased", bool(Events.normalchar_bought))
 	config.set_value("data", "c2_purchased", bool(Events.athletechar_bought))
 	config.set_value("data", "c3_purchased", bool(Events.bodybuilderchar_bought))
+	config.set_value("data", "knife", bool(Events.knife_equipped))
+	config.set_value("data", "hammer", bool(Events.hammer_equipped))
+	config.set_value("data", "chainsaw", bool(Events.chainsaw_equipped))
+	config.set_value("data", "normal", bool(Events.normalchar_equipped))
+	config.set_value("data", "athlete", bool(Events.athletechar_equipped))
+	config.set_value("data", "bodybuilder", bool(Events.bodybuilderchar_equipped))
 	
 	var error = config.save(save_path)
 	var ok = (error == OK)
@@ -43,6 +54,12 @@ func load_g() -> bool:
 	Events.normalchar_bought = config.get_value("data", "c1_purchased", bool(Events.normalchar_bought))
 	Events.athletechar_bought = config.get_value("data", "c2_purchased", bool(Events.athletechar_bought))
 	Events.bodybuilderchar_bought = config.get_value("data", "c3_purchased", bool(Events.bodybuilderchar_bought))
+	Events.knife_equipped = config.get_value("data", "knife", bool(Events.knife_equipped))
+	Events.hammer_equipped = config.get_value("data", "hammer", bool(Events.hammer_equipped))
+	Events.chainsaw_equipped = config.get_value("data", "chainsaw", bool(Events.chainsaw_equipped))
+	Events.normalchar_equipped = config.get_value("data", "normal", bool(Events.normalchar_equipped))
+	Events.athletechar_equipped = config.get_value("data", "athlete", bool(Events.athletechar_equipped))
+	Events.bodybuilderchar_equipped = config.get_value("data", "bodybuilder", bool(Events.bodybuilderchar_equipped))
 	
 	load_completed.emit(true)
 	return true

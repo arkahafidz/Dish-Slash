@@ -26,5 +26,6 @@ func resume() -> void:
 	
 func quit_game() -> void:
 	get_tree().reload_current_scene()
+	Savemanager.save_g()
 	Events.play_btn_sfx()
 	

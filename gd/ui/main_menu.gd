@@ -71,6 +71,7 @@ func play_endless_pressed() -> void:
 	dialogue_label.visible = false
 	bgm_asp.play()
 	Events.play_btn_sfx()
+	Events.check_class()
 	
 func play_obj_pressed() -> void:
 	objselect.visible = true
@@ -107,3 +108,4 @@ func play_obj_1() -> void:
 	Events.init_statusui.emit()
 	bgm_asp.play()
 	Events.play_btn_sfx()
+	Events.check_class()

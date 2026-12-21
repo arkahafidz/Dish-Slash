@@ -104,14 +104,17 @@ func buy_rr_equip() -> void:
 		Events.normalchar_equipped = true
 		Events.athletechar_equipped = false
 		Events.bodybuilderchar_equipped = false
+		Savemanager.save_g()
 	elif selected == 2 and Events.athletechar_bought == true:
 		Events.normalchar_equipped = false
 		Events.athletechar_equipped = true
 		Events.bodybuilderchar_equipped = false
+		Savemanager.save_g()
 	elif selected == 3 and Events.bodybuilderchar_bought == true:
 		Events.normalchar_equipped = false
 		Events.athletechar_equipped = false
 		Events.bodybuilderchar_equipped = true
+		Savemanager.save_g()
 		
 	moneylabel.text = str(Events.money)
 	sync_whole_idk()

@@ -14,7 +14,6 @@ extends CanvasLayer
 @onready var asp: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var buy_sfx = preload("res://assets/sfx/universfield-spinning-coin-on-table-352448.mp3")
 @onready var fail_sfx = preload("res://assets/sfx/universfield-error-notification-010-206498.mp3")
-
 @onready var knife = preload("res://assets/knife.png")
 @onready var pan = preload("res://assets/pan.png")
 
@@ -112,14 +111,17 @@ func buy_rr_equip() -> void:
 		Events.knife_equipped = true
 		Events.hammer_equipped = false
 		Events.chainsaw_equipped = false
+		Savemanager.save_g()
 	elif selected == 2 and Events.hammer_bought == true:
 		Events.knife_equipped = false
 		Events.hammer_equipped = true
 		Events.chainsaw_equipped = false
+		Savemanager.save_g()
 	elif selected == 3 and Events.chainsaw_bought == true:
 		Events.knife_equipped = false
 		Events.hammer_equipped = false
 		Events.chainsaw_equipped = true
+		Savemanager.save_g()
 		
 	moneylabel.text = str(Events.money)
 	sync_whole_idk()
