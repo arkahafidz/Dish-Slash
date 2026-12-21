@@ -59,17 +59,19 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_epoeh"]
 font = ExtResource("20_buiys")
-font_size = 10
+font_size = 15
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_cvojx"]
 font = ExtResource("20_buiys")
-outline_size = 5
+font_size = 20
+outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_xln0u"]
 font = ExtResource("20_buiys")
+font_size = 15
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
@@ -87,19 +89,19 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_5dlsh"]
 font = ExtResource("20_buiys")
-font_size = 10
+font_size = 15
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_cnf8k"]
 font = ExtResource("20_buiys")
-font_size = 12
+font_size = 15
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_3pslx"]
 font = ExtResource("20_buiys")
-font_size = 12
+font_size = 15
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
@@ -282,10 +284,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="InfoLabel" type="Label" parent="MainMenu" unique_id=1722315831]
-offset_left = 457.0
-offset_top = 612.0
-offset_right = 715.0
-offset_bottom = 628.0
+offset_left = 417.0
+offset_top = 616.0
+offset_right = 730.0
+offset_bottom = 636.625
 text = "(If you encounter an error, please refresh this tab)"
 label_settings = SubResource("LabelSettings_epoeh")
 horizontal_alignment = 1
@@ -424,7 +426,7 @@ offset_right = 91.0
 offset_bottom = 124.0
 scale = Vector2(0.7527076, 0.7527076)
 text = "0"
-label_settings = SubResource("LabelSettings_xln0u")
+label_settings = SubResource("LabelSettings_cvojx")
 
 [node name="WsLabel" type="Label" parent="StatusUI" unique_id=1450542345]
 offset_left = 82.0
@@ -433,7 +435,7 @@ offset_right = 91.0
 offset_bottom = 148.0
 scale = Vector2(0.7527076, 0.7527076)
 text = "0"
-label_settings = SubResource("LabelSettings_xln0u")
+label_settings = SubResource("LabelSettings_cvojx")
 
 [node name="SsLabel" type="Label" parent="StatusUI" unique_id=1428542185]
 offset_left = 82.0
@@ -442,7 +444,7 @@ offset_right = 91.0
 offset_bottom = 172.0
 scale = Vector2(0.7527076, 0.7527076)
 text = "0"
-label_settings = SubResource("LabelSettings_xln0u")
+label_settings = SubResource("LabelSettings_cvojx")
 
 [node name="CoinsLabel" type="Label" parent="StatusUI" unique_id=724344162]
 offset_left = 89.0
@@ -484,10 +486,10 @@ vertical_alignment = 1
 
 [node name="WaveTimer" type="Label" parent="StatusUI" unique_id=1014787838]
 visible = false
-offset_left = 572.0
-offset_top = 475.0
-offset_right = 615.0
-offset_bottom = 558.0
+offset_left = 552.0
+offset_top = 484.0
+offset_right = 595.0
+offset_bottom = 567.0
 text = "3"
 label_settings = SubResource("LabelSettings_w5d0b")
 horizontal_alignment = 1
@@ -506,9 +508,9 @@ vertical_alignment = 1
 [node name="ComboLabel" type="Label" parent="StatusUI" unique_id=1059065091]
 visible = false
 offset_left = 152.0
-offset_top = 177.0
-offset_right = 194.0
-offset_bottom = 212.0
+offset_top = 184.0
+offset_right = 163.0
+offset_bottom = 204.625
 text = "1x"
 label_settings = SubResource("LabelSettings_xln0u")
 horizontal_alignment = 1
@@ -608,10 +610,10 @@ show_percentage = false
 
 [node name="ComboProgress" type="ProgressBar" parent="StatusUI" unique_id=268594950]
 visible = false
-offset_left = 167.0
-offset_top = 205.0
-offset_right = 181.0
-offset_bottom = 211.0
+offset_left = 151.0
+offset_top = 202.0
+offset_right = 165.0
+offset_bottom = 208.0
 theme_override_styles/background = ExtResource("11_g2v52")
 theme_override_styles/fill = ExtResource("12_s3kl2")
 max_value = 5.0
@@ -833,7 +835,7 @@ offset_top = 274.0
 offset_right = 1150.0
 offset_bottom = 375.0
 text = "just normal knife that used in your kitchen.
-DMG: ++
+DMG: +
 Swing Speed: ++++"
 label_settings = SubResource("LabelSettings_xln0u")
 autowrap_mode = 2

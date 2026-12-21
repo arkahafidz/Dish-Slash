@@ -41,7 +41,7 @@ var burger_eliminated = 0
 var player_hp_base: int = 20
 var max_hp: int = 20
 var player_walkspeed_base: int = 400
-var player_dmg_base: int = 5
+var player_dmg_base: int = 2
 
 var player_walkspeed_mod: int = 0
 var player_dmg_mod: int = 0
@@ -78,15 +78,15 @@ var bodybuilderchar_bought = false
 
 var enemy_hp: int = 20
 var enemy_dmg: int = 2
-var enemy_walkspeed: int = 200
+var enemy_walkspeed: int = 400
 
 var enemy_tank_hp: int = 30
 var enemy_tank_dmg: int = 5
-var enemy_tank_walkspeed: int = 100
+var enemy_tank_walkspeed: int = 250
 
 var enemy_runner_hp: int = 10
 var enemy_runner_dmg: int = 3
-var enemy_runner_walkspeed: int = 500
+var enemy_runner_walkspeed: int = 700
 
 var is_wave: bool = false
 var enemy_spawnrate: int = 2
@@ -173,18 +173,18 @@ func add_coins() -> void:
 	
 func check_weapon() -> void:
 	if knife_bought == true and knife_equipped == true:
-		player_dmg_base = 5
+		player_dmg_base = 2
 		ss_base = 10
 		change_to_knife.emit()
 		recalculate_var()
 	elif hammer_bought == true and hammer_equipped == true:
 		player_dmg_base = 10
-		ss_base = 5
+		ss_base = 6
 		change_to_hammer.emit()
 		recalculate_var()
 	elif Events.chainsaw_bought == true and chainsaw_equipped == true:
-		player_dmg_base = 30
-		ss_base = 2
+		player_dmg_base = 25
+		ss_base = 4
 		change_to_chainsaw.emit()
 		recalculate_var()
 		

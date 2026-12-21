@@ -9,6 +9,8 @@ extends Node2D
 @onready var wave_label = $"../../StatusUI/WaveLabel"
 @onready var wave_timer = $"../../StatusUI/WaveTimer"
 
+var wave_timerr: float = 0.0
+
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 	wave_label.text = str(Events.current_wave)
@@ -21,7 +23,16 @@ func _process(delta: float) -> void:
 		if timer >= 2:
 			wave_updater()
 			timer = 0.0
-			spawn_enemy()
+			if Events.is_wave == true and wave_timerr <= 0.0:
+				spawn_enemy()
+			
+	if wave_timerr > 0.0 and Events.game_running == true:
+		wave_timerr -= delta
+		wave_timer.text = str(int(wave_timerr))
+		wave_timer.visible = true
+		if wave_timerr <= 0.0:
+			wave_timerr = 0.0
+			wave_transition()
 		
 func spawn_enemy() -> void:
 	if Events.is_wave == true and Events.spawned_enemy < Events.enemy_remaining_base:
@@ -52,22 +63,10 @@ func wave_updater() -> void:
 		Events.recalculate_var()
 		Events.nwp.emit()
 		wave_label.text = str(Events.current_wave)
-		wave_transition()
+		wave_timerr = 5.0
 		
 func wave_transition() -> void:
 	if Events.game_running == true:
-		Events.is_wave = false
-		wave_timer.visible = true
-		wave_timer.text = "5"
-		await get_tree().create_timer(1.0).timeout
-		wave_timer.text = "4"
-		await get_tree().create_timer(1.0).timeout
-		wave_timer.text = "3"
-		await get_tree().create_timer(1.0).timeout
-		wave_timer.text = "2"
-		await get_tree().create_timer(1.0).timeout
-		wave_timer.text = "1"
-		await get_tree().create_timer(1.0).timeout
 		Events.recalculate_var()
 		Events.enemy_remaining_triggered.emit()
 		wave_timer.visible = false

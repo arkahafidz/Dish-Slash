@@ -74,16 +74,10 @@ func _physics_process(delta: float) -> void:
 			particles.emitting = dir.length() > 0.01
 		
 		if Events.combo > 0 and Events.game_running == true:
-			if combo_cd <= 0.0 and Events.game_running == true:
+			combo_cd -= delta
+			combo_time_pg.value = combo_cd
+			if combo_cd <= 0.0:
 				combo_expired()
-
-		if combo_tween and Events.game_running == false:
-			combo_tween.set_speed_scale(0.0)
-		elif combo_tween and Events.game_running == true:
-			combo_tween.set_speed_scale(1.0)
-			
-		if combo_tween:
-			print(combo_tween.is_running())
 			
 func play_sfx_powerups() -> void:
 	sip_sfx.play()
@@ -219,29 +213,19 @@ func enemy_remaing_f() -> void:
 	enemy_remaining.text = "Enemy remaining: " + str(Events.enemy_remaining)
 	
 func combo_system() -> void:
-	var is_combo_active = Events.combo >= 0
 	Events.combo += 1
 	if Events.combo > 10:
 		Events.combo = 10
 	combo_decay = 3.0
 	combo_cd = combo_decay
-	combo_time_pg.value = combo_decay
-	combo_label.visible = is_combo_active
-	combo_label.text = str(Events.combo) + "x"
-	combo_time_pg.visible = is_combo_active
 	combo_time_pg.max_value = combo_decay
-	combo_info_label.visible = is_combo_active
-
-	if combo_tween and combo_tween.is_valid():
-		combo_tween.kill()
-	combo_tween = create_tween()
-	combo_tween.tween_property(combo_time_pg, "value", 0.0, 3.0)
-	combo_tween.set_speed_scale(1.0 if Events.game_running else 0.0)
-	combo_tween.finished.connect(combo_expired)
+	combo_time_pg.value = combo_decay
+	combo_label.text = str(Events.combo) + "x"
+	combo_label.visible = true
+	combo_time_pg.visible = true
+	combo_info_label.visible = true
 	
 func combo_expired() -> void:
-	if combo_tween and combo_tween.is_valid():
-		combo_tween.kill()
 	Events.combo = 0
 	combo_cd = 0.0
 	combo_label.visible = false

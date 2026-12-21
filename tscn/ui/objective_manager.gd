@@ -24,15 +24,15 @@ func start_obj1() -> void:
 	Events.can_spawn_obj1 = true
 	pause_button.visible = false
 	dialogue_label.text = "You: Aww, it hurts.."
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(3.0).timeout
 	dialogue_label.text = "You: What kind of strange place is this..?"
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(4.0).timeout
 	dialogue_label.text = "You: AND WHAT IS THAT SMELL? IT'S SO STRANGE"
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(4.0).timeout
 	dialogue_label.text = "CHEESE: WHAT ARE YOU SAYING????!!!"
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(3.0).timeout
 	dialogue_label.text = "You: Damn, it looks like I'm going to die.."
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(4.0).timeout
 	pause_button.visible = true
 	dialogue_label.visible = false
 	started = true

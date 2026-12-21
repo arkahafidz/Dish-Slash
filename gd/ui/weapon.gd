@@ -45,20 +45,20 @@ func select_view(id: int) -> void:
 	sprite.visible = true
 	if id == 1:
 		weapon_info.text = "just normal knife that used in your kitchen.
-		DMG: ++
+		DMG: +
 		Swing Speed: ++++"
 		sprite.texture = knife
 		sprite.scale = Vector2(0.5,0.5)
 	elif id == 2:
 		weapon_info.text = "used for frying burgers and slapping your enemy.
 		DMG: +++
-		Swing Speed: ++"
+		Swing Speed: +++"
 		sprite.texture = pan
 		sprite.scale = Vector2(1,1)
 	elif id == 3: 
 		weapon_info.text = "even BIGGER pan.
 		DMG: +++++
-		Swing Speed: +"
+		Swing Speed: ++"
 		sprite.texture = pan
 		sprite.scale = Vector2(1.5, 1.5)
 	sync_whole_idk()

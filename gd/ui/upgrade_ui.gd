@@ -13,10 +13,10 @@ extends CanvasLayer
 var u = false
 
 var list_upgrades: Array[String] = [
-	"Add +10 Walkspeed",
+	"Add +30 Walkspeed",
 	"Add +2 Damage",
 	"Add +1 Weapon",
-	"Add +5 Damage",
+	"Add +2 Swing Speed",
 	"Heal +10 HP"
 ]
 
@@ -45,34 +45,39 @@ func _on_card_pickup(index_card: int) -> void:
 	var picked_upgrade = current_card[index_card]
 	
 	match picked_upgrade: 
-		"Add +10 Walkspeed":
+		"Add +30 Walkspeed":
 			Events.game_running = true
-			Events.player_walkspeed_mod  += 10
+			Events.player_walkspeed_mod += 30
+			Events.recalculate_var()
 			Events.init_statusui.emit()
 			Events.play_btn_sfx()
 			_trigger_close_upg()
 		"Add +2 Damage":
 			Events.game_running = true
 			Events.player_dmg_mod += 2
+			Events.recalculate_var()
 			Events.init_statusui.emit()
 			Events.play_btn_sfx()
 			_trigger_close_upg()
 		"Add +1 Weapon":
 			Events.game_running = true
 			Events.weapon_count += 1
+			Events.recalculate_var()
 			Events.trigger_upgrade_knife.emit()
 			Events.play_btn_sfx()
 			_trigger_close_upg()
 			Events.check_weapon()
-		"Add +5 Damage":
+		"Add +2 Swing Speed":
 			Events.game_running = true
-			Events.player_dmg_mod += 5
+			Events.ss_mod += 2
+			Events.recalculate_var()
 			Events.init_statusui.emit()
 			Events.play_btn_sfx()
 			_trigger_close_upg()
 		"Heal +10 HP":
 			Events.game_running = true
 			Events.heal_buff()
+			Events.recalculate_var()
 			Events.health_label_triggered.emit()
 			Events.play_btn_sfx()
 			_trigger_close_upg()
